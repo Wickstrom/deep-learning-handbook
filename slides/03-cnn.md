@@ -43,8 +43,9 @@ architectures, and modern convolutional blocks.
 ## The convolution operation
 
 <div style="font-size:0.85em;color:#475569;margin-bottom:6px;">
-Use the sliders to move the 3×3 filter. The receptive field in the input is
-highlighted in blue and the corresponding output cell in amber.
+Use the sliders to move the 3×3 vertical edge detector. The receptive field in
+the input is highlighted in blue and the corresponding output cell in amber;
+only the output for the current position is shown.
 </div>
 
 <iframe src="demos/convolution/index.html" title="Interactive convolution demo" style="width:100%;height:415px;border:0;border-radius:10px;"></iframe>

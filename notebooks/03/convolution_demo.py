@@ -23,18 +23,21 @@ app = marimo.App(width="medium")
 with app.setup:
     import marimo as mo
 
+    # Simple bright region on a dark background: a vertical edge between
+    # columns 2 and 3.
     INPUT = [
-        [1, 2, 3, 0, 1],
-        [0, 1, 2, 3, 1],
-        [1, 0, 1, 2, 0],
-        [2, 1, 0, 1, 3],
-        [1, 3, 2, 1, 0],
+        [0, 0, 0, 1, 1],
+        [0, 0, 0, 1, 1],
+        [0, 0, 0, 1, 1],
+        [0, 0, 0, 1, 1],
+        [0, 0, 0, 1, 1],
     ]
 
+    # Vertical edge detector (Prewitt-style, dark-to-bright response).
     KERNEL = [
-        [1, 0, -1],
-        [1, 0, -1],
-        [1, 0, -1],
+        [-1, 0, 1],
+        [-1, 0, 1],
+        [-1, 0, 1],
     ]
 
     CELL = (
@@ -107,6 +110,13 @@ def _(col, row):
     kernel_bg = [["#ecfdf5" for _ in range(3)] for _ in range(3)]
     kernel_border = [["#a7f3d0" for _ in range(3)] for _ in range(3)]
 
+    # Only reveal the output cell for the current filter position; the rest
+    # of the feature map stays empty until the filter is moved there.
+    shown_output = [
+        [output[i][j] if (i == r and j == c) else "" for j in range(3)]
+        for i in range(3)
+    ]
+
     output_bg, output_border = [], []
     for i in range(3):
         bg_row, border_row = [], []
@@ -132,13 +142,13 @@ def _(col, row):
           </div>
           <div style="font-size:22px;color:#64748b;padding-top:54px;">∗</div>
           <div style="text-align:center;">
-            <div style="{PANEL_LABEL}">Filter (3×3)</div>
+            <div style="{PANEL_LABEL}">Edge filter (3×3)</div>
             {grid_html(KERNEL, kernel_bg, kernel_border)}
           </div>
           <div style="font-size:22px;color:#64748b;padding-top:54px;">=</div>
           <div style="text-align:center;">
             <div style="{PANEL_LABEL}">Output (3×3)</div>
-            {grid_html(output, output_bg, output_border)}
+            {grid_html(shown_output, output_bg, output_border)}
           </div>
         </div>
         <div style="margin-top:10px;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#475569;">

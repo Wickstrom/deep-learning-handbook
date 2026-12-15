@@ -45,12 +45,12 @@ a Marimo notebook and embedded in the slide.
 > **Work in progress.** The deck is a Markdown/[Marp](https://marp.app/)
 > presentation with two placeholder slides so far, plus one interactive slide.
 
-- The convolution operation: move a 3×3 filter over a 5×5 input matrix and
-  watch the receptive field and the corresponding output value update
+- The convolution operation: move a 3×3 edge detector over a 5×5 input matrix
+  and watch the receptive field and the corresponding output value update
 - Two placeholder slides for the remaining lecture content
 
-[![View slides](https://img.shields.io/badge/-View%20slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/03/cnn/index.html)
-· [Interactive demo](notebooks/03/convolution_demo.py)
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/03/cnn/index.html)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](exercises/03-cnn.md)
 
 ## 💻 Run the notebooks locally
 
