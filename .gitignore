@@ -10,6 +10,9 @@ __pycache__/
 build/
 _slides/
 
+# Node (Marp CLI)
+node_modules/
+
 # Jupyter
 .ipynb_checkpoints/
 
