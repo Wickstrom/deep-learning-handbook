@@ -47,6 +47,8 @@ a Marimo notebook and embedded in the slide.
 
 - The convolution operation: move a 3×3 edge detector over a 7×7 input matrix
   and watch the receptive field and the corresponding output value update
+- Stride, padding and filter size: change *k*, *p* and *s* to see how they
+  affect the output dimensions
 - Two placeholder slides for the remaining lecture content
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/03/cnn/index.html)
@@ -91,11 +93,10 @@ python3 -m http.server --directory build 8000
 ```
 
 Then open <http://localhost:8000>. The build script writes the Marimo decks to
-`build/00/intro/` and `build/01/neural_networks/`, exports the interactive
-convolution demo to `build/03/cnn/demos/convolution/`, and builds the Marp deck
-to `build/03/cnn/index.html` (it runs `npm ci` automatically on the first build
-if the Node dependencies are missing). It also copies the figures and adds
-`index.html` as a landing page.
+`build/00/intro/` and `build/01/neural_networks/`, exports the interactive demos
+to `build/03/cnn/demos/`, and builds the Marp deck to `build/03/cnn/index.html`
+(it runs `npm ci` automatically on the first build if the Node dependencies are
+missing). It also copies the figures and adds `index.html` as a landing page.
 
 A GitHub Actions workflow (`.github/workflows/build-decks.yml`) builds the same
 artifacts on every push, publishes them to GitHub Pages, and uploads them as a
@@ -119,6 +120,7 @@ notebooks/
   00/intro.py                  # Lecture 1: Introduction
   01/neural_networks.py        # Lecture 2: Neural networks
   03/convolution_demo.py       # Lecture 3: interactive convolution demo
+  03/stride_padding_demo.py    # Lecture 3: stride/padding/filter-size demo
   */layouts/*.slides.json      # Marimo slide layout
   */media/                     # Figures used by the notebooks
 slides/

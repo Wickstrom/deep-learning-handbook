@@ -55,6 +55,8 @@ echo "→ Lecture 2: Neural networks"
 echo "→ Lecture 3: Convolutional Neural Networks (Marp)"
 "$UV" run marimo export html-wasm notebooks/03/convolution_demo.py \
     -o "$OUT/03/cnn/demos/convolution" --mode run --no-show-code
+"$UV" run marimo export html-wasm notebooks/03/stride_padding_demo.py \
+    -o "$OUT/03/cnn/demos/stride_padding" --mode run --no-show-code
 "$MARP" --html --allow-local-files \
     --output "$OUT/03/cnn/index.html" slides/03-cnn.md
 

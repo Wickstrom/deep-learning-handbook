@@ -49,3 +49,15 @@ only the output for the current position is shown.
 </div>
 
 <iframe src="demos/convolution/index.html" title="Interactive convolution demo" style="width:100%;height:435px;border:0;border-radius:10px;"></iframe>
+
+---
+
+## Stride, padding and filter size
+
+<div style="font-size:0.85em;color:#475569;margin-bottom:6px;">
+Change the filter size <em>k</em>, padding <em>p</em> and stride <em>s</em> to see
+how the output size changes. Padding adds a border of zeros and stride controls
+how far the filter moves between output positions.
+</div>
+
+<iframe src="demos/stride_padding/index.html" title="Interactive stride, padding and filter-size demo" style="width:100%;height:450px;border:0;border-radius:10px;"></iframe>
