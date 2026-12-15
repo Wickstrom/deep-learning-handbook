@@ -38,11 +38,11 @@ with app.setup:
     ]
 
     CELL = (
-        "width:44px;height:44px;display:flex;align-items:center;"
+        '<div style="width:44px;height:44px;display:flex;align-items:center;'
         "justify-content:center;border-radius:6px;font-weight:700;"
         "font-family:ui-monospace,SFMono-Regular,Menlo,monospace;"
         "font-size:15px;box-sizing:border-box;border:2px solid {border};"
-        "background:{bg};color:#0f172a;"
+        'background:{bg};color:#0f172a;">{value}</div>'
     )
 
     PANEL_LABEL = (
@@ -55,8 +55,11 @@ with app.setup:
         rows = []
         for i, values in enumerate(matrix):
             cells = "".join(
-                CELL.format(border=borders[i][j], bg=backgrounds[i][j])
-                + f">{values[j]}</div>"
+                CELL.format(
+                    border=borders[i][j],
+                    bg=backgrounds[i][j],
+                    value=values[j],
+                )
                 for j in range(len(values))
             )
             rows.append(f'<div style="display:flex;gap:4px;">{cells}</div>')
@@ -65,20 +68,6 @@ with app.setup:
             + "".join(rows)
             + "</div>"
         )
-
-
-@app.cell
-def _(mo):
-    mo.md(
-        r"""
-        <div style="font-size:13px;color:#475569;margin-bottom:4px;">
-        Move the 3×3 filter over the 5×5 input. The blue cells are the
-        receptive field under the filter; the amber cell is the corresponding
-        output value.
-        </div>
-        """
-    )
-    return
 
 
 @app.cell
