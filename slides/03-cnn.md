@@ -48,4 +48,4 @@ the input is highlighted in blue and the corresponding output cell in amber;
 only the output for the current position is shown.
 </div>
 
-<iframe src="demos/convolution/index.html" title="Interactive convolution demo" style="width:100%;height:415px;border:0;border-radius:10px;"></iframe>
+<iframe src="demos/convolution/index.html" title="Interactive convolution demo" style="width:100%;height:435px;border:0;border-radius:10px;"></iframe>

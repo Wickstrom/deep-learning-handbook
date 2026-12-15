@@ -23,14 +23,15 @@ app = marimo.App(width="medium")
 with app.setup:
     import marimo as mo
 
-    # Simple bright region on a dark background: a vertical edge between
-    # columns 2 and 3.
+    # A 7×7 input with a bright vertical line of random values in the middle.
     INPUT = [
-        [0, 0, 0, 1, 1],
-        [0, 0, 0, 1, 1],
-        [0, 0, 0, 1, 1],
-        [0, 0, 0, 1, 1],
-        [0, 0, 0, 1, 1],
+        [0, 0, 0, 4, 0, 0, 0],
+        [0, 0, 0, 8, 0, 0, 0],
+        [0, 0, 0, 3, 0, 0, 0],
+        [0, 0, 0, 9, 0, 0, 0],
+        [0, 0, 0, 2, 0, 0, 0],
+        [0, 0, 0, 7, 0, 0, 0],
+        [0, 0, 0, 5, 0, 0, 0],
     ]
 
     # Vertical edge detector (Prewitt-style, dark-to-bright response).
@@ -41,10 +42,10 @@ with app.setup:
     ]
 
     CELL = (
-        '<div style="width:44px;height:44px;display:flex;align-items:center;'
-        "justify-content:center;border-radius:6px;font-weight:700;"
+        '<div style="width:36px;height:36px;display:flex;align-items:center;'
+        "justify-content:center;border-radius:5px;font-weight:700;"
         "font-family:ui-monospace,SFMono-Regular,Menlo,monospace;"
-        "font-size:15px;box-sizing:border-box;border:2px solid {border};"
+        "font-size:14px;box-sizing:border-box;border:2px solid {border};"
         'background:{bg};color:#0f172a;">{value}</div>'
     )
 
@@ -75,8 +76,8 @@ with app.setup:
 
 @app.cell
 def _(mo):
-    row = mo.ui.slider(0, 2, value=0, label="Filter row", show_value=True)
-    col = mo.ui.slider(0, 2, value=0, label="Filter column", show_value=True)
+    row = mo.ui.slider(0, 4, value=0, label="Filter row", show_value=True)
+    col = mo.ui.slider(0, 4, value=0, label="Filter column", show_value=True)
     mo.hstack([row, col], justify="start", gap=1.5)
     return col, row
 
@@ -84,6 +85,8 @@ def _(mo):
 @app.cell
 def _(col, row):
     r, c = int(row.value), int(col.value)
+    n = len(INPUT)
+    out_n = n - 2
 
     output = [
         [
@@ -92,15 +95,15 @@ def _(col, row):
                 for i in range(3)
                 for j in range(3)
             )
-            for c0 in range(3)
+            for c0 in range(out_n)
         ]
-        for r0 in range(3)
+        for r0 in range(out_n)
     ]
 
     input_bg, input_border = [], []
-    for i in range(5):
+    for i in range(n):
         bg_row, border_row = [], []
-        for j in range(5):
+        for j in range(n):
             inside = r <= i < r + 3 and c <= j < c + 3
             bg_row.append("#dbeafe" if inside else "#f8fafc")
             border_row.append("#2563eb" if inside else "#e2e8f0")
@@ -113,14 +116,14 @@ def _(col, row):
     # Only reveal the output cell for the current filter position; the rest
     # of the feature map stays empty until the filter is moved there.
     shown_output = [
-        [output[i][j] if (i == r and j == c) else "" for j in range(3)]
-        for i in range(3)
+        [output[i][j] if (i == r and j == c) else "" for j in range(out_n)]
+        for i in range(out_n)
     ]
 
     output_bg, output_border = [], []
-    for i in range(3):
+    for i in range(out_n):
         bg_row, border_row = [], []
-        for j in range(3):
+        for j in range(out_n):
             active = i == r and j == c
             bg_row.append("#fef3c7" if active else "#f8fafc")
             border_row.append("#d97706" if active else "#e2e8f0")
@@ -137,7 +140,7 @@ def _(col, row):
         f"""
         <div style="display:flex;align-items:flex-start;justify-content:center;gap:14px;margin-top:4px;">
           <div style="text-align:center;">
-            <div style="{PANEL_LABEL}">Input (5×5)</div>
+            <div style="{PANEL_LABEL}">Input (7×7)</div>
             {grid_html(INPUT, input_bg, input_border)}
           </div>
           <div style="font-size:22px;color:#64748b;padding-top:54px;">∗</div>
@@ -147,7 +150,7 @@ def _(col, row):
           </div>
           <div style="font-size:22px;color:#64748b;padding-top:54px;">=</div>
           <div style="text-align:center;">
-            <div style="{PANEL_LABEL}">Output (3×3)</div>
+            <div style="{PANEL_LABEL}">Output (5×5)</div>
             {grid_html(shown_output, output_bg, output_border)}
           </div>
         </div>

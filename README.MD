@@ -45,7 +45,7 @@ a Marimo notebook and embedded in the slide.
 > **Work in progress.** The deck is a Markdown/[Marp](https://marp.app/)
 > presentation with two placeholder slides so far, plus one interactive slide.
 
-- The convolution operation: move a 3×3 edge detector over a 5×5 input matrix
+- The convolution operation: move a 3×3 edge detector over a 7×7 input matrix
   and watch the receptive field and the corresponding output value update
 - Two placeholder slides for the remaining lecture content
 
