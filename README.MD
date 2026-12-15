@@ -49,7 +49,7 @@ a Marimo notebook and embedded in the slide.
   watch the receptive field and the corresponding output value update
 - Two placeholder slides for the remaining lecture content
 
-[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](slides/03-cnn.md)
+[![View slides](https://img.shields.io/badge/-View%20slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/03/cnn/index.html)
 · [Interactive demo](notebooks/03/convolution_demo.py)
 
 ## 💻 Run the notebooks locally
