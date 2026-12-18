@@ -8,6 +8,8 @@ __pycache__/
 
 # Build output
 build/
+build.prev/
+.build-stage.*/
 _slides/
 
 # Node (Marp CLI)

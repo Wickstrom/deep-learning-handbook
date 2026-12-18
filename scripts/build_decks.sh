@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 #
 # Export the lecture decks:
-#   - Lectures 1 and 2 are Marimo notebooks exported to WebAssembly.
-#   - Lecture 3 is a Marp Markdown deck; its interactive convolution demo is
-#     a Marimo notebook exported to WebAssembly and embedded with an iframe.
+#   - Lecture 1 is a Marimo notebook exported to WebAssembly.
+#   - Lectures 2 and 3 are Marp Markdown decks. Their interactive demos are
+#     Marimo notebooks exported to WebAssembly and embedded with iframes.
 #
 #   ./scripts/build_decks.sh
 #   python3 -m http.server --directory build 8000
+#
+# The build is staged in a temporary directory and replaces build/ only after
+# every export and the iframe/image target check succeed.
 #
 # The script uses the Python environment created by `uv sync` and the Node
 # dependencies pinned in package-lock.json (`npm ci`, run automatically on the
@@ -37,36 +40,117 @@ if [ ! -x "$MARP" ]; then
 fi
 
 OUT="build"
+STAGE="$(mktemp -d "$PWD/.build-stage.XXXXXX")"
+cleanup() { rm -rf "$STAGE"; }
+trap cleanup EXIT
 
-rm -rf "$OUT"
-mkdir -p "$OUT/00" "$OUT/01" "$OUT/03/cnn/demos"
+mkdir -p \
+    "$STAGE/00" \
+    "$STAGE/02/neural-networks/assets" \
+    "$STAGE/02/neural-networks/demos" \
+    "$STAGE/03/cnn/demos"
 
-echo "→ Lecture 1: Introduction"
+echo "→ Lecture 1: Introduction (Marimo)"
 "$UV" run marimo export html-wasm notebooks/00/intro.py \
-    -o "$OUT/00/intro" --mode run --no-show-code
+    -o "$STAGE/00/intro" --mode run --no-show-code
 # marimo exports its own assets but not the notebook's media directory, so the
 # figures have to sit next to the generated index.html.
-cp -R notebooks/00/media "$OUT/00/intro/"
+cp -R notebooks/00/media "$STAGE/00/intro/"
 
-echo "→ Lecture 2: Neural networks"
-"$UV" run marimo export html-wasm notebooks/01/neural_networks.py \
-    -o "$OUT/01/neural_networks" --mode run --no-show-code
-
-echo "→ Lecture 3: Convolutional Neural Networks (Marp)"
-"$UV" run marimo export html-wasm notebooks/03/convolution_demo.py \
-    -o "$OUT/03/cnn/demos/convolution" --mode run --no-show-code
-"$UV" run marimo export html-wasm notebooks/03/stride_padding_demo.py \
-    -o "$OUT/03/cnn/demos/stride_padding" --mode run --no-show-code
+echo "→ Lecture 2: Neural Networks (Marp + Marimo demos)"
+"$UV" run marimo export html-wasm notebooks/02/neuron_demo.py \
+    -o "$STAGE/02/neural-networks/demos/neuron" --mode run --no-show-code
+"$UV" run marimo export html-wasm notebooks/02/stacking_demo.py \
+    -o "$STAGE/02/neural-networks/demos/stacking" --mode run --no-show-code
+# Keep the generated SVG figures next to the deck for local-file references.
+cp -R slides/assets/02 "$STAGE/02/neural-networks/assets/02"
 "$MARP" --html --allow-local-files \
-    --output "$OUT/03/cnn/index.html" slides/03-cnn.md
+    --output "$STAGE/02/neural-networks/index.html" slides/02-neural-networks.md
 
-cp index.html "$OUT/index.html"
+echo "→ Lecture 3: Convolutional Neural Networks (Marp + Marimo demos)"
+"$UV" run marimo export html-wasm notebooks/03/convolution_demo.py \
+    -o "$STAGE/03/cnn/demos/convolution" --mode run --no-show-code
+"$UV" run marimo export html-wasm notebooks/03/stride_padding_demo.py \
+    -o "$STAGE/03/cnn/demos/stride_padding" --mode run --no-show-code
+"$MARP" --html --allow-local-files \
+    --output "$STAGE/03/cnn/index.html" slides/03-cnn.md
+
+cp index.html "$STAGE/index.html"
 
 # marimo drops a CLAUDE.md next to each export; it is not part of the site.
-find "$OUT" -name 'CLAUDE.md' -delete
+find "$STAGE" -name 'CLAUDE.md' -delete
+
+echo "→ Checking iframe and image targets"
+"$UV" run python - "$STAGE" <<'PY'
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+root = Path(sys.argv[1]).resolve()
+decks = [
+    root / "02/neural-networks/index.html",
+    root / "03/cnn/index.html",
+]
+pattern = re.compile(
+    r"<(?:iframe|img)\b[^>]*?\bsrc\s*=\s*[\"']([^\"']+)[\"']",
+    re.IGNORECASE,
+)
+
+missing: list[str] = []
+checked = 0
+for deck in decks:
+    if not deck.exists():
+        missing.append(f"missing deck: {deck.relative_to(root)}")
+        continue
+    text = deck.read_text(encoding="utf-8", errors="ignore")
+    for src in pattern.findall(text):
+        if src.startswith(("data:", "http://", "https://", "//", "#")):
+            continue
+        target_path = unquote(urlsplit(src).path)
+        if not target_path:
+            continue
+        target = (deck.parent / target_path).resolve()
+        checked += 1
+        if not target.exists():
+            missing.append(f"{deck.relative_to(root)} -> {src}")
+
+# Marp may inline local images, so also check the Lecture 2 source references.
+source = (root.parent / "slides/02-neural-networks.md").resolve()
+if not source.exists():
+    missing.append("missing source: slides/02-neural-networks.md")
+else:
+    for src in pattern.findall(source.read_text(encoding="utf-8")):
+        if src.startswith(("data:", "http://", "https://", "//", "#")):
+            continue
+        target_path = unquote(urlsplit(src).path)
+        if not target_path or target_path.startswith("demos/"):
+            continue
+        checked += 1
+        if not (source.parent / target_path).resolve().exists():
+            missing.append(f"slides/02-neural-networks.md -> {src}")
+
+if missing:
+    print("error: broken iframe/image targets:", file=sys.stderr)
+    for item in missing:
+        print(f"  {item}", file=sys.stderr)
+    sys.exit(1)
+print(f"✓ checked {checked} iframe/image targets")
+PY
 
 # GitHub Pages must not run the site through Jekyll.
-touch "$OUT/.nojekyll"
+touch "$STAGE/.nojekyll"
+
+# Replace build/ only after all steps succeeded.
+rm -rf "$OUT.prev"
+if [ -d "$OUT" ]; then
+    mv "$OUT" "$OUT.prev"
+fi
+mv "$STAGE" "$OUT"
+rm -rf "$OUT.prev"
+trap - EXIT
 
 echo
 echo "Decks written to $OUT/."

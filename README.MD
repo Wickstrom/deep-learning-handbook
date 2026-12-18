@@ -1,16 +1,18 @@
 # Deep Learning
 
-Lecture notebooks for the course **FYS-3033 Deep Learning** at UiT The Arctic
-University of Norway.
+Lecture notebooks and slides for the course **FYS-3033 Deep Learning** at UiT
+The Arctic University of Norway.
 
-Lectures 1 and 2 are written as [Marimo](https://marimo.io) notebooks: the text
-is organised as slides, and the figures are live Python — matrices, gradients
-and training loops you can inspect and change. Lecture 3 is being trialled as a
-Markdown/[Marp](https://marp.app/) deck, with its interactive demo exported from
-a Marimo notebook and embedded in the slide.
+Lecture 1 is written as a [Marimo](https://marimo.io) notebook: the text is
+organised as slides, and the figures are live Python — matrices, gradients and
+training loops you can inspect and change. Lectures 2 and 3 are
+Markdown/[Marp](https://marp.app/) decks. Their interactive demos are Marimo
+notebooks exported to WebAssembly and embedded in the slides as iframes. The
+two formats will coexist until Lecture 1 is migrated; new lectures use Marp
+with iframe demos.
 
-> **🚧 Under construction.** This repository currently covers the first two
-> lectures, plus a work-in-progress Marp deck for Lecture 3. Exercise notebooks
+> **🚧 Under construction.** This repository currently covers the first three
+> lectures; Lecture 3 is still a work-in-progress Marp deck. Exercise notebooks
 > and the remaining lectures are not written yet, and the material is still
 > being revised — expect changes.
 
@@ -30,20 +32,28 @@ a Marimo notebook and embedded in the slide.
 ### 2. Neural networks
 
 - The supervised learning setup
-- The artificial neuron and activation functions
-- Stacking neurons: from linear boundaries to hidden representations
+- The artificial neuron: weights, bias, pre-activation and activation
+- Activation functions: linear, sigmoid, tanh and ReLU
+- Stacking neurons: why one boundary fails on XOR and how a hidden layer solves it
 - Multi-layer networks, softmax and cross-entropy
 - Universal approximation
-- Training by gradient descent
-- Backpropagation through a computation graph and through a layer
-- Putting it together: a NumPy MLP trained on a two-arm spiral
+- Forward and backward passes; backpropagation on a computation graph and through a layer
+- Layers as modules, automatic differentiation
+- Problems with deep networks
 
-[![Notebook](https://img.shields.io/badge/-Notebook-blue?logo=marimo&style=flat&labelColor=gray)](notebooks/01/neural_networks.py)
+Interactive demos:
+
+- **Artificial neuron:** change the weights and bias and watch the decision
+  boundary and activation shading update
+- **Stacking neurons:** step through the XOR construction with two hidden units
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/02/neural-networks/index.html)
+[![Source](https://img.shields.io/badge/-Markdown-lightgrey?logo=markdown&style=flat&labelColor=gray)](slides/02-neural-networks.md)
 
 ### 3. Convolutional neural networks
 
 > **Work in progress.** The deck is a Markdown/[Marp](https://marp.app/)
-> presentation with two placeholder slides so far, plus one interactive slide.
+> presentation with two placeholder slides so far, plus interactive slides.
 
 - The convolution operation: move a 3×3 edge detector over a 7×7 input matrix
   and watch the receptive field and the corresponding output value update
@@ -64,23 +74,28 @@ Install uv once, then from the repository root:
 ```bash
 uv sync
 uv run marimo edit notebooks/00/intro.py
-uv run marimo edit notebooks/01/neural_networks.py
+uv run marimo edit notebooks/02/neuron_demo.py
+uv run marimo edit notebooks/02/stacking_demo.py
 ```
 
 `uv sync` reads `pyproject.toml` and creates a project-local virtualenv with
-`marimo`, `numpy` and `matplotlib`. Each notebook also declares its own
+`marimo`, `numpy` and `matplotlib`. Each notebook and demo also declares its own
 dependencies in a PEP 723 header, so running a single notebook needs no prior
 `uv sync`.
 
-To preview the Lecture 3 Markdown deck with live reload while editing text:
+To preview a Marp deck with live reload while editing text:
 
 ```bash
 npm ci
-npm run preview
+npm run preview:02
+npm run preview:03
 ```
 
-The embedded convolution demo is served from the built deck, so to try the
-interactive slide build the decks first (below) and open
+The embedded demos are served from the built deck, so the text preview
+(`npm run preview:02` or `npm run preview:03`) shows a placeholder instead of the
+interactive iframe. To try the interactive slides, build the decks first
+(below) and open
+<http://localhost:8000/02/neural-networks/> or
 <http://localhost:8000/03/cnn/>.
 
 ## 🎞 Build the slide decks
@@ -92,11 +107,28 @@ The decks can be exported as self-contained pages:
 python3 -m http.server --directory build 8000
 ```
 
-Then open <http://localhost:8000>. The build script writes the Marimo decks to
-`build/00/intro/` and `build/01/neural_networks/`, exports the interactive demos
-to `build/03/cnn/demos/`, and builds the Marp deck to `build/03/cnn/index.html`
-(it runs `npm ci` automatically on the first build if the Node dependencies are
-missing). It also copies the figures and adds `index.html` as a landing page.
+Then open <http://localhost:8000>. The build script:
+
+- writes Lecture 1 to `build/00/intro/`;
+- exports the Lecture 2 demos to
+  `build/02/neural-networks/demos/{neuron,stacking}/`, copies the generated
+  figures to `build/02/neural-networks/assets/02/`, and builds
+  `slides/02-neural-networks.md` to `build/02/neural-networks/index.html`;
+- exports the Lecture 3 demos to `build/03/cnn/demos/` and builds
+  `slides/03-cnn.md` to `build/03/cnn/index.html`;
+- checks that every iframe and local image target in the built decks exists;
+- copies `index.html` as the landing page.
+
+The build is staged in a temporary directory and replaces `build/` only after
+every export and the target check succeed. It runs `npm ci` automatically on the
+first build if the Node dependencies are missing.
+
+The Lecture 2 SVG figures are generated from `scripts/figures_02.py`. To
+regenerate them:
+
+```bash
+uv run python scripts/figures_02.py
+```
 
 A GitHub Actions workflow (`.github/workflows/build-decks.yml`) builds the same
 artifacts on every push, publishes them to GitHub Pages, and uploads them as a
@@ -117,29 +149,62 @@ The decks are deployed to GitHub Pages:
 
 ```
 notebooks/
-  00/intro.py                  # Lecture 1: Introduction
-  01/neural_networks.py        # Lecture 2: Neural networks
+  00/intro.py                  # Lecture 1: Introduction (Marimo deck)
+  02/neuron_demo.py            # Lecture 2: interactive neuron demo
+  02/stacking_demo.py          # Lecture 2: interactive stacking-neurons demo
   03/convolution_demo.py       # Lecture 3: interactive convolution demo
   03/stride_padding_demo.py    # Lecture 3: stride/padding/filter-size demo
-  */layouts/*.slides.json      # Marimo slide layout
+  */layouts/*.slides.json      # Marimo slide layout (Lecture 1)
   */media/                     # Figures used by the notebooks
 slides/
+  02-neural-networks.md        # Lecture 2: Neural Networks (Marp)
   03-cnn.md                    # Lecture 3: Convolutional Neural Networks (Marp)
-slide_pdfs/                    # Original lecture slides (PDF)
-scripts/build_decks.sh         # Export all decks to build/
+  assets/02/*.svg              # Generated Lecture 2 figures
+scripts/
+  build_decks.sh               # Export all decks to build/
+  figures_02.py                # Generate the Lecture 2 SVG figures
+slide_pdfs/                    # Static PDF exports of the lecture slides
 package.json / package-lock.json  # Pinned Marp CLI
 index.html                     # Landing page for the exported decks
 ```
 
+The path numbering now matches the lecture numbers: Lecture 2 lives at
+`02/neural-networks/`. The previous `01/neural_networks/` page is retired and
+does not redirect.
+
+## ➕ Add a lecture
+
+1. Add the source: a Marp deck at `slides/NN-topic.md`, or a Marimo notebook
+   deck at `notebooks/NN/topic.py`. Put any interactive Marimo demos in
+   `notebooks/NN/`.
+2. Add a build block in `scripts/build_decks.sh` that exports the deck (and
+   demos, if any) and copies its local images to the matching `build/NN/.../`
+   directory.
+3. Reference local images relative to the deck source so the build target check
+   can verify them; do not commit external images copied from other sources.
+4. Add the lecture to `index.html` and this README (content, layout and
+   readings).
+5. Run `./scripts/build_decks.sh`, serve `build/` over HTTP, and check every
+   slide and interactive demo.
+
 ## 📚 Reading
 
-The course follows the optional textbook *Deep Learning* by Goodfellow, Bengio
-and Courville (MIT Press, 2016), available free at
-[deeplearningbook.org](https://www.deeplearningbook.org).
+The course follows the free online textbook *Dive into Deep Learning*
+([d2l.ai](https://d2l.ai)), cited by section. Primary papers are used where the
+textbook has no matching section. The current d2l.ai edition is 2026.12.02.
 
-- Lecture 1: no required reading; the lecture is an overview.
-- Lecture 2: Chapter 6, *Deep Feedforward Networks*.
-- Lecture 3: Chapter 9, *Convolutional Networks*.
+- Lecture 1: overview; no required reading.
+- Lecture 2: §2.1 Linear Regression; §3.1 Softmax Regression; §3.4 Measuring
+  Classifiers; §4.1 Multilayer Perceptrons; §4.3 Backpropagation; §4.4 Numerical
+  Stability and Initialization; §4.5 Generalization in Deep Learning; §5.1
+  Modules and Model Construction; §9.1 Gradient Descent; §9.2 Stochastic
+  Gradient Descent; §22.3 The Chain Rule of Calculus for Univariate and
+  Multivariate Functions; §22.5 Automatic Differentiation. Primary source for
+  universal approximation: Hornik (1991), *Neural Networks* 4(2):251–257.
+- Lecture 3: §6 Convolutional Neural Networks.
+
+d2l examples use deep-learning frameworks to illustrate concepts; course
+assignments follow the course implementation rules.
 
 ## 🙏 Acknowledgements
 

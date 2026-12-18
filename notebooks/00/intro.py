@@ -674,9 +674,9 @@ def _(mo):
 
     **Curriculum**
 
-    - Optional textbook: *Deep Learning*, Goodfellow, Bengio & Courville
-      (2016), free at [deeplearningbook.org](https://www.deeplearningbook.org).
-    - Recent papers for the topics where the book is out of date.
+    - Main textbook: *Dive into Deep Learning*, free online at
+      [d2l.ai](https://d2l.ai).
+    - Primary papers where the textbook has no section.
     - These notebooks.
 
     **Roadmap**
@@ -742,7 +742,8 @@ def _(mo):
 
     <br>
 
-    *Reading:* Goodfellow, Bengio & Courville, Chapter 6.
+    *Reading:* *Dive into Deep Learning*,
+    [§4.1 Multilayer Perceptrons](https://d2l.ai/chapter_multilayer-perceptrons/mlp.html).
     """
         + footer(19)
     )
