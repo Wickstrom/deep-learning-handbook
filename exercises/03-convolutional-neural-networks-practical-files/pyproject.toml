@@ -1,0 +1,13 @@
+[project]
+name = "fys-3033-practical-03"
+version = "0.1.0"
+description = "FYS-3033 Lecture 3 practical exercise: convolution from scratch"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scipy",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

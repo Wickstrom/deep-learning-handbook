@@ -95,13 +95,21 @@ pack_zip exercises/02-neural-networks-practical-files \
 pack_zip exercises/02-neural-networks-logreg-files \
     "$STAGE/02/neural-networks/exercises-practical-logreg-files.zip"
 
-echo "→ Lecture 3: Convolutional Neural Networks (Marp + Marimo demos)"
+echo "→ Lecture 3: Convolutional Neural Networks (Marp + Marimo demos + exercises)"
 "$UV" run marimo export html-wasm notebooks/03/convolution_demo.py \
     -o "$STAGE/03/cnn/demos/convolution" --mode run --no-show-code
 "$UV" run marimo export html-wasm notebooks/03/stride_padding_demo.py \
     -o "$STAGE/03/cnn/demos/stride_padding" --mode run --no-show-code
 "$MARP" --html --allow-local-files \
     --output "$STAGE/03/cnn/index.html" slides/03-convolutional-neural-networks.md
+"$MARP" --html --allow-local-files \
+    --output "$STAGE/03/cnn/exercises-understanding.html" \
+    exercises/03-convolutional-neural-networks-understanding.md
+"$MARP" --html --allow-local-files \
+    --output "$STAGE/03/cnn/exercises-practical.html" \
+    exercises/03-convolutional-neural-networks-practical.md
+pack_zip exercises/03-convolutional-neural-networks-practical-files \
+    "$STAGE/03/cnn/exercises-practical-files.zip"
 
 cp index.html "$STAGE/index.html"
 find "$STAGE" -name 'CLAUDE.md' -delete
@@ -125,6 +133,8 @@ decks = [
     root / "02/neural-networks/exercises-understanding.html",
     root / "02/neural-networks/exercises-practical.html",
     root / "03/cnn/index.html",
+    root / "03/cnn/exercises-understanding.html",
+    root / "03/cnn/exercises-practical.html",
 ]
 sources = sorted((repo / "slides").glob("*.md"))
 sources += sorted((repo / "exercises").glob("*.md"))

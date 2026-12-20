@@ -4,7 +4,7 @@ Slides and exercises for **FYS-3033 Deep Learning** at UiT The Arctic University
 
 [Course site](https://wickstrom.github.io/deep-learning-handbook/) · [Textbook](https://d2l.ai)
 
-> **Under development.** Lectures 1–3 are drafted. Later lectures are placeholders.
+> **Under development.** Lectures 1–2 are drafted. Lecture 3 exercises are ready; its slides and later lectures are placeholders.
 
 ## Course material
 
@@ -27,13 +27,21 @@ Slides and exercises for **FYS-3033 Deep Learning** at UiT The Arctic University
 [![Download practical files](https://img.shields.io/badge/-Download%20practical%20files-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/02/neural-networks/exercises-practical-files.zip)
 [![Download logistic regression files](https://img.shields.io/badge/-Download%20logistic%20regression%20files-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/02/neural-networks/exercises-practical-logreg-files.zip)
 
-### Lectures 3–15
+### 3. Convolutional neural networks — 27 January
+
+*Under development.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/03/cnn/index.html)
+[![Understanding exercises](https://img.shields.io/badge/-Understanding%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/03/cnn/exercises-understanding.html)
+[![Practical exercises](https://img.shields.io/badge/-Practical%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/03/cnn/exercises-practical.html)
+[![Download practical files](https://img.shields.io/badge/-Download%20practical%20files-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/03/cnn/exercises-practical-files.zip)
+
+### Lectures 4–15
 
 *Under development.*
 
 | Lecture | Date | Slides | Exercises |
 |---|---|---|---|
-| 3. Convolutional neural networks | 27 January | [Slides](https://wickstrom.github.io/deep-learning-handbook/03/cnn/index.html) | [Exercises](exercises/03-convolutional-neural-networks.md) |
 | 4. Architectures, segmentation and detection | 29 January | [Slides](slides/04-architectures-segmentation-detection.md) | [Exercises](exercises/04-architectures-segmentation-detection.md) |
 | 5. Visualization and uncertainty | 3 February | [Slides](slides/05-visualization-and-uncertainty.md) | [Exercises](exercises/05-visualization-and-uncertainty.md) |
 | 6. Introduction to recurrent neural networks | 5 February | [Slides](slides/06-recurrent-neural-networks-intro.md) | [Exercises](exercises/06-recurrent-neural-networks-intro.md) |
