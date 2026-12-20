@@ -1,0 +1,198 @@
+---
+marp: true
+theme: default
+paginate: true
+size: 16:9
+math: katex
+style: |
+  section {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 25px;
+    line-height: 1.36;
+    color: #0f172a;
+    padding: 34px 54px 44px;
+  }
+  section h1 {
+    font-size: 54px;
+    color: #0f172a;
+    margin-bottom: 12px;
+  }
+  section h2 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 12px 0;
+    padding-bottom: 6px;
+    border-bottom: 3px solid #2563eb;
+    display: inline-block;
+  }
+  section p {
+    margin: 0.32em 0;
+  }
+  section ul, section ol {
+    margin: 0.3em 0 0.3em 1.05em;
+  }
+  section li {
+    margin: 0.24em 0;
+  }
+  section strong {
+    color: #0f172a;
+  }
+  section a {
+    color: #2563eb;
+    text-decoration: none;
+  }
+  section code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+  }
+  section .katex-display {
+    font-size: 1.12em;
+    margin: 0.5em 0;
+  }
+  section blockquote {
+    border-left: 4px solid #2563eb;
+    background: #eff6ff;
+    padding: 12px 18px;
+    margin: 0.5em 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 1.02em;
+  }
+  section table {
+    margin: 0.45em auto;
+    border-collapse: collapse;
+    font-size: 1.05em;
+  }
+  section th, section td {
+    padding: 4px 20px;
+  }
+  section::after {
+    color: #94a3b8;
+    font-size: 14px;
+  }
+  .callout {
+    border-left: 4px solid #2563eb;
+    background: #eff6ff;
+    padding: 10px 16px;
+    border-radius: 0 8px 8px 0;
+  }
+---
+
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+# Understanding exercises
+
+**Backpropagation and vanishing gradients**
+
+FYS-3033 — Deep Learning · UiT The Arctic University of Norway
+
+*Lecture 1*
+
+---
+
+## Multilayer perceptron notation
+
+Consider a multilayer perceptron with $L$ layers. Layer $0$ is the input and layer $L$ is the output. Let $k_l$ be the number of units in layer $l$, and consider sample $i$.
+
+$$z_j^{(l)}(i) = \sum_{k=1}^{k_{l-1}} w_{jk}^{(l)} a_k^{(l-1)}(i) + b_j^{(l)}$$
+
+$$a_j^{(l)}(i) = f\!\left(z_j^{(l)}(i)\right)$$
+
+where $a_k^{(0)}(i)=x_k(i)$ is the input and $a_k^{(L)}(i)=\hat{y}_k(i)$ is the network output.
+
+---
+
+## Backpropagation: output layer
+
+Consider one sample and the cost function
+
+$$C = \frac{1}{2}\sum_{j=1}^{k_L}\left(\hat{y}_j - y_j\right)^2.$$
+
+Show that the gradient with respect to a weight in the output layer is
+
+$$\frac{\partial C}{\partial w_{jk}^{(L)}} = \delta_j^{(L)} a_k^{(L-1)}, \qquad \delta_j^{(L)} = \left(\hat{y}_j - y_j\right) f'\!\left(z_j^{(L)}\right),$$
+
+and that the gradient with respect to an output-layer bias is
+
+$$\frac{\partial C}{\partial b_j^{(L)}} = \delta_j^{(L)}.$$
+
+---
+
+## Backpropagation: hidden layer
+
+Show that the gradient with respect to a weight in hidden layer $L-1$ is
+
+$$\frac{\partial C}{\partial w_{km}^{(L-1)}} = \delta_k^{(L-1)} a_m^{(L-2)},$$
+
+where
+
+$$\delta_k^{(L-1)} = f'\!\left(z_k^{(L-1)}\right)\sum_{j=1}^{k_L} w_{jk}^{(L)} \delta_j^{(L)},$$
+
+and that the gradient with respect to the bias is
+
+$$\frac{\partial C}{\partial b_k^{(L-1)}} = \delta_k^{(L-1)}.$$
+
+> Starting at the output layer, the same rule applies at every hidden layer: the error is propagated backwards.
+
+---
+
+## Vanishing gradients: a simple network
+
+Consider a network with **three hidden layers**, one neuron in each layer, and one sample. For each layer $l=1,\dots,4$:
+
+$$z^{(l)} = w^{(l)} a^{(l-1)} + b^{(l)}, \qquad a^{(l)} = f\!\left(z^{(l)}\right),$$
+
+with $a^{(0)}=x$ and $a^{(4)}=\hat{y}$. The cost is the mean squared error
+
+$$C_{\mathrm{MSE}}(y,\hat{y}) = \frac{1}{2}\left(\hat{y}-y\right)^2.$$
+
+Using the backpropagation equations, find the gradients with respect to the weight and bias of the second hidden layer:
+
+$$\frac{\partial C}{\partial w^{(2)}}, \qquad \frac{\partial C}{\partial b^{(2)}}.$$
+
+---
+
+## Sigmoid activation
+
+The logistic sigmoid is
+
+$$f_s(x) = \frac{1}{1+e^{-x}}.$$
+
+Show that its derivative can be written as
+
+$$\frac{d f_s(x)}{d x} = f_s(x)\left(1 - f_s(x)\right).$$
+
+Hint: use the identity
+
+$$\frac{e^{-x}}{1+e^{-x}} = \frac{e^{-x}+1-1}{1+e^{-x}}.$$
+
+Plot $f_s(x)$ and its derivative together.
+
+---
+
+## Tanh activation
+
+The hyperbolic tangent is
+
+$$f_t(x) = \tanh(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}}.$$
+
+Show that its derivative can be written as
+
+$$\frac{d f_t(x)}{d x} = 1 - f_t(x)^2.$$
+
+Hint: use the identity
+
+$$(a+b)^2 - (a-b)^2 = 4ab.$$
+
+Plot $f_t(x)$ and its derivative together.
+
+---
+
+## Vanishing and exploding gradients
+
+Using the results from the previous slides:
+
+- Explain how the **vanishing gradient** problem can occur.
+- For which of the two activation functions, sigmoid or tanh, is the vanishing gradient problem most likely to take place?
+- Discuss how trying to counteract the vanishing gradient problem can lead to the opposite problem, namely **exploding gradients**.

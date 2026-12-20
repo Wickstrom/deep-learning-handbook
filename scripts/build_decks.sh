@@ -1,19 +1,11 @@
 #!/usr/bin/env bash
 #
-# Export the lecture decks:
-#   - Lecture 1 is a Marimo notebook exported to WebAssembly.
-#   - Lectures 2 and 3 are Marp Markdown decks. Their interactive demos are
-#     Marimo notebooks exported to WebAssembly and embedded with iframes.
+# Build the Markdown/Marp decks and export the interactive Marimo demos.
 #
 #   ./scripts/build_decks.sh
 #   python3 -m http.server --directory build 8000
 #
-# The build is staged in a temporary directory and replaces build/ only after
-# every export and the iframe/image target check succeed.
-#
-# The script uses the Python environment created by `uv sync` and the Node
-# dependencies pinned in package-lock.json (`npm ci`, run automatically on the
-# first build).
+# The build is staged and replaces build/ only after all checks succeed.
 
 set -euo pipefail
 
@@ -45,42 +37,19 @@ cleanup() { rm -rf "$STAGE"; }
 trap cleanup EXIT
 
 mkdir -p \
-    "$STAGE/00" \
+    "$STAGE/01/intro/assets" \
     "$STAGE/02/neural-networks/assets" \
     "$STAGE/02/neural-networks/demos" \
     "$STAGE/03/cnn/demos"
 
-echo "→ Lecture 1: Introduction (Marimo)"
-"$UV" run marimo export html-wasm notebooks/00/intro.py \
-    -o "$STAGE/00/intro" --mode run --no-show-code
-# marimo exports its own assets but not the notebook's media directory, so the
-# figures have to sit next to the generated index.html.
-cp -R notebooks/00/media "$STAGE/00/intro/"
-
-echo "→ Lecture 2: Neural Networks (Marp + Marimo demos)"
-"$UV" run marimo export html-wasm notebooks/02/neuron_demo.py \
-    -o "$STAGE/02/neural-networks/demos/neuron" --mode run --no-show-code
-"$UV" run marimo export html-wasm notebooks/02/stacking_demo.py \
-    -o "$STAGE/02/neural-networks/demos/stacking" --mode run --no-show-code
-# Keep the generated SVG figures next to the deck for local-file references.
-cp -R slides/assets/02 "$STAGE/02/neural-networks/assets/02"
-"$MARP" --html --allow-local-files \
-    --output "$STAGE/02/neural-networks/index.html" slides/02-neural-networks.md
-
-echo "→ Lecture 2 exercises (Marp + starter files)"
-"$MARP" --html --allow-local-files \
-    --output "$STAGE/02/neural-networks/exercises-understanding.html" \
-    exercises/02-neural-networks-understanding.md
-"$MARP" --html --allow-local-files \
-    --output "$STAGE/02/neural-networks/exercises-practical.html" \
-    exercises/02-neural-networks-practical.md
-"$UV" run python - "$STAGE/02/neural-networks/exercises-practical-files.zip" <<'PY'
+pack_zip() {
+    "$UV" run python - "$1" "$2" <<'PY'
 import sys
 import zipfile
 from pathlib import Path
 
-source = Path("exercises/02-neural-networks-practical-files")
-output = Path(sys.argv[1])
+source = Path(sys.argv[1])
+output = Path(sys.argv[2])
 with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
     for path in sorted(source.rglob("*")):
         if not path.is_file():
@@ -92,6 +61,37 @@ with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
             continue
         archive.write(path, Path(source.name) / relative)
 PY
+}
+
+echo "→ Lecture 1: Introduction (Marp + exercises)"
+cp -R slides/assets/01 "$STAGE/01/intro/assets/01"
+"$MARP" --html --allow-local-files \
+    --output "$STAGE/01/intro/index.html" slides/01-intro.md
+"$MARP" --html --allow-local-files \
+    --output "$STAGE/01/intro/exercises-understanding.html" \
+    exercises/01-intro-understanding.md
+"$MARP" --html --allow-local-files \
+    --output "$STAGE/01/intro/exercises-practical.html" \
+    exercises/01-intro-practical.md
+pack_zip exercises/01-intro-practical-files \
+    "$STAGE/01/intro/exercises-practical-files.zip"
+
+echo "→ Lecture 2: Neural Networks (Marp + Marimo demos + exercises)"
+"$UV" run marimo export html-wasm notebooks/02/neuron_demo.py \
+    -o "$STAGE/02/neural-networks/demos/neuron" --mode run --no-show-code
+"$UV" run marimo export html-wasm notebooks/02/stacking_demo.py \
+    -o "$STAGE/02/neural-networks/demos/stacking" --mode run --no-show-code
+cp -R slides/assets/02 "$STAGE/02/neural-networks/assets/02"
+"$MARP" --html --allow-local-files \
+    --output "$STAGE/02/neural-networks/index.html" slides/02-neural-networks.md
+"$MARP" --html --allow-local-files \
+    --output "$STAGE/02/neural-networks/exercises-understanding.html" \
+    exercises/02-neural-networks-understanding.md
+"$MARP" --html --allow-local-files \
+    --output "$STAGE/02/neural-networks/exercises-practical.html" \
+    exercises/02-neural-networks-practical.md
+pack_zip exercises/02-neural-networks-practical-files \
+    "$STAGE/02/neural-networks/exercises-practical-files.zip"
 
 echo "→ Lecture 3: Convolutional Neural Networks (Marp + Marimo demos)"
 "$UV" run marimo export html-wasm notebooks/03/convolution_demo.py \
@@ -102,8 +102,6 @@ echo "→ Lecture 3: Convolutional Neural Networks (Marp + Marimo demos)"
     --output "$STAGE/03/cnn/index.html" slides/03-convolutional-neural-networks.md
 
 cp index.html "$STAGE/index.html"
-
-# marimo drops a CLAUDE.md next to each export; it is not part of the site.
 find "$STAGE" -name 'CLAUDE.md' -delete
 
 echo "→ Checking iframe and image targets"
@@ -116,10 +114,18 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 root = Path(sys.argv[1]).resolve()
+repo = root.parent
 decks = [
+    root / "01/intro/index.html",
+    root / "01/intro/exercises-understanding.html",
+    root / "01/intro/exercises-practical.html",
     root / "02/neural-networks/index.html",
+    root / "02/neural-networks/exercises-understanding.html",
+    root / "02/neural-networks/exercises-practical.html",
     root / "03/cnn/index.html",
 ]
+sources = sorted((repo / "slides").glob("*.md"))
+sources += sorted((repo / "exercises").glob("*.md"))
 pattern = re.compile(
     r"<(?:iframe|img)\b[^>]*?\bsrc\s*=\s*[\"']([^\"']+)[\"']",
     re.IGNORECASE,
@@ -127,36 +133,29 @@ pattern = re.compile(
 
 missing: list[str] = []
 checked = 0
-for deck in decks:
-    if not deck.exists():
-        missing.append(f"missing deck: {deck.relative_to(root)}")
-        continue
-    text = deck.read_text(encoding="utf-8", errors="ignore")
+
+def check(text: str, base: Path, label: str, skip_demos: bool = False) -> None:
+    global checked
     for src in pattern.findall(text):
         if src.startswith(("data:", "http://", "https://", "//", "#")):
             continue
         target_path = unquote(urlsplit(src).path)
-        if not target_path:
+        if not target_path or (skip_demos and target_path.startswith("demos/")):
             continue
-        target = (deck.parent / target_path).resolve()
         checked += 1
-        if not target.exists():
-            missing.append(f"{deck.relative_to(root)} -> {src}")
+        if not (base / target_path).resolve().exists():
+            missing.append(f"{label} -> {src}")
 
-# Marp may inline local images, so also check the Lecture 2 source references.
-source = (root.parent / "slides/02-neural-networks.md").resolve()
-if not source.exists():
-    missing.append("missing source: slides/02-neural-networks.md")
-else:
-    for src in pattern.findall(source.read_text(encoding="utf-8")):
-        if src.startswith(("data:", "http://", "https://", "//", "#")):
-            continue
-        target_path = unquote(urlsplit(src).path)
-        if not target_path or target_path.startswith("demos/"):
-            continue
-        checked += 1
-        if not (source.parent / target_path).resolve().exists():
-            missing.append(f"slides/02-neural-networks.md -> {src}")
+for deck in decks:
+    if not deck.exists():
+        missing.append(f"missing deck: {deck.relative_to(root)}")
+        continue
+    check(deck.read_text(encoding="utf-8", errors="ignore"), deck.parent,
+          str(deck.relative_to(root)))
+
+for source in sources:
+    check(source.read_text(encoding="utf-8", errors="ignore"), source.parent,
+          str(source.relative_to(repo)), skip_demos=True)
 
 if missing:
     print("error: broken iframe/image targets:", file=sys.stderr)
@@ -166,10 +165,8 @@ if missing:
 print(f"✓ checked {checked} iframe/image targets")
 PY
 
-# GitHub Pages must not run the site through Jekyll.
 touch "$STAGE/.nojekyll"
 
-# Replace build/ only after all steps succeeded.
 rm -rf "$OUT.prev"
 if [ -d "$OUT" ]; then
     mv "$OUT" "$OUT.prev"

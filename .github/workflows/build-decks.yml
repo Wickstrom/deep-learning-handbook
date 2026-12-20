@@ -1,6 +1,6 @@
 name: Build and deploy slide decks
 
-# Export the Marimo notebooks as WASM slide decks and publish them to GitHub
+# Build the Markdown/Marp decks and Marimo demos, then publish them to GitHub
 # Pages at https://wickstrom.github.io/deep-learning-handbook/.
 #
 # The repository is private, but Pages sites on paid plans are publicly

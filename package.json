@@ -6,6 +6,7 @@
   "scripts": {
     "build": "./scripts/build_decks.sh",
     "preview": "marp --html --allow-local-files --preview slides/03-convolutional-neural-networks.md",
+    "preview:01": "marp --html --allow-local-files --preview slides/01-intro.md",
     "preview:02": "marp --html --allow-local-files --preview slides/02-neural-networks.md",
     "preview:03": "marp --html --allow-local-files --preview slides/03-convolutional-neural-networks.md"
   },
