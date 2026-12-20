@@ -29,13 +29,13 @@ equivariance, parameter count versus a fully connected layer.
 
 ---
 
-## CNN architectures
+## Convolutional neural network architectures
 
 *Slides in preparation.*
 
 <!--
-Planned topics: convolution, pooling, stride and padding, classic CNN
-architectures, and modern convolutional blocks.
+Planned topics: convolution, pooling, stride and padding, classic convolutional
+network architectures, and modern convolutional blocks.
 -->
 
 ---

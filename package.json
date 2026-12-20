@@ -5,9 +5,9 @@
   "description": "Lecture slides for FYS-3033 Deep Learning (UiT)",
   "scripts": {
     "build": "./scripts/build_decks.sh",
-    "preview": "marp --html --allow-local-files --preview slides/03-cnn.md",
+    "preview": "marp --html --allow-local-files --preview slides/03-convolutional-neural-networks.md",
     "preview:02": "marp --html --allow-local-files --preview slides/02-neural-networks.md",
-    "preview:03": "marp --html --allow-local-files --preview slides/03-cnn.md"
+    "preview:03": "marp --html --allow-local-files --preview slides/03-convolutional-neural-networks.md"
   },
   "devDependencies": {
     "@marp-team/marp-cli": "^4.5.1"

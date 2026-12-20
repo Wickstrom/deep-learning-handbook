@@ -11,14 +11,14 @@ notebooks exported to WebAssembly and embedded in the slides as iframes. The
 two formats will coexist until Lecture 1 is migrated; new lectures use Marp
 with iframe demos.
 
-> **🚧 Under construction.** This repository currently covers the first three
-> lectures; Lecture 3 is still a work-in-progress Marp deck. Exercise notebooks
-> and the remaining lectures are not written yet, and the material is still
-> being revised — expect changes.
+> **🚧 Under construction.** The first three lectures are drafted; Lecture 3 is
+> still a work-in-progress Marp deck. Lectures 4–15 have placeholder slide decks
+> and exercise sheets in the course plan, and the material is still being
+> revised — expect changes.
 
 ## 📑 Content
 
-### 1. Introduction to deep learning
+### 1. Introduction to deep learning — 22 January
 
 - What deep learning is, and where it is used
 - A short history: hand-crafted features, ImageNet, and the deep learning moment
@@ -28,8 +28,9 @@ with iframe demos.
 - Course overview and practical information
 
 [![Notebook](https://img.shields.io/badge/-Notebook-blue?logo=marimo&style=flat&labelColor=gray)](notebooks/00/intro.py)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](exercises/01-intro.md)
 
-### 2. Neural networks
+### 2. Neural networks and backpropagation — 22 January
 
 - The supervised learning setup
 - The artificial neuron: weights, bias, pre-activation and activation
@@ -49,8 +50,9 @@ Interactive demos:
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/02/neural-networks/index.html)
 [![Source](https://img.shields.io/badge/-Markdown-lightgrey?logo=markdown&style=flat&labelColor=gray)](slides/02-neural-networks.md)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](exercises/02-neural-networks.md)
 
-### 3. Convolutional neural networks
+### 3. Convolutional neural networks — 27 January
 
 > **Work in progress.** The deck is a Markdown/[Marp](https://marp.app/)
 > presentation with two placeholder slides so far, plus interactive slides.
@@ -62,7 +64,91 @@ Interactive demos:
 - Two placeholder slides for the remaining lecture content
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/03/cnn/index.html)
-[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](exercises/03-cnn.md)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](exercises/03-convolutional-neural-networks.md)
+
+### 4. Architectures, segmentation and detection — 29 January
+
+*Slides and exercises in preparation.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](slides/04-architectures-segmentation-detection.md)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](exercises/04-architectures-segmentation-detection.md)
+
+### 5. Visualization and uncertainty — 3 February
+
+*Slides and exercises in preparation.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](slides/05-visualization-and-uncertainty.md)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](exercises/05-visualization-and-uncertainty.md)
+
+### 6. Introduction to recurrent neural networks — 5 February
+
+*Slides and exercises in preparation.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](slides/06-recurrent-neural-networks-intro.md)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](exercises/06-recurrent-neural-networks-intro.md)
+
+### 7. Recurrent neural networks, gated recurrent units and long short-term memory — 10 February
+
+*Slides and exercises in preparation.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](slides/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory.md)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](exercises/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory.md)
+
+### 8. Attention and application vision — 12 February
+
+*Slides and exercises in preparation.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](slides/08-attention-and-application-vision.md)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](exercises/08-attention-and-application-vision.md)
+
+### 9. Autoencoders — 3 March
+
+*Slides and exercises in preparation.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](slides/09-autoencoders.md)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](exercises/09-autoencoders.md)
+
+### 10. Variational autoencoders — 5 March
+
+*Slides and exercises in preparation.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](slides/10-variational-autoencoders.md)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](exercises/10-variational-autoencoders.md)
+
+### 11. Generative adversarial networks — 10 March
+
+*Slides and exercises in preparation.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](slides/11-generative-adversarial-networks.md)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](exercises/11-generative-adversarial-networks.md)
+
+### 12. Special topics — 12 March
+
+*Slides and exercises in preparation.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](slides/12-special-topics.md)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](exercises/12-special-topics.md)
+
+### 13. Initialization, dropout, batch normalization and data augmentation — 17 March
+
+*Slides and exercises in preparation.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](slides/13-initialization-dropout-batch-normalization-data-augmentation.md)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](exercises/13-initialization-dropout-batch-normalization-data-augmentation.md)
+
+### 14. Transfer learning and loss surface — 19 March
+
+*Slides and exercises in preparation.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](slides/14-transfer-learning-and-loss-surface.md)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](exercises/14-transfer-learning-and-loss-surface.md)
+
+### 15. Repetition — week 15
+
+*Slides and exercises in preparation.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](slides/15-repetition.md)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](exercises/15-repetition.md)
 
 ## 💻 Run the notebooks locally
 
@@ -115,7 +201,7 @@ Then open <http://localhost:8000>. The build script:
   figures to `build/02/neural-networks/assets/02/`, and builds
   `slides/02-neural-networks.md` to `build/02/neural-networks/index.html`;
 - exports the Lecture 3 demos to `build/03/cnn/demos/` and builds
-  `slides/03-cnn.md` to `build/03/cnn/index.html`;
+  `slides/03-convolutional-neural-networks.md` to `build/03/cnn/index.html`;
 - checks that every iframe and local image target in the built decks exists;
 - copies `index.html` as the landing page.
 
@@ -156,9 +242,12 @@ notebooks/
   03/stride_padding_demo.py    # Lecture 3: stride/padding/filter-size demo
   */layouts/*.slides.json      # Marimo slide layout (Lecture 1)
   */media/                     # Figures used by the notebooks
+exercises/
+  01-intro.md … 15-repetition.md  # Exercise sheet placeholders
 slides/
-  02-neural-networks.md        # Lecture 2: Neural Networks (Marp)
-  03-cnn.md                    # Lecture 3: Convolutional Neural Networks (Marp)
+  02-neural-networks.md        # Lecture 2: Neural Networks and Backpropagation (Marp)
+  03-convolutional-neural-networks.md  # Lecture 3: Convolutional Neural Networks (Marp)
+  04-…–15-….md                 # Placeholder decks for Lectures 4–15
   assets/02/*.svg              # Generated Lecture 2 figures
 scripts/
   build_decks.sh               # Export all decks to build/

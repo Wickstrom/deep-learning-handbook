@@ -73,7 +73,7 @@ echo "→ Lecture 3: Convolutional Neural Networks (Marp + Marimo demos)"
 "$UV" run marimo export html-wasm notebooks/03/stride_padding_demo.py \
     -o "$STAGE/03/cnn/demos/stride_padding" --mode run --no-show-code
 "$MARP" --html --allow-local-files \
-    --output "$STAGE/03/cnn/index.html" slides/03-cnn.md
+    --output "$STAGE/03/cnn/index.html" slides/03-convolutional-neural-networks.md
 
 cp index.html "$STAGE/index.html"
 
