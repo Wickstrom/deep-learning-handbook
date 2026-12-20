@@ -1,8 +1,10 @@
 # Lecture 2 practical exercise — logistic regression loops
 
 Train a logistic regression model on two moons with NumPy. The model
-(`model.py`), the data loading (`data.py`) and the plotting are complete. You
-fill in only the **training loop** and the **evaluation loop** in `train.py`.
+(`model.py`, one sigmoid output with mean squared error — the same pieces as
+the Lecture 1 practical), the data loading (`data.py`) and the plotting are
+complete. You fill in only the **training loop** and the **evaluation loop** in
+`train.py`.
 
 ## Requirements
 

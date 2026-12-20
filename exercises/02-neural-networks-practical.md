@@ -139,7 +139,7 @@ In `mlp/losses.py`:
 
 ## Exercise 2 — Logistic regression: write the loops
 
-A **logistic regression** model is already implemented for you: weights, sigmoid, loss and gradients, the update step, data loading and plotting are all complete.
+A **logistic regression** model is already implemented for you: one sigmoid output with **mean squared error** (the same pieces as the Lecture 1 practical), gradients, the update step, data loading and plotting are all complete.
 
 **Your task:** implement only the two loops in `train.py`:
 
