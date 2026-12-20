@@ -108,11 +108,11 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 - Do not use PyTorch, TensorFlow, Keras or similar deep-learning frameworks.
 - Input: a single-channel synthetic test image with simple shapes.
 - Filters: the two $3\times3$ edge detectors from the course exercises.
-- We use the deep-learning convention
+- For an input image $\mathbf{X}$ and filter $\mathbf{W}$, we use the deep-learning convention for the output entries
 
   $$y_{i,j} = \sum_{k,m} w_{k,m}\, x^{\mathrm{pad}}_{i s + k,\; j s + m}$$
 
-  which is technically cross-correlation.
+  which is technically cross-correlation. Scalars are lowercase non-bold ($x_{i,j}$, $w_{k,m}$) and arrays are uppercase bold ($\mathbf{X}$, $\mathbf{W}$).
 
 <div class="callout">
 

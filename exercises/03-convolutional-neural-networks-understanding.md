@@ -93,11 +93,11 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ## Notation: cross-correlation and output size
 
-A filter $w \in \mathbb{R}^{F_H \times F_W}$ slides over an input $x \in \mathbb{R}^{H \times W}$. With zero padding $p$ and stride $s$, the output is
+A filter matrix $\mathbf{W} \in \mathbb{R}^{F_H \times F_W}$ slides over an input image $\mathbf{X} \in \mathbb{R}^{H \times W}$. With zero padding $p$ and stride $s$, the output feature map $\mathbf{Y} \in \mathbb{R}^{H_{\mathrm{out}} \times W_{\mathrm{out}}}$ has entries
 
 $$y_{i,j} = \sum_{k=0}^{F_H-1} \sum_{m=0}^{F_W-1} w_{k,m}\, x^{\mathrm{pad}}_{i s + k,\; j s + m}, \qquad i = 0,\dots,H_{\mathrm{out}}-1,\quad j = 0,\dots,W_{\mathrm{out}}-1$$
 
-where $x^{\mathrm{pad}}$ is $x$ surrounded by $p$ zeros. Deep-learning libraries call this *convolution*; mathematically it is cross-correlation. For multi-channel input, each filter has one $F_H \times F_W$ slice per input channel and the results are summed over channels.
+where $\mathbf{X}^{\mathrm{pad}}$ is $\mathbf{X}$ surrounded by $p$ zeros. The notation is: scalars are lowercase non-bold ($x_{i,j}$, $w_{k,m}$, $y_{i,j}$, $H$, $p$), vectors and matrices are uppercase bold ($\mathbf{X}$, $\mathbf{W}$, $\mathbf{Y}$), and random variables are uppercase non-bold ($X$, $Y$). Deep-learning libraries call this *convolution*; mathematically it is cross-correlation. For multi-channel input, each filter has one $F_H \times F_W$ slice per input channel and the results are summed over channels.
 
 ---
 
@@ -135,14 +135,14 @@ where $x^{\mathrm{pad}}$ is $x$ surrounded by $p$ zeros. Deep-learning libraries
 
 $$y_{i,j} = \sum_{k=0}^{F_H-1} \sum_{m=0}^{F_W-1} w_{k,m}\, x_{i+k,\; j+m}$$
 
-and a loss $L$ that depends on $y$.
+and a loss $\mathcal{L}$ that depends on the output $\mathbf{Y}$.
 
 **Task:** Show that
 
-$$\frac{\partial L}{\partial w_{k,m}} = \sum_{i,j} \frac{\partial L}{\partial y_{i,j}}\, x_{i+k,\; j+m}, \qquad
-\frac{\partial L}{\partial x_{a,b}} = \sum_{k,m} \frac{\partial L}{\partial y_{a-k,\; b-m}}\, w_{k,m},$$
+$$\frac{\partial \mathcal{L}}{\partial w_{k,m}} = \sum_{i,j} \frac{\partial \mathcal{L}}{\partial y_{i,j}}\, x_{i+k,\; j+m}, \qquad
+\frac{\partial \mathcal{L}}{\partial x_{a,b}} = \sum_{k,m} \frac{\partial \mathcal{L}}{\partial y_{a-k,\; b-m}}\, w_{k,m},$$
 
-where $\partial L / \partial y_{i,j}$ is taken as zero outside the output grid. Explain why the second formula is a convolution with the **flipped** filter.
+where $\partial \mathcal{L} / \partial y_{i,j}$ is taken as zero outside the output grid. Explain why the second formula is a convolution with the **flipped** filter.
 
 ---
 
@@ -156,9 +156,9 @@ $$y_{i,j} = \max_{a,b \in \{0,1\}} x_{2i+a,\; 2j+b}.$$
 
 1. Compute the forward output for
 
-   $$x = \begin{bmatrix} 1 & 3 & 2 & 0 \\ 4 & 2 & 1 & 5 \\ 0 & 1 & 3 & 2 \\ 2 & 6 & 4 & 1 \end{bmatrix}.$$
+   $$\mathbf{X} = \begin{bmatrix} 1 & 3 & 2 & 0 \\ 4 & 2 & 1 & 5 \\ 0 & 1 & 3 & 2 \\ 2 & 6 & 4 & 1 \end{bmatrix}.$$
 
-2. During backpropagation, where does $\partial L / \partial y_{i,j}$ go in $\partial L / \partial x$? Write the rule.
+2. During backpropagation, where does $\partial \mathcal{L} / \partial y_{i,j}$ go in $\partial \mathcal{L} / \partial x$? Write the rule.
 3. Max pooling has no parameters. Why does it still help a convolutional network?
 
 ---

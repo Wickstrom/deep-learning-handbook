@@ -93,9 +93,11 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ## Problem 1 — Softmax gives a probability distribution
 
-**Given:** the logits $z^{(L)} \in \mathbb{R}^C$ from the output layer and the softmax
+**Given:** the logits $\mathbf{Z}^{(L)} \in \mathbb{R}^C$ from the output layer and the softmax
 
 $$\hat{y}_i = \frac{\exp\!\left(z_i^{(L)}\right)}{\sum_{j=1}^{C} \exp\!\left(z_j^{(L)}\right)}, \qquad i = 1, \dots, C$$
+
+The notation is: scalars are lowercase non-bold ($z_i^{(L)}$, $\hat{y}_i$), vectors and matrices are uppercase bold ($\mathbf{Z}^{(L)}$, $\mathbf{Y}$, $\hat{\mathbf{Y}}$), and random variables are uppercase non-bold ($X$, $Y$).
 
 **Task:**
 
@@ -120,13 +122,13 @@ $$\frac{\partial \hat{y}_i}{\partial z_j^{(L)}} =
 
 ## Problem 3 — Cross-entropy loss
 
-**Given:** a one-hot encoded label $y$ (an object in class $k$ has $y = [0,\dots,1,\dots,0]$ with the $1$ in position $k$) and softmax probabilities $\hat{y}$, with the cross-entropy loss
+**Given:** a one-hot encoded label $\mathbf{Y}$ (an object in class $k$ has $\mathbf{Y} = [0,\dots,1,\dots,0]$ with the $1$ in position $k$) and softmax probabilities $\hat{\mathbf{Y}}$, with the cross-entropy loss
 
-$$C_{\mathrm{ce}} = -\sum_{i=1}^{C} y_i \log \hat{y}_i.$$
+$$\mathcal{L}_{\mathrm{ce}} = -\sum_{i=1}^{C} y_i \log \hat{y}_i.$$
 
 **Task:**
 
-1. Show that for a sample whose true class is $k$, the loss reduces to $C_{\mathrm{ce}} = -\log \hat{y}_k$.
+1. Show that for a sample whose true class is $k$, the loss reduces to $\mathcal{L}_{\mathrm{ce}} = -\log \hat{y}_k$.
 2. Explain why cross-entropy is a good match for the softmax output: what happens to the loss as $\hat{y}_k \to 1$ and as $\hat{y}_k \to 0$?
 
 ---
@@ -137,6 +139,6 @@ $$C_{\mathrm{ce}} = -\sum_{i=1}^{C} y_i \log \hat{y}_i.$$
 
 **Task:** Show that the derivative of the cross-entropy loss with respect to the logits is
 
-$$\frac{\partial C_{\mathrm{ce}}}{\partial z_j^{(L)}} = \hat{y}_j - y_j.$$
+$$\frac{\partial \mathcal{L}_{\mathrm{ce}}}{\partial z_j^{(L)}} = \hat{y}_j - y_j.$$
 
 Hint: apply the chain rule through $\hat{y}_i$ and use the result of Problem 2.

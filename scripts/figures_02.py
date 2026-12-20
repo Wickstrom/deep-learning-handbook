@@ -182,10 +182,10 @@ def figure_overview():
     ax.text(3.58, 3.22, "$b,\\ \\varphi$", color="#b45309", fontsize=13.5, ha="left")
 
     labels = [
-        "input\n$x$",
+        "input\n$\\mathbf{X}$",
         "hidden\nlayer 1",
         "hidden\nlayer 2",
-        "output\n$\\hat{y}$",
+        "output\n$\\hat{\\mathbf{Y}}$",
     ]
     for x, label in zip(xs, labels):
         ax.text(x, 0.5, label, ha="center", va="center", fontsize=13,
@@ -214,7 +214,7 @@ def figure_overview():
     lines = [
         ("weights $w$: on the incoming edges", ACCENT),
         ("bias $b$: added inside the neuron", "#b45309"),
-        ("pre-activation  $z = w^\\top x + b$", INK),
+        ("pre-activation  $z = \\mathbf{W}^\\top \\mathbf{X} + b$", INK),
         ("activation  $a = \\varphi(z)$", INK),
         ("a layer stacks these neurons", "#64748b"),
     ]
@@ -238,10 +238,10 @@ def figure_supervised():
     ax.axis("off")
 
     boxes = [
-        (1.75, 2.45, "Data\n$(x_i, y_i)$", "white", ACCENT),
-        (5.15, 2.45, "Model\n$f_\\theta(x)$", "white", ACCENT),
-        (8.55, 2.45, "Prediction\n$\\hat{y} = f_\\theta(x)$", "white", ACCENT),
-        (11.85, 2.45, "Loss\n$\\mathcal{L}(\\hat{y}, y)$", "white", WARN),
+        (1.75, 2.45, "Data\n$(\\mathbf{X}_i, \\mathbf{Y}_i)$", "white", ACCENT),
+        (5.15, 2.45, "Model\n$f_{\\boldsymbol{\\Theta}}(\\mathbf{X})$", "white", ACCENT),
+        (8.55, 2.45, "Prediction\n$\\hat{\\mathbf{Y}} = f_{\\boldsymbol{\\Theta}}(\\mathbf{X})$", "white", ACCENT),
+        (11.85, 2.45, "Loss\n$\\mathcal{L}(\\hat{\\mathbf{Y}}, \\mathbf{Y})$", "white", WARN),
     ]
     for x, y, text, face, edge in boxes:
         rounded_box(ax, x, y, 2.75, 1.2, text, face=face, edge=edge, fontsize=14.5)
@@ -256,7 +256,7 @@ def figure_supervised():
         0.55,
         3.1,
         0.82,
-        "Train: update $\\theta$",
+        "Train: update $\\boldsymbol{\\Theta}$",
         face="#f0fdf4",
         edge=GREEN,
         fontsize=14,
@@ -310,7 +310,7 @@ def figure_neuron():
         arrowprops=dict(arrowstyle="-|>", color=INK, linewidth=1.8),
         zorder=5,
     )
-    ax.text(0.72, 1.2, "$w$", fontsize=14, color=INK, fontweight="bold")
+    ax.text(0.72, 1.2, "$\\mathbf{W}$", fontsize=14, color=INK, fontweight="bold")
     ax.annotate(
         "$z = 0$",
         xy=(-1.55, 1.55),
@@ -503,8 +503,8 @@ def figure_stacking_solution():
         ax.set_aspect("equal")
         ax.set_xticks([0, 1])
         ax.set_yticks([0, 1])
-        ax.set_xlabel("x₁")
-        ax.set_ylabel("x₂")
+        ax.set_xlabel("$x_1$")
+        ax.set_ylabel("$x_2$")
 
     fig.tight_layout()
     save(fig, "stacking_solution.svg")
@@ -524,7 +524,7 @@ def figure_mlp():
     xs = [1.6, 5.0, 8.4]
     counts = [3, 4, 2]
     pos = draw_network(ax, xs, counts, ys_center=2.05, spacing=0.7, radius=0.23)
-    labels = ["input\n$x$", "hidden layer", "output\n$\\hat{y}$"]
+    labels = ["input\n$\\mathbf{X}$", "hidden layer", "output\n$\\hat{\\mathbf{Y}}$"]
     for x, label in zip(xs, labels):
         ax.text(x, 0.58, label, ha="center", va="center", fontsize=15,
                 color="#334155", linespacing=1.3)
@@ -575,10 +575,10 @@ def figure_forward_backward():
     ax.axis("off")
 
     boxes = [
-        (1.5, "Input\n$x$"),
-        (4.25, "Layer 1\n$z^{(1)},\\ a^{(1)}$"),
-        (7.0, "Layer 2\n$z^{(2)},\\ a^{(2)}$"),
-        (9.75, "Softmax\n$\\hat{y}$"),
+        (1.5, "Input\n$\\mathbf{X}$"),
+        (4.25, "Layer 1\n$\\mathbf{Z}^{(1)},\\ \\mathbf{A}^{(1)}$"),
+        (7.0, "Layer 2\n$\\mathbf{Z}^{(2)},\\ \\mathbf{A}^{(2)}$"),
+        (9.75, "Softmax\n$\\hat{\\mathbf{Y}}$"),
         (12.5, "Loss\n$\\mathcal{L}$"),
     ]
     for x, text in boxes:
@@ -671,9 +671,9 @@ def figure_layer_backward():
     top_y = 2.9
     bot_y = 1.0
     top = [
-        "$a$",
-        "$z = Wa + b$",
-        "$a_{\\mathrm{out}} = \\varphi(z)$",
+        "$\\mathbf{A}$",
+        "$\\mathbf{Z} = \\mathbf{W}\\mathbf{A} + \\mathbf{B}$",
+        "$\\mathbf{A}_{\\mathrm{out}} = \\varphi(\\mathbf{Z})$",
     ]
     for x, text in zip(xs, top):
         rounded_box(ax, x, top_y, bw, 1.08, text, face="#eff6ff", edge=ACCENT,
@@ -683,9 +683,9 @@ def figure_layer_backward():
               lw=2.0, mutation=16)
 
     bottom = [
-        "$\\partial \\mathcal{L}/\\partial W = (\\partial \\mathcal{L}/\\partial z)\\,a^\\top$\n$\\partial \\mathcal{L}/\\partial b = \\partial \\mathcal{L}/\\partial z$\n$\\partial \\mathcal{L}/\\partial a = W^\\top (\\partial \\mathcal{L}/\\partial z)$",
-        "$\\partial \\mathcal{L}/\\partial z = (\\partial \\mathcal{L}/\\partial a_{\\mathrm{out}}) \\odot \\varphi^{\\prime}(z)$",
-        "$\\partial \\mathcal{L}/\\partial a_{\\mathrm{out}}$",
+        "$\\partial \\mathcal{L}/\\partial \\mathbf{W} = (\\partial \\mathcal{L}/\\partial \\mathbf{Z})\\,\\mathbf{A}^\\top$\n$\\partial \\mathcal{L}/\\partial \\mathbf{B} = \\partial \\mathcal{L}/\\partial \\mathbf{Z}$\n$\\partial \\mathcal{L}/\\partial \\mathbf{A} = \\mathbf{W}^\\top (\\partial \\mathcal{L}/\\partial \\mathbf{Z})$",
+        "$\\partial \\mathcal{L}/\\partial \\mathbf{Z} = (\\partial \\mathcal{L}/\\partial \\mathbf{A}_{\\mathrm{out}}) \\odot \\varphi^{\\prime}(\\mathbf{Z})$",
+        "$\\partial \\mathcal{L}/\\partial \\mathbf{A}_{\\mathrm{out}}$",
     ]
     for x, text in zip(xs, bottom):
         rounded_box(ax, x, bot_y, bw, 1.48, text, face="#fffbeb", edge=WARN,
@@ -763,15 +763,15 @@ def figure_gradient_descent():
         ax.plot([x1, x1], [y0, y1], color="#94a3b8", linestyle="--", linewidth=1.5)
     for k, (x, y) in enumerate(zip(pts, vals)):
         ax.scatter([x], [y], color=WARN, s=58, zorder=5, edgecolor="white", linewidth=1.2)
-    ax.text(-2.2, 4.05, "$\\theta_0$", fontsize=15, color=INK, ha="center", va="bottom")
+    ax.text(-2.2, 4.05, "$\\boldsymbol{\\Theta}_0$", fontsize=15, color=INK, ha="center", va="bottom")
     ax.scatter([1.2], [0.35], color=INK, s=50, zorder=5)
-    ax.text(1.2, 0.55, "$\\theta^*$", fontsize=15, color=INK, ha="center", va="bottom")
+    ax.text(1.2, 0.55, "$\\boldsymbol{\\Theta}^*$", fontsize=15, color=INK, ha="center", va="bottom")
     ax.set_xlim(-3.1, 3.1)
     ax.set_ylim(0, 4.7)
     ax.set_xticks([])
     ax.set_yticks([])
-    ax.set_xlabel("$\\theta$", fontsize=15)
-    ax.set_ylabel("$\\mathcal{L}(\\theta)$", fontsize=15)
+    ax.set_xlabel("$\\boldsymbol{\\Theta}$", fontsize=15)
+    ax.set_ylabel("$\\mathcal{L}(\\boldsymbol{\\Theta})$", fontsize=15)
     fig.tight_layout()
     save(fig, "gradient_descent.svg")
 

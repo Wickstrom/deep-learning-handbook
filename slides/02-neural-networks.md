@@ -145,7 +145,7 @@ Lecture 2 · December 2026
 <img src="assets/02/supervised.svg" alt="Supervised learning loop: data, model, prediction, loss, and parameter update" style="width:96%;height:auto;">
 </figure>
 
-$$\min_\theta \; \frac{1}{N}\sum_{i=1}^{N}\mathcal{L}\big(f_\theta(x_i), y_i\big)$$
+$$\min_{\boldsymbol{\Theta}} \; \frac{1}{N}\sum_{i=1}^{N}\mathcal{L}\big(f_{\boldsymbol{\Theta}}(\mathbf{X}_i), \mathbf{Y}_i\big)$$
 
 **Regression:** squared error · **Classification:** softmax + cross-entropy
 
@@ -155,9 +155,9 @@ $$\min_\theta \; \frac{1}{N}\sum_{i=1}^{N}\mathcal{L}\big(f_\theta(x_i), y_i\big
 
 ## The artificial neuron
 
-$$z = w^\top x + b, \qquad a = \varphi(z)$$
+$$z = \mathbf{W}^\top \mathbf{X} + b, \qquad a = \varphi(z)$$
 
-$x$ input · $w$ weights · $b$ bias · $z$ pre-activation · $a = \varphi(z)$ activation
+$\mathbf{X}$ input vector · $\mathbf{W}$ weight vector · $b$ bias · $z$ pre-activation · $a = \varphi(z)$ activation
 
 <div class="demo-embed">
 <iframe src="demos/neuron/index.html" title="Interactive artificial neuron demo" style="width:100%;height:440px;border:0;border-radius:10px;"></iframe>
@@ -165,7 +165,7 @@ $x$ input · $w$ weights · $b$ bias · $z$ pre-activation · $a = \varphi(z)$ a
 
 <div class="pdf-fallback">
 <img src="assets/02/neuron.svg" alt="2D input plane with the decision boundary z = 0 and activation shading">
-<div class="caption">Static fallback: the black line is the decision boundary z = wᵀx + b = 0; the colour is a = φ(z). The weight vector is normal to the line.</div>
+<div class="caption">Static fallback: the black line is the decision boundary z = 0; the colour is a = φ(z). The weight vector is normal to the line.</div>
 </div>
 
 <div class="footer">Source: Dive into Deep Learning, <a href="https://d2l.ai/chapter_multilayer-perceptrons/mlp.html">§4.1</a></div>
@@ -223,9 +223,9 @@ $x$ input · $w$ weights · $b$ bias · $z$ pre-activation · $a = \varphi(z)$ a
 <img src="assets/02/mlp.svg" alt="A two-layer network: input, hidden layer, and output" style="width:94%;height:auto;">
 </figure>
 
-$$z^{(1)} = W^{(1)}x + b^{(1)}, \qquad a^{(1)} = \varphi\big(z^{(1)}\big)$$
+$$\mathbf{Z}^{(1)} = \mathbf{W}^{(1)}\mathbf{X} + \mathbf{B}^{(1)}, \qquad \mathbf{A}^{(1)} = \varphi\big(\mathbf{Z}^{(1)}\big)$$
 
-$$z^{(2)} = W^{(2)}a^{(1)} + b^{(2)}, \qquad \hat{y} = \mathrm{softmax}\big(z^{(2)}\big)$$
+$$\mathbf{Z}^{(2)} = \mathbf{W}^{(2)}\mathbf{A}^{(1)} + \mathbf{B}^{(2)}, \qquad \hat{\mathbf{Y}} = \mathrm{softmax}\big(\mathbf{Z}^{(2)}\big)$$
 
 <div class="footer">Source: Dive into Deep Learning, <a href="https://d2l.ai/chapter_multilayer-perceptrons/mlp.html">§4.1</a></div>
 
@@ -236,7 +236,7 @@ $$z^{(2)} = W^{(2)}a^{(1)} + b^{(2)}, \qquad \hat{y} = \mathrm{softmax}\big(z^{(
 <div class="cols">
 <div>
 
-**Logits** $z$: raw class scores (one per class)
+**Logits** $\mathbf{Z}$: raw class scores (one per class)
 
 $$\hat{y}_k = \frac{\exp(z_k)}{\sum_{j=1}^{K}\exp(z_j)}$$
 
@@ -293,9 +293,9 @@ $$g(z) = 2\,\mathrm{ReLU}(z) - 4\,\mathrm{ReLU}(z - \tfrac12), \qquad z \in [0, 
 <img src="assets/02/forward_backward.svg" alt="Forward pass computes activations left to right; backward pass propagates gradients right to left" style="width:98%;height:auto;">
 </figure>
 
-- **Forward:** cache $z^{(l)}, a^{(l)}$
+- **Forward:** cache $\mathbf{Z}^{(l)}, \mathbf{A}^{(l)}$
 - **Backward:** chain rule, reuse the cache
-- One sweep gives all $\partial \mathcal{L} / \partial \theta$
+- One sweep gives all $\partial \mathcal{L} / \partial \boldsymbol{\Theta}$
 
 <div class="footer">Source: Dive into Deep Learning, <a href="https://d2l.ai/chapter_multilayer-perceptrons/backprop.html">§4.3</a>, <a href="https://d2l.ai/chapter_mdl-calculus/mdl-chain-rule-graphs.html">§22.3</a></div>
 
@@ -306,21 +306,21 @@ $$g(z) = 2\,\mathrm{ReLU}(z) - 4\,\mathrm{ReLU}(z - \tfrac12), \qquad z \in [0, 
 <div class="cols">
 <div>
 
-True class $y$, prediction $\hat{y} = \mathrm{softmax}(z)$:
+True class $c$, one-hot label $\mathbf{Y}$, prediction $\hat{\mathbf{Y}} = \mathrm{softmax}(\mathbf{Z})$:
 
-$$\mathcal{L}(y, \hat{y}) = -\log \hat{y}_y = -\sum_{k=1}^{K} y_k \log \hat{y}_k$$
+$$\mathcal{L}(\mathbf{Y}, \hat{\mathbf{Y}}) = -\log \hat{y}_c = -\sum_{k=1}^{K} y_k \log \hat{y}_k$$
 
 </div>
 <div>
 
-- One-hot: $y_k = 1$, rest $0$
+- One-hot: $y_k = 1$ for the true class, rest $0$
 - Confident and correct: loss → 0
 - Confident and wrong: loss → ∞
 
 </div>
 </div>
 
-Softmax + cross-entropy: gradient w.r.t. logits is $\hat{y} - y$.
+Softmax + cross-entropy: gradient w.r.t. logits is $\hat{\mathbf{Y}} - \mathbf{Y}$.
 
 <div class="footer">Source: Dive into Deep Learning, <a href="https://d2l.ai/chapter_linear-classification/softmax-regression.html">§3.1</a>, <a href="https://d2l.ai/chapter_linear-classification/classification.html">§3.4</a></div>
 
@@ -331,11 +331,11 @@ Softmax + cross-entropy: gradient w.r.t. logits is $\hat{y} - y$.
 <div class="cols">
 <div>
 
-$$\theta \leftarrow \theta - \eta \, \nabla_\theta \mathcal{L}(\theta)$$
+$$\boldsymbol{\Theta} \leftarrow \boldsymbol{\Theta} - \eta \, \nabla_{\boldsymbol{\Theta}} \mathcal{L}(\boldsymbol{\Theta})$$
 
 - $\eta$: learning rate
 - Mini-batch SGD: gradient from a small batch
-- Backpropagation computes $\nabla_\theta \mathcal{L}$
+- Backpropagation computes $\nabla_{\boldsymbol{\Theta}} \mathcal{L}$
 
 </div>
 <div>
@@ -429,7 +429,7 @@ For $e = (a + b)(b + 1)$, $a = 2$, $b = 1$: shared variable → **sum** the cont
 
 **Key takeaways**
 
-- Neuron: $z = w^\top x + b$, $a = \varphi(z)$
+- Neuron: $z = \mathbf{W}^\top \mathbf{X} + b$, $a = \varphi(z)$
 - Depth + nonlinearity → expressive
 - Softmax + cross-entropy → classification
 - Backprop = reverse-mode autodiff

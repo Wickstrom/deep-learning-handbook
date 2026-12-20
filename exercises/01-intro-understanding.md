@@ -99,23 +99,23 @@ $$z_j^{(l)}(i) = \sum_{k=1}^{k_{l-1}} w_{jk}^{(l)} a_k^{(l-1)}(i) + b_j^{(l)}$$
 
 $$a_j^{(l)}(i) = f\!\left(z_j^{(l)}(i)\right)$$
 
-where $a_k^{(0)}(i)=x_k(i)$ is the input and $a_k^{(L)}(i)=\hat{y}_k(i)$ is the network output. This notation is used in all problems below.
+where $a_k^{(0)}(i)=x_k(i)$ is the input and $a_k^{(L)}(i)=\hat{y}_k(i)$ is the network output. The notation is: scalars are lowercase non-bold ($w_{jk}^{(l)}$, $a_k^{(l)}$, $z_j^{(l)}$), vectors and matrices are uppercase bold (for example the weight matrix $\mathbf{W}^{(l)}$ with entries $w_{jk}^{(l)}$), and random variables are uppercase non-bold ($X$, $Y$). The loss is $\mathcal{L}$. This notation is used in all problems below.
 
 ---
 
 ## Problem 1 — Backpropagation at the output layer
 
-**Given:** one sample and the cost function
+**Given:** one sample and the loss
 
-$$C = \frac{1}{2}\sum_{j=1}^{k_L}\left(\hat{y}_j - y_j\right)^2.$$
+$$\mathcal{L} = \frac{1}{2}\sum_{j=1}^{k_L}\left(\hat{y}_j - y_j\right)^2.$$
 
 **Task:** Show that the gradient with respect to an output-layer weight is
 
-$$\frac{\partial C}{\partial w_{jk}^{(L)}} = \delta_j^{(L)} a_k^{(L-1)}, \qquad \delta_j^{(L)} = \left(\hat{y}_j - y_j\right) f'\!\left(z_j^{(L)}\right),$$
+$$\frac{\partial \mathcal{L}}{\partial w_{jk}^{(L)}} = \delta_j^{(L)} a_k^{(L-1)}, \qquad \delta_j^{(L)} = \left(\hat{y}_j - y_j\right) f'\!\left(z_j^{(L)}\right),$$
 
 and that the gradient with respect to an output-layer bias is
 
-$$\frac{\partial C}{\partial b_j^{(L)}} = \delta_j^{(L)}.$$
+$$\frac{\partial \mathcal{L}}{\partial b_j^{(L)}} = \delta_j^{(L)}.$$
 
 ---
 
@@ -125,13 +125,13 @@ $$\frac{\partial C}{\partial b_j^{(L)}} = \delta_j^{(L)}.$$
 
 **Task:** Show that the gradient with respect to a weight in hidden layer $L-1$ is
 
-$$\frac{\partial C}{\partial w_{km}^{(L-1)}} = \delta_k^{(L-1)} a_m^{(L-2)},$$
+$$\frac{\partial \mathcal{L}}{\partial w_{km}^{(L-1)}} = \delta_k^{(L-1)} a_m^{(L-2)},$$
 
 where
 
 $$\delta_k^{(L-1)} = f'\!\left(z_k^{(L-1)}\right)\sum_{j=1}^{k_L} w_{jk}^{(L)} \delta_j^{(L)},$$
 
-and that the gradient with respect to the bias is $\partial C / \partial b_k^{(L-1)} = \delta_k^{(L-1)}$. Explain in one sentence why this is called *back*propagation.
+and that the gradient with respect to the bias is $\partial \mathcal{L} / \partial b_k^{(L-1)} = \delta_k^{(L-1)}$. Explain in one sentence why this is called *back*propagation.
 
 ---
 
@@ -141,13 +141,13 @@ and that the gradient with respect to the bias is $\partial C / \partial b_k^{(L
 
 $$z^{(l)} = w^{(l)} a^{(l-1)} + b^{(l)}, \qquad a^{(l)} = f\!\left(z^{(l)}\right),$$
 
-with $a^{(0)}=x$ and $a^{(4)}=\hat{y}$. The cost is the mean squared error
+with $a^{(0)}=x$ and $a^{(4)}=\hat{y}$. The loss is the mean squared error
 
-$$C_{\mathrm{MSE}}(y,\hat{y}) = \frac{1}{2}\left(\hat{y}-y\right)^2.$$
+$$\mathcal{L}_{\mathrm{MSE}}(y,\hat{y}) = \frac{1}{2}\left(\hat{y}-y\right)^2.$$
 
 **Task:** Using Problems 1–2, derive explicit expressions for the gradients with respect to the weight and bias of the **second hidden layer**:
 
-$$\frac{\partial C}{\partial w^{(2)}}, \qquad \frac{\partial C}{\partial b^{(2)}}.$$
+$$\frac{\partial \mathcal{L}}{\partial w^{(2)}}, \qquad \frac{\partial \mathcal{L}}{\partial b^{(2)}}.$$
 
 Write each gradient as a product of terms, one per layer between the output and layer 2.
 
