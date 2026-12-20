@@ -92,6 +92,8 @@ cp -R slides/assets/02 "$STAGE/02/neural-networks/assets/02"
     exercises/02-neural-networks-practical.md
 pack_zip exercises/02-neural-networks-practical-files \
     "$STAGE/02/neural-networks/exercises-practical-files.zip"
+pack_zip exercises/02-neural-networks-logreg-files \
+    "$STAGE/02/neural-networks/exercises-practical-logreg-files.zip"
 
 echo "→ Lecture 3: Convolutional Neural Networks (Marp + Marimo demos)"
 "$UV" run marimo export html-wasm notebooks/03/convolution_demo.py \

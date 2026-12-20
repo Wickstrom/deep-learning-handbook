@@ -1,0 +1,13 @@
+[project]
+name = "fys-3033-logreg-02"
+version = "0.1.0"
+description = "FYS-3033 Lecture 2 practical exercise: logistic regression training and evaluation loops"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scikit-learn",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

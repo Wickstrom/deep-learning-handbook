@@ -91,22 +91,24 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ---
 
-## From two classes to $C$ classes
+## Problem 1 — Softmax gives a probability distribution
 
-So far, the output layer had two neurons. For $C$ classes, use $C$ output neurons and the **softmax** function:
+**Given:** the logits $z^{(L)} \in \mathbb{R}^C$ from the output layer and the softmax
 
 $$\hat{y}_i = \frac{\exp\!\left(z_i^{(L)}\right)}{\sum_{j=1}^{C} \exp\!\left(z_j^{(L)}\right)}, \qquad i = 1, \dots, C$$
 
-where $z^{(L)}$ are the logits from the output layer and $\hat{y}_i$ is the predicted probability of class $i$.
+**Task:**
 
-- What is $\sum_{i=1}^{C} \hat{y}_i$ equal to?
-- What is the interpretation of the softmax output $\hat{y}_i$?
+1. Show that $\hat{y}_i > 0$ for all $i$ and that $\sum_{i=1}^{C} \hat{y}_i = 1$.
+2. State in one sentence what $\hat{y}_i$ represents for class $i$.
 
 ---
 
-## Derivative of the softmax function
+## Problem 2 — Derivative of softmax
 
-Show that the derivative of the softmax output with respect to the logits can be written as
+**Given:** the softmax function from Problem 1.
+
+**Task:** Derive the derivative of a softmax output with respect to the logits. Show that
 
 $$\frac{\partial \hat{y}_i}{\partial z_j^{(L)}} =
 \begin{cases}
@@ -116,21 +118,25 @@ $$\frac{\partial \hat{y}_i}{\partial z_j^{(L)}} =
 
 ---
 
-## Cross-entropy loss
+## Problem 3 — Cross-entropy loss
 
-Softmax is often combined with the **cross-entropy** loss:
+**Given:** a one-hot encoded label $y$ (an object in class $k$ has $y = [0,\dots,1,\dots,0]$ with the $1$ in position $k$) and softmax probabilities $\hat{y}$, with the cross-entropy loss
 
-$$C_{\mathrm{ce}} = -\sum_{i=1}^{C} y_i \log \hat{y}_i$$
+$$C_{\mathrm{ce}} = -\sum_{i=1}^{C} y_i \log \hat{y}_i.$$
 
-- What is the interpretation of cross-entropy?
-- Why is cross-entropy a good match for the softmax output?
+**Task:**
+
+1. Show that for a sample whose true class is $k$, the loss reduces to $C_{\mathrm{ce}} = -\log \hat{y}_k$.
+2. Explain why cross-entropy is a good match for the softmax output: what happens to the loss as $\hat{y}_k \to 1$ and as $\hat{y}_k \to 0$?
 
 ---
 
-## Gradient of the cross-entropy loss
+## Problem 4 — Gradient of softmax + cross-entropy
 
-Assume the labels are one-hot encoded, so an object in class 3 has $y = [0, 0, 1, 0, \dots, 0]$.
+**Given:** Problems 1–3.
 
-Show that the derivative of the cross-entropy loss with respect to the logits is
+**Task:** Show that the derivative of the cross-entropy loss with respect to the logits is
 
 $$\frac{\partial C_{\mathrm{ce}}}{\partial z_j^{(L)}} = \hat{y}_j - y_j.$$
+
+Hint: apply the chain rule through $\hat{y}_i$ and use the result of Problem 2.

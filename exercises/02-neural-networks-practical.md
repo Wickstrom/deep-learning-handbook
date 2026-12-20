@@ -102,7 +102,7 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ---
 
-## Build a multilayer perceptron from scratch
+## Exercise 1 — Build a multilayer perceptron from scratch
 
 - Implement and train a small **multilayer perceptron** in NumPy.
 - Do not use PyTorch, TensorFlow, Keras or similar deep-learning frameworks.
@@ -118,10 +118,46 @@ Download the starter files with the **Download practical files** badge in the co
 
 ---
 
+## Exercise 1 — What to implement
+
+In `mlp/layers.py`:
+
+- `Dense.forward` — compute the layer output `x W + b`.
+- `Dense.backward` — compute the gradients `dw`, `db` and `dx`.
+- `ReLU.forward` and `ReLU.backward`.
+- `Tanh.forward` and `Tanh.backward`.
+
+In `mlp/losses.py`:
+
+- `softmax` — a numerically stable softmax for each row.
+- `softmax_cross_entropy` — the mean cross-entropy loss and its gradient with respect to the logits.
+
+1. Run `uv run python gradient_check.py`. Every relative error must be below `1e-6`.
+2. Run `uv run python train.py` and inspect `decision_boundary.png`.
+
+---
+
+## Exercise 2 — Logistic regression: write the loops
+
+A **logistic regression** model is already implemented for you: weights, sigmoid, loss and gradients, the update step, data loading and plotting are all complete.
+
+**Your task:** implement only the two loops in `train.py`:
+
+- `train_and_evaluate(...)` — the **training loop**: shuffle the samples, split into mini-batches, and run gradient descent for every epoch.
+- `evaluate(model, x, y)` — the **evaluation loop**: mean loss and accuracy on a dataset.
+
+Download the starter files with the **Download logistic regression files** badge in the course README, then run:
+
+```bash
+uv run python train.py
+```
+
+---
+
 ## Starter files
 
 ```
-02-neural-networks-practical-files/
+02-neural-networks-practical-files/      # Exercise 1
 ├── README.md
 ├── pyproject.toml
 ├── gradient_check.py   # finite-difference gradient checks
@@ -131,6 +167,13 @@ Download the starter files with the **Download practical files** badge in the co
     ├── layers.py       # TODO: Dense, ReLU, Tanh
     ├── losses.py       # TODO: softmax and cross-entropy
     └── network.py      # complete MLP and training loop
+
+02-neural-networks-logreg-files/         # Exercise 2
+├── README.md
+├── pyproject.toml
+├── train.py            # TODO: training and evaluation loops
+├── model.py            # complete logistic regression model
+└── data.py             # two moons / two circles
 ```
 
 The files marked `TODO` are the parts you implement. Everything else is ready to run.
@@ -152,7 +195,7 @@ The files marked `TODO` are the parts you implement. Everything else is ready to
 
    ```bash
    uv sync
-   uv run python gradient_check.py
+   uv run python gradient_check.py   # Exercise 1 only
    uv run python train.py
    ```
 
@@ -160,26 +203,7 @@ The files marked `TODO` are the parts you implement. Everything else is ready to
 
 ---
 
-## What to implement
-
-In `mlp/layers.py`:
-
-- `Dense.forward` — compute the layer output `x W + b`.
-- `Dense.backward` — compute the gradients `dw`, `db` and `dx`.
-- `ReLU.forward` and `ReLU.backward`.
-- `Tanh.forward` and `Tanh.backward`.
-
-In `mlp/losses.py`:
-
-- `softmax` — a numerically stable softmax for each row.
-- `softmax_cross_entropy` — the mean cross-entropy loss and its gradient with respect to the logits.
-
-1. Run `uv run python gradient_check.py`. Every relative error must be below `1e-6`.
-2. Run `uv run python train.py` and inspect `decision_boundary.png`.
-
----
-
-## Experiments
+## Exercise 1 — Experiments
 
 Use the options in `train.py` to compare:
 
@@ -194,3 +218,11 @@ uv run python train.py --activation tanh --lr 0.05 --hidden 32 32 --dataset moon
 ```
 
 Report the final test accuracy and explain how each change affects training and generalization.
+
+---
+
+## Exercise 2 — Run and report
+
+- Try different learning rates (`--lr 0.1`, `--lr 0.5`, `--lr 2.0`) and batch sizes (`--batch-size 16`, `--batch-size 128`).
+- Inspect `decision_boundary.png`: the boundary of a logistic regression model is a **straight line**. Why?
+- Compare the final test accuracy with Exercise 1. What does the MLP gain from its hidden layers?

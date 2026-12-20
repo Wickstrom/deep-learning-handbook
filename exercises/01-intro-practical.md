@@ -119,6 +119,23 @@ Download the starter files with the **Download practical files** badge in the co
 
 ---
 
+## What to implement
+
+In `mlp/layers.py`:
+
+- `Dense.forward` — compute the layer output `x W + b`.
+- `Dense.backward` — compute the gradients `dw`, `db` and `dx`.
+- `Sigmoid.forward` and `Sigmoid.backward`.
+
+In `mlp/losses.py`:
+
+- `mean_squared_error` — the loss and its gradient with respect to `y_hat`.
+
+1. Run `uv run python gradient_check.py`. Every relative error must be below `1e-6`.
+2. Run `uv run python train.py` and inspect `decision_boundary.png`.
+
+---
+
 ## Starter files
 
 ```
@@ -158,23 +175,6 @@ The files marked `TODO` are the parts you implement. Everything else is ready to
    ```
 
 `uv sync` creates `.venv` and installs NumPy, scikit-learn and Matplotlib. `uv run` executes scripts inside that environment — no manual `pip` or environment activation.
-
----
-
-## What to implement
-
-In `mlp/layers.py`:
-
-- `Dense.forward` — compute the layer output `x W + b`.
-- `Dense.backward` — compute the gradients `dw`, `db` and `dx`.
-- `Sigmoid.forward` and `Sigmoid.backward`.
-
-In `mlp/losses.py`:
-
-- `mean_squared_error` — the loss and its gradient with respect to `y_hat`.
-
-1. Run `uv run python gradient_check.py`. Every relative error must be below `1e-6`.
-2. Run `uv run python train.py` and inspect `decision_boundary.png`.
 
 ---
 
