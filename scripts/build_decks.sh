@@ -67,6 +67,32 @@ cp -R slides/assets/02 "$STAGE/02/neural-networks/assets/02"
 "$MARP" --html --allow-local-files \
     --output "$STAGE/02/neural-networks/index.html" slides/02-neural-networks.md
 
+echo "→ Lecture 2 exercises (Marp + starter files)"
+"$MARP" --html --allow-local-files \
+    --output "$STAGE/02/neural-networks/exercises-understanding.html" \
+    exercises/02-neural-networks-understanding.md
+"$MARP" --html --allow-local-files \
+    --output "$STAGE/02/neural-networks/exercises-practical.html" \
+    exercises/02-neural-networks-practical.md
+"$UV" run python - "$STAGE/02/neural-networks/exercises-practical-files.zip" <<'PY'
+import sys
+import zipfile
+from pathlib import Path
+
+source = Path("exercises/02-neural-networks-practical-files")
+output = Path(sys.argv[1])
+with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
+    for path in sorted(source.rglob("*")):
+        if not path.is_file():
+            continue
+        relative = path.relative_to(source)
+        if any(part in {"__pycache__", ".venv"} or part.startswith(".") for part in relative.parts):
+            continue
+        if path.suffix == ".pyc":
+            continue
+        archive.write(path, Path(source.name) / relative)
+PY
+
 echo "→ Lecture 3: Convolutional Neural Networks (Marp + Marimo demos)"
 "$UV" run marimo export html-wasm notebooks/03/convolution_demo.py \
     -o "$STAGE/03/cnn/demos/convolution" --mode run --no-show-code

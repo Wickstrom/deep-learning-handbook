@@ -1,0 +1,13 @@
+[project]
+name = "fys-3033-practical-02"
+version = "0.1.0"
+description = "FYS-3033 Lecture 2 practical exercise: multilayer perceptron from scratch"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scikit-learn",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

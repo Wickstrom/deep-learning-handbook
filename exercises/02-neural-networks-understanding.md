@@ -1,0 +1,136 @@
+---
+marp: true
+theme: default
+paginate: true
+size: 16:9
+math: katex
+style: |
+  section {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 25px;
+    line-height: 1.36;
+    color: #0f172a;
+    padding: 34px 54px 44px;
+  }
+  section h1 {
+    font-size: 54px;
+    color: #0f172a;
+    margin-bottom: 12px;
+  }
+  section h2 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 12px 0;
+    padding-bottom: 6px;
+    border-bottom: 3px solid #2563eb;
+    display: inline-block;
+  }
+  section p {
+    margin: 0.32em 0;
+  }
+  section ul, section ol {
+    margin: 0.3em 0 0.3em 1.05em;
+  }
+  section li {
+    margin: 0.24em 0;
+  }
+  section strong {
+    color: #0f172a;
+  }
+  section a {
+    color: #2563eb;
+    text-decoration: none;
+  }
+  section code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+  }
+  section .katex-display {
+    font-size: 1.12em;
+    margin: 0.5em 0;
+  }
+  section blockquote {
+    border-left: 4px solid #2563eb;
+    background: #eff6ff;
+    padding: 12px 18px;
+    margin: 0.5em 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 1.02em;
+  }
+  section table {
+    margin: 0.45em auto;
+    border-collapse: collapse;
+    font-size: 1.05em;
+  }
+  section th, section td {
+    padding: 4px 20px;
+  }
+  section::after {
+    color: #94a3b8;
+    font-size: 14px;
+  }
+  .callout {
+    border-left: 4px solid #2563eb;
+    background: #eff6ff;
+    padding: 10px 16px;
+    border-radius: 0 8px 8px 0;
+  }
+---
+
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+# Understanding exercises
+
+**Neural networks and backpropagation**
+
+FYS-3033 — Deep Learning · UiT The Arctic University of Norway
+
+*Lecture 2*
+
+---
+
+## From two classes to $C$ classes
+
+So far, the output layer had two neurons. For $C$ classes, use $C$ output neurons and the **softmax** function:
+
+$$\hat{y}_i = \frac{\exp\!\left(z_i^{(L)}\right)}{\sum_{j=1}^{C} \exp\!\left(z_j^{(L)}\right)}, \qquad i = 1, \dots, C$$
+
+where $z^{(L)}$ are the logits from the output layer and $\hat{y}_i$ is the predicted probability of class $i$.
+
+- What is $\sum_{i=1}^{C} \hat{y}_i$ equal to?
+- What is the interpretation of the softmax output $\hat{y}_i$?
+
+---
+
+## Derivative of the softmax function
+
+Show that the derivative of the softmax output with respect to the logits can be written as
+
+$$\frac{\partial \hat{y}_i}{\partial z_j^{(L)}} =
+\begin{cases}
+\hat{y}_i\left(1 - \hat{y}_i\right), & i = j, \\[6pt]
+-\hat{y}_i \hat{y}_j, & i \neq j.
+\end{cases}$$
+
+---
+
+## Cross-entropy loss
+
+Softmax is often combined with the **cross-entropy** loss:
+
+$$C_{\mathrm{ce}} = -\sum_{i=1}^{C} y_i \log \hat{y}_i$$
+
+- What is the interpretation of cross-entropy?
+- Why is cross-entropy a good match for the softmax output?
+
+---
+
+## Gradient of the cross-entropy loss
+
+Assume the labels are one-hot encoded, so an object in class 3 has $y = [0, 0, 1, 0, \dots, 0]$.
+
+Show that the derivative of the cross-entropy loss with respect to the logits is
+
+$$\frac{\partial C_{\mathrm{ce}}}{\partial z_j^{(L)}} = \hat{y}_j - y_j.$$
