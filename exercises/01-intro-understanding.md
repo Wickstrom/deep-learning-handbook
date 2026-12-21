@@ -149,8 +149,6 @@ $$\mathcal{L}_{\mathrm{MSE}}(y,\hat{y}) = \frac{1}{2}\left(\hat{y}-y\right)^2.$$
 
 $$\frac{\partial \mathcal{L}}{\partial w^{(2)}}, \qquad \frac{\partial \mathcal{L}}{\partial b^{(2)}}.$$
 
-Write each gradient as a product of terms, one per layer between the output and layer 2.
-
 ---
 
 ## Problem 4 — Derivative of the sigmoid
