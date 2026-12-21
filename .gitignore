@@ -26,3 +26,6 @@ __marimo__/
 
 # Local course resources (not part of the published deck)
 local_resources/
+
+# Local figure development (ignored)
+local_figure_development/
