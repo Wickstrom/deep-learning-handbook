@@ -131,7 +131,7 @@ where
 
 $$\delta_k^{(L-1)} = f'\!\left(z_k^{(L-1)}\right)\sum_{j=1}^{k_L} w_{jk}^{(L)} \delta_j^{(L)},$$
 
-and that the gradient with respect to the bias is $\partial \mathcal{L} / \partial b_k^{(L-1)} = \delta_k^{(L-1)}$. Explain in one sentence why this is called *back*propagation.
+and that the gradient with respect to the bias is $\partial \mathcal{L} / \partial b_k^{(L-1)} = \delta_k^{(L-1)}$.
 
 ---
 
