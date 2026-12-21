@@ -102,17 +102,26 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ## Problem 2 — Saliency of a linear model
 
-**Given:** a linear model with two input features,
+**Given:** the two-dimensional dataset with two classes below. A linear model is
 
-$$\hat{y} = w_1 x_1 + w_2 x_2 + b, \qquad \mathbf{w} = (1, -2), \quad b = 1,$$
+$$\hat{y} = w_1 x_1 + w_2 x_2 + b, \qquad \mathbf{w} = (0.5, -2), \quad b = 3.5,$$
 
-and the input $\mathbf{x} = (2, 3)$.
+and the input is $\mathbf{x} = (2, 3)$. The dashed line is the decision boundary $\hat{y} = 0$.
+
+<img src="assets/05/saliency_data.svg" alt="Scatter plot of two classes in the x1-x2 plane; the classes are separated along x2 and overlap along x1, with the linear decision boundary and the input point x = (2, 3)" style="display:block;width:58%;height:auto;margin:0.3em auto;">
+
+**Task:** From the figure, which feature separates the two classes most clearly? Which feature is less informative?
+
+---
+
+## Problem 2 — Gradient by hand
+
+Using the linear model from the previous slide:
 
 **Task:**
 
-1. Compute the partial derivatives $\partial \hat{y} / \partial x_1$ and $\partial \hat{y} / \partial x_2$ by hand.
-2. Write down the gradient $\nabla_{\mathbf{x}} \hat{y}$ at the given input. Does the gradient depend on $\mathbf{x}$?
-3. Use the gradient magnitudes to decide which feature is most important for the prediction. What does the sign of the gradient say about $x_2$?
+1. Compute the partial derivatives $\partial \hat{y} / \partial x_1$ and $\partial \hat{y} / \partial x_2$ by hand, and write down $\nabla_{\mathbf{x}} \hat{y}$ at the given input.
+2. Use the gradient magnitudes to decide which feature is most important for the prediction. Is this consistent with the figure? What does the sign of the gradient say about $x_2$?
 
 ---
 
@@ -134,8 +143,6 @@ Dropout has keep probability $p = 0.5$. In one training step, dropout zeroes out
 
 **Task:**
 
-1. **Training, dropout on, no scaling:** set $x_2 = x_4 = 0$ and compute $z$.
-2. **Training, inverted dropout:** set $x_2 = x_4 = 0$, scale the kept entries by $1/p$, and compute $z$.
-3. **Evaluation, no dropout, no scaling:** compute $z$ with all inputs active.
-4. **Evaluation, classical dropout:** compute $z$ with all inputs active, multiplied by $p$.
-5. **Compare:** which training and evaluation outputs match? What factor separates the unscaled dropout output from the no-dropout evaluation output? Explain why scaling avoids a distribution shift between training and evaluation.
+1. **Training, dropout on:** set $x_2 = x_4 = 0$ and compute $z$.
+2. **Evaluation, no dropout, no scaling:** compute $z$ with all inputs active.
+3. **Evaluation, no dropout, with scaling:** compute $z$ with all inputs active, multiplied by $p$.

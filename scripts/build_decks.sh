@@ -143,6 +143,8 @@ build_scaffold_deck 04/architectures "Lecture 4: Architectures, Segmentation and
     slides/04-architectures-segmentation-detection.md \
     exercises/04-architectures-segmentation-detection-understanding.md \
     exercises/04-architectures-segmentation-detection-practical.md
+mkdir -p "$STAGE/05/visualization/assets/05"
+cp -R exercises/assets/05/. "$STAGE/05/visualization/assets/05/"
 build_scaffold_deck 05/visualization "Lecture 5: Visualization and Uncertainty" \
     slides/05-visualization-and-uncertainty.md \
     exercises/05-visualization-and-uncertainty-understanding.md \
