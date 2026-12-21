@@ -14,22 +14,22 @@ size: 16:9
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
-*Scaffold — exercises to be developed.*
+*Scaffold — exercises from the provided exercise bank.*
+
+---
 
 ## Understanding exercises
 
-- **Generative models:** compare tractable-density models such as PixelRNN/PixelCNN with approximate-density models such as VAEs.
-- **VAE objective:** explain the reconstruction and KL terms in the variational lower bound and why the true posterior is intractable.
-- **ELBO:** explain how the lower bound is derived and what optimizing it means for the data log-likelihood.
-- **KL divergences:** derive the KL divergence between two univariate Gaussians or Bernoulli distributions and relate it to the VAE loss.
-- **Reparameterization trick:** explain why it is needed and show that the reparameterized normal sample has the intended mean and variance.
-- **Variants:** explain conditional VAEs and how beta-VAE encourages disentanglement.
+- **VAE loss:** interpret each term of the VAE loss; explain why the last term is intractable and what the objective means if that term is removed. *(exercises/vae/variationalAE.tex)*
+- **Reparameterization trick:** explain its purpose in VAEs and show that the reparameterized sample follows the intended normal distribution. *(vae/reparameterizationTrick.tex; HomeExam2/Theory)*
+- **Gaussian KL:** derive the KL divergence between two univariate Gaussians and discuss how the result is used in VAEs. *(HomeExam2/Theory / Theory4)*
+- **Bernoulli KL:** derive the KL divergence between two Bernoulli distributions and discuss how it is used in VAEs. *(HomeExam2/Theory2 / Theory5)*
 
 ---
 
 ## Practical exercises
 
-- Implement and train a VAE on MNIST using an MLP encoder and decoder; implement the reconstruction plus KL loss.
-- Generate new digit samples and visualize latent interpolations between digits.
-- Run a beta sweep or conditional VAE experiment and inspect reconstruction/generation quality and latent structure.
-- Optional: implement reparameterization for another tractable distribution.
+- **MNIST VAE:** train the encoder 784-500-500-128 and decoder 128-500-500-784 on MNIST; generate handwritten digits; interpolate linearly in latent space between a 3 and an 8 and between other digit pairs. *(exercises/vae/VAEimplementation.tex)*
+- **Exponential latent space:** implement a VAE that uses the exponential distribution in the latent space with the inverse-CDF reparameterization x = -(1/lambda) ln(a), a ~ Uniform(0,1). *(exercises/gans/exponential_gan_draft.tex)*
+
+*Not covered by the provided exercises: conditional VAEs and beta-VAE.*

@@ -14,22 +14,20 @@ size: 16:9
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
-*Scaffold — exercises to be developed.*
+*Scaffold — exercises from the provided exercise bank.*
+
+---
 
 ## Understanding exercises
 
-- **GAN objective:** describe each term in the minimax value function and explain the generator-discriminator game.
-- **Equilibrium analysis:** show that the optimal discriminator outputs 1/2 when the generator matches the data distribution, and compute the corresponding game value.
-- **Training dynamics:** explain alternating updates, instability and oscillation, and mode collapse.
-- **Improved training:** explain Wasserstein GAN and the earth mover distance, plus DCGAN and progressive growing.
-- **Evaluation:** discuss qualitative inspection, latent interpolation and the difficulty of evaluating GANs.
-- **Applications:** explain the idea behind SRGAN and adversarial super-resolution.
+- **GAN objective:** describe each term of the minimax value function and explain how alternating updates of D and G achieve the goal; sketch how the discriminator and generator cost curves should look if the generator succeeds. *(exercises/gans/cost_func.tex)*
+- **Optimal discriminator:** show that D(x) = 1/2 when p_g = p_data and that the optimum corresponds to -log(4). *(HomeExam2/Theory, Theory2, Theory5)*
+
+*Not covered by the provided exercises: WGAN, DCGAN, progressive growing, mode collapse and GAN evaluation.*
 
 ---
 
 ## Practical exercises
 
-- Implement a GAN that generates samples from a bivariate Gaussian; plot the generator and discriminator losses and samples during training.
-- Implement a GAN on MNIST with MLP generator and discriminator; plot losses and inspect generated digits.
-- Compare a standard GAN with a WGAN-style or DCGAN-style variant for stability and sample quality.
-- Optional: condition the GAN on digit labels or try a small super-resolution experiment.
+- **Bivariate normal GAN:** implement a GAN that generates samples from a bivariate normal with mean [5.1, 1.7] and covariance [[2, 0.3], [0.3, 1.2]]. *(exercises/gans/implementation.tex)*
+- **MNIST GAN:** train the discriminator 784-500-500-1 and generator 128-500-500-784 on MNIST; plot generator and discriminator losses, compare with the cost-function discussion and generate digits. *(exercises/gans/MNIST_gan.tex)*

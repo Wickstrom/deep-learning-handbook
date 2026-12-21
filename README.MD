@@ -4,7 +4,7 @@ Slides and exercises for **FYS-3033 Deep Learning** at UiT The Arctic University
 
 [Course site](https://wickstrom.github.io/deep-learning-handbook/) · [Textbook](https://d2l.ai)
 
-> **Under development.** Lectures 1–2 are drafted. Lecture 3 exercises are ready; lectures 4–15 are rough scaffolds.
+> **Under development.** All lectures and exercises are included. Lectures 4–15 are still in draft form.
 
 ## Course material
 
@@ -36,24 +36,89 @@ Slides and exercises for **FYS-3033 Deep Learning** at UiT The Arctic University
 [![Practical exercises](https://img.shields.io/badge/-Practical%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/03/cnn/exercises-practical.html)
 [![Download practical files](https://img.shields.io/badge/-Download%20practical%20files-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/03/cnn/exercises-practical-files.zip)
 
-### Lectures 4–15
+### 4. Architectures, segmentation and detection — 29 January
 
-*Under development.*
+*Draft.*
 
-| Lecture | Date | Slides | Exercises |
-|---|---|---|---|
-| 4. Architectures, segmentation and detection | 29 January | [Slides](https://wickstrom.github.io/deep-learning-handbook/04/architectures/index.html) | [Exercises](https://wickstrom.github.io/deep-learning-handbook/04/architectures/exercises.html) |
-| 5. Visualization and uncertainty | 3 February | [Slides](https://wickstrom.github.io/deep-learning-handbook/05/visualization/index.html) | [Exercises](https://wickstrom.github.io/deep-learning-handbook/05/visualization/exercises.html) |
-| 6. Introduction to recurrent neural networks | 5 February | [Slides](https://wickstrom.github.io/deep-learning-handbook/06/rnn/index.html) | [Exercises](https://wickstrom.github.io/deep-learning-handbook/06/rnn/exercises.html) |
-| 7. Recurrent neural networks, gated recurrent units and long short-term memory | 10 February | [Slides](https://wickstrom.github.io/deep-learning-handbook/07/rnn-gated/index.html) | [Exercises](https://wickstrom.github.io/deep-learning-handbook/07/rnn-gated/exercises.html) |
-| 8. Attention and application vision | 12 February | [Slides](https://wickstrom.github.io/deep-learning-handbook/08/attention/index.html) | [Exercises](https://wickstrom.github.io/deep-learning-handbook/08/attention/exercises.html) |
-| 9. Autoencoders | 3 March | [Slides](https://wickstrom.github.io/deep-learning-handbook/09/autoencoders/index.html) | [Exercises](https://wickstrom.github.io/deep-learning-handbook/09/autoencoders/exercises.html) |
-| 10. Variational autoencoders | 5 March | [Slides](https://wickstrom.github.io/deep-learning-handbook/10/vae/index.html) | [Exercises](https://wickstrom.github.io/deep-learning-handbook/10/vae/exercises.html) |
-| 11. Generative adversarial networks | 10 March | [Slides](https://wickstrom.github.io/deep-learning-handbook/11/gans/index.html) | [Exercises](https://wickstrom.github.io/deep-learning-handbook/11/gans/exercises.html) |
-| 12. Special topics | 12 March | [Slides](https://wickstrom.github.io/deep-learning-handbook/12/special-topics/index.html) | [Exercises](https://wickstrom.github.io/deep-learning-handbook/12/special-topics/exercises.html) |
-| 13. Initialization, dropout, batch normalization and data augmentation | 17 March | [Slides](https://wickstrom.github.io/deep-learning-handbook/13/initialization/index.html) | [Exercises](https://wickstrom.github.io/deep-learning-handbook/13/initialization/exercises.html) |
-| 14. Transfer learning and loss surface | 19 March | [Slides](https://wickstrom.github.io/deep-learning-handbook/14/transfer-learning/index.html) | [Exercises](https://wickstrom.github.io/deep-learning-handbook/14/transfer-learning/exercises.html) |
-| 15. Repetition | Week 15 | [Slides](https://wickstrom.github.io/deep-learning-handbook/15/repetition/index.html) | [Exercises](https://wickstrom.github.io/deep-learning-handbook/15/repetition/exercises.html) |
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/04/architectures/index.html)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/04/architectures/exercises.html)
+
+### 5. Visualization and uncertainty — 3 February
+
+*Draft.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/05/visualization/index.html)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/05/visualization/exercises.html)
+
+### 6. Introduction to recurrent neural networks — 5 February
+
+*Draft.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/06/rnn/index.html)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/06/rnn/exercises.html)
+
+### 7. Recurrent neural networks, gated recurrent units and long short-term memory — 10 February
+
+*Draft.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/07/rnn-gated/index.html)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/07/rnn-gated/exercises.html)
+
+### 8. Attention and application vision — 12 February
+
+*Draft.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/08/attention/index.html)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/08/attention/exercises.html)
+
+### 9. Autoencoders — 3 March
+
+*Draft.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/09/autoencoders/index.html)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/09/autoencoders/exercises.html)
+
+### 10. Variational autoencoders — 5 March
+
+*Draft.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/10/vae/index.html)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/10/vae/exercises.html)
+
+### 11. Generative adversarial networks — 10 March
+
+*Draft.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/11/gans/index.html)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/11/gans/exercises.html)
+
+### 12. Special topics — 12 March
+
+*Draft.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/12/special-topics/index.html)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/12/special-topics/exercises.html)
+
+### 13. Initialization, dropout, batch normalization and data augmentation — 17 March
+
+*Draft.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/13/initialization/index.html)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/13/initialization/exercises.html)
+
+### 14. Transfer learning and loss surface — 19 March
+
+*Draft.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/14/transfer-learning/index.html)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/14/transfer-learning/exercises.html)
+
+### 15. Repetition — Week 15
+
+*Draft.*
+
+[![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/15/repetition/index.html)
+[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/15/repetition/exercises.html)
 
 ## Build locally
 

@@ -14,21 +14,19 @@ size: 16:9
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
-*Scaffold — exercises to be developed.*
+*Scaffold — exercises from the provided exercise bank.*
+
+---
 
 ## Understanding exercises
 
-- **Autoencoder basics:** explain the encoder, decoder, latent code, reconstruction loss and bottleneck.
-- **Linear autoencoder and PCA:** derive the loss for a linear autoencoder with tied weights and show its connection to PCA.
-- **Overcomplete autoencoders:** explain why an autoencoder can learn the identity mapping and how tied weights or regularization limit capacity.
-- **Regularized variants:** compare sparse, denoising, contractive and masked autoencoders.
-- **Applications:** explain layerwise pretraining, latent interpolation, convolutional and recurrent autoencoders, and context encoders for inpainting.
+- **Tied-weight autoencoder:** with linear activations, no bias, one hidden layer of size M and tied weights, write the MSE loss; if d > M, what is this autoencoder called? *(exercises/autoencoders/ae.tex)*
+- **PCA connection:** show that the PCA reconstruction loss equals the sum of projected covariance terms; interpret the expression and connect the PCA representation to the linear autoencoder. *(exercises/autoencoders/ae.tex)*
+
+*Not covered by the provided exercises: sparse, denoising, contractive and masked autoencoders, or the other application variants.*
 
 ---
 
 ## Practical exercises
 
-- Train a multilayer autoencoder on MNIST with a 2D latent code; visualize reconstructions and the latent space, and vary depth, activations and loss.
-- Implement a denoising autoencoder and compare reconstructions across noise levels.
-- Use autoencoder features for clustering: train an encoder on MNIST (or two moons) and cluster the learned representation with k-means and t-SNE.
-- Optional: train a convolutional autoencoder for inpainting or a masked autoencoder.
+- **Dimensionality reduction on digits:** train an autoencoder with a 2-dimensional code on the `sklearn` digits data; experiment with layers, neurons, activations and loss functions; visualize the code and compare with PCA. *(exercises/autoencoders/ae.tex)*

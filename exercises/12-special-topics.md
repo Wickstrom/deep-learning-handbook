@@ -14,23 +14,23 @@ size: 16:9
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
-*Scaffold — exercises to be developed.*
+*Scaffold — exercises from the provided exercise bank.*
+
+---
 
 ## Understanding exercises
 
-- **Diffusion models:** explain the forward noising process and the learned reverse denoising process.
-- **Diffusion training:** interpret the variational loss terms, noise prediction and common simplifications.
-- **Diffusion properties:** explain sampling, strengths and weaknesses, conditional generation and reconstruction applications.
-- **Vision-language models:** explain image/text encoders, fusion strategies and where fusion can occur.
-- **Large vision-language models:** describe a vision encoder plus projection plus language model architecture.
-- **Contrastive learning:** explain CLIP-style contrastive training, NT-Xent loss and zero-shot classification.
-- **Modality gap and bias:** explain the cone effect, object bias and information imbalance in contrastive vision-language models.
+- **NT-Xent:** show the decomposition of NT-Xent for a positive pair and show its gradient with respect to u. *(HomeExamSSL/Theory; HomeExamMML/Theory)*
+- **NT-Xent vs NT-Logistic:** show the gradient of the logistic pairwise loss and compare with NT-Xent, focusing on how negative samples are weighted. *(HomeExamSSL/Theory; HomeExamMML/Theory)*
+- **Temperature:** discuss the role of tau in both loss functions and what happens when it is very small or very large. *(HomeExamSSL/Theory; HomeExamMML/Theory)*
+- **Multimodal fusion:** explain how multimodal learning combines multiple sources and describe at least two fusion strategies. *(HomeExamMML/practical)*
+
+*Not covered by the provided exercises: diffusion models, CLIP zero-shot classification and the modality gap.*
 
 ---
 
 ## Practical exercises
 
-- Implement a tiny denoising diffusion model on a 2D toy distribution or MNIST; visualize the noise schedule and generated samples.
-- Implement a contrastive/NT-Xent loss from scratch and compare it with a logistic pairwise loss.
-- Use a pretrained CLIP-style model for image-text retrieval or zero-shot classification; probe object vs attribute behaviour.
-- Optional: run a small diffusion inpainting or reconstruction experiment.
+- **Unimodal baselines:** train separate image and audio classifiers on the paired digits dataset; plot loss/test accuracy and five training and test examples; compare the two modalities. *(HomeExamMML/practical)*
+- **Multimodal classifier:** design and train an image+audio classifier; compare with the unimodal results; repeat with a different fusion strategy. *(HomeExamMML/practical)*
+- **Representation visualization:** visualize representations before and after the fusion layer with PCA or t-SNE and discuss. *(HomeExamMML/practical)*

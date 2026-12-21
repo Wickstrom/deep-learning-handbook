@@ -14,22 +14,32 @@ size: 16:9
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
-*Scaffold — exercises to be developed.*
-
-## Understanding exercises
-
-- **Explanation types:** distinguish local vs global, model-aware vs model-agnostic, and explainable vs interpretable methods.
-- **Gradient-based visualization:** explain saliency maps and guided backpropagation; discuss the shattered-gradient problem.
-- **Other attribution methods:** explain occlusion analysis, heatmaps, class model visualization, feature visualization and layer-wise relevance propagation.
-- **Uncertainty:** explain why softmax outputs are often poorly calibrated and list sources of uncertainty.
-- **Bayesian deep learning:** explain the Bayesian neural network objective, variational inference and KL divergence.
-- **Approximate inference:** compare Monte Carlo dropout with deep ensembles and explain how disagreement gives uncertainty.
+*Scaffold — exercises from the provided exercise bank.*
 
 ---
 
-## Practical exercises
+## Understanding exercises
 
-- Load a pretrained image classifier and produce saliency maps, guided-backprop maps and occlusion heatmaps for selected images.
-- Generate class model visualizations for chosen classes with and without smoothing.
-- Apply Monte Carlo dropout at test time to obtain predictive uncertainty on a classification or segmentation task.
-- Train a small deep ensemble and compare uncertainty and calibration on in-distribution and out-of-distribution inputs.
+- **Local vs global:** explain one approach to interpret a specific prediction and one approach to interpret the model as a whole. *(HomeExam2/explainability)*
+- **XAI methods:** briefly describe the purpose of XAI and one of Saliency, GRAD-CAM, SmoothGrad or LIME. *(HomeExam2/CTclassification)*
+- **Backpropagation visualization:** explain how backpropagation can be used to visualize and understand predictions, and how guided backpropagation alters backpropagation. *(Repetition/problem1)*
+- **Dropout and uncertainty:** explain Dropout, how it models uncertainty via Monte Carlo Dropout, and its role in Bayesian deep learning. *(HomeExam2/explainability; Repetition/problem1)*
+- **Uncertainty methods:** briefly describe one of Monte Carlo Dropout, Monte Carlo BatchNorm, Ensembles or Test-Time Augmentation. *(HomeExam2/NewsClassification)*
+- **Entropy:** explain why the entropy of the mean softmax output can be interpreted as uncertainty. *(HomeExam2/outlierdetection)*
+
+---
+
+## Practical exercises (1/2) — visualization
+
+- **VGG16 explanations:** implement VGG16 with ImageNet weights and report validation accuracy; report top-5 predictions, class saliency maps and guided backpropagation maps for 5 test images. *(HomeExam2/explainability)*
+- **Class model visualization:** produce class model visualizations for 3 random classes with and without Gaussian smoothing every 5 steps; discuss. *(HomeExam2/explainability)*
+- **Traffic signs and backdoors:** train ResNet-18 on the traffic sign data (80/20 stratified split); use saliency maps and 10x10 occlusion analysis for the failing class; propose and test a training-data modification to remove the backdoor. *(HomeExam2/trafficsignExp)*
+- **CT explanations to segmentation:** implement your chosen XAI method; explain tumor predictions for 5 validation images; turn explanations into binary liver/tumor predictions and compute IoU against the labels. *(HomeExam2/CTclassification)*
+
+---
+
+## Practical exercises (2/2) — uncertainty
+
+- **MC dropout on test images:** compute predictive uncertainty for the 5 test images from the VGG16 exercise using Dropout; discuss. *(HomeExam2/explainability)*
+- **Outlier detection with MC dropout:** use 10 stochastic forward passes with dropout, mean softmax and entropy; plot histograms for known vs unwanted class and choose a threshold; report unwanted images detected and wanted images removed. *(HomeExam2/outlierdetection)*
+- **Uncertainty on text:** use one of MC Dropout, MC BatchNorm, Ensembles or Test-Time Augmentation to generate uncertainty estimates for the news classifier and propose how to flag predictions for human review. *(HomeExam2/NewsClassification)*

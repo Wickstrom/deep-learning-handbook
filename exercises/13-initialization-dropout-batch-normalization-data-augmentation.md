@@ -14,21 +14,22 @@ size: 16:9
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
-*Scaffold — exercises to be developed.*
+*Scaffold — exercises from the provided exercise bank.*
+
+---
 
 ## Understanding exercises
 
-- **Weight initialization:** explain why random initialization is needed and derive Xavier/Glorot and He initialization under their assumptions.
-- **Initialization comparison:** compare Xavier and He initialization and their use with sigmoid/tanh vs ReLU.
-- **Dropout:** explain training-time masking, test-time scaling, the ensemble interpretation and its use in Bayesian deep learning.
-- **Batch normalization:** explain the normalization step, learnable scale/shift, training vs evaluation behaviour, and its effects on optimization and regularization.
-- **Data augmentation:** list common image augmentations and explain when they are label-preserving; connect augmentation to invariances and small-data generalization.
+- **Initialization:** describe the importance of random initialization; derive He initialization, stating and discussing its assumptions; discuss how He differs from Xavier initialization. *(HomeExam2/Theory2 / Theory4)*
+- **Dropout:** explain Dropout and the role of Dropout in Bayesian deep learning. *(HomeExam2/FCN, outlierdetection; Repetition/problem1)*
+- **Batch normalization:** explain Batch Normalization and why VGG-11 with BN after the convolutional layers is a good starting point for the 96x96 image classification task. *(HomeExam2/FCN, outlierdetection)*
+
+*No provided exercise covers data augmentation.*
 
 ---
 
 ## Practical exercises
 
-- Implement Xavier and He initialization and compare training dynamics across network depths and activations.
-- Add dropout and batch normalization to a small MLP or CNN; compare training/validation curves and convergence.
-- Apply a data-augmentation pipeline to a small image dataset and measure the effect on validation accuracy.
-- Optional: implement batch normalization forward and backward passes and verify gradients numerically.
+- **VGG-11 with BN:** train VGG-11 with BN after the convolutional layers from scratch (no pretrained weights or premade Torchvision model) on the planes/ships/trucks data. *(HomeExam2/outlierdetection)*
+- **Dropout in VGG-11:** include Dropout with rate 0.5 after the two 4096-filter layers and discuss the results. *(HomeExam2/outlierdetection)*
+- **Dropout in FCN-32s:** include Dropout with rate 0.5 after the two 4096-filter layers of the FCN and discuss the results. *(HomeExam2/FCN)*

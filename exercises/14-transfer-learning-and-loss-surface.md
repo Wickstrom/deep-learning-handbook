@@ -14,23 +14,24 @@ size: 16:9
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
-*Scaffold — exercises to be developed.*
+*Scaffold — exercises from the provided exercise bank.*
+
+---
 
 ## Understanding exercises
 
-- **Transfer learning strategies:** compare pretraining and finetuning with frozen feature extraction; explain how dataset size and domain shift affect the choice.
-- **Practical transfer choices:** discuss which layers to unfreeze, learning-rate choices and self-supervised pretraining as a transfer source.
-- **Domain adaptation:** explain the problem when source and target domains differ and describe a basic adaptation approach.
-- **Loss surfaces:** explain non-convexity, local minima vs saddle points, and why deep networks train well despite many critical points.
-- **Loss landscape factors:** explain the effects of skip connections, layer width, batch size and optimizer on the loss landscape.
-- **Generalization:** explain expected risk, overfitting, VC dimension/shattering and why classical generalization bounds fail for deep networks.
-- **Optimization recap:** compare SGD, momentum and adaptive optimizers such as Adam, and explain learning-rate schedules.
+- **Pretrained weights:** compare results from scratch with pretrained ResNet50 (DINO) on CT classification and with pretrained BERT on news classification; what do you observe? *(HomeExam2/CTclassification, NewsClassification)*
+- **Domain adaptation:** explain why the SVHN model performs worse on MNIST; in ADDA, discuss why replacing the discriminator with a mean squared error loss is not a good idea. *(HomeExam2/DomainAdaptation)*
+- **Self-supervised transfer:** explain how self-supervised learning can be used in transfer learning; explain SimCLR, SimSiam and DeepCluster and their strengths and weaknesses. *(Repetition/problem1; HomeExamSSL/Practical)*
+- **Regularization review:** simplify cross-entropy for a single point, discuss non-stochastic outputs, compute CE in 2N operations, and find the argmin with no regularization and with L1/L2 regularization. *(HomeExam2/Theory3)*
+
+*Not covered by the provided exercises: loss landscapes, local minima, saddle points and VC/generalization bounds.*
 
 ---
 
 ## Practical exercises
 
-- Compare a frozen pretrained feature extractor with full finetuning and partial finetuning on a small image dataset.
-- Visualize 1D or 2D loss-landscape slices for networks with and without skip connections or with different widths.
-- Run a small domain-adaptation experiment, or compare transfer with training from scratch.
-- Optional: implement SGD with momentum and Adam and compare convergence on a small benchmark.
+- **CT transfer:** fine-tune pretrained DINO ResNet50 weights on the CT data and compare training loss and validation accuracy with training from scratch. *(HomeExam2/CTclassification)*
+- **ADDA domain adaptation:** train the wide LeNet on SVHN and test it directly on MNIST; then train the target feature extractor with an adversarial discriminator (two 500-unit ReLU layers, initialized from the source weights) and compare. *(HomeExam2/DomainAdaptation)*
+- **De-shuffling features:** train the VGG-11 BN model to predict quarter permutations; report image-level and quarter-level accuracy; compare k=3 nearest-neighbor classifiers on trained features, raw inputs and random-weight features. *(HomeExam2/Permutation / Permutation2; HomeExamSSL/Practical)*
+- **Self-supervised method:** implement one of SimCLR, SimSiam or DeepCluster with the same encoder; train on de-shuffled images and repeat the nearest-neighbor comparison. *(HomeExamSSL/Practical)*
