@@ -52,6 +52,8 @@ Slides and exercises for **FYS-3033 Deep Learning** at UiT The Arctic University
 
 ### 6. Introduction to recurrent neural networks — 5 February
 
+*Lecturer: Kristoffer Wickstrøm*
+
 *Draft.*
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/06/rnn/index.html)
@@ -59,12 +61,16 @@ Slides and exercises for **FYS-3033 Deep Learning** at UiT The Arctic University
 
 ### 7. Recurrent neural networks, gated recurrent units and long short-term memory — 10 February
 
+*Lecturer: Kristoffer Wickstrøm*
+
 *Draft.*
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/07/rnn-gated/index.html)
 [![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/07/rnn-gated/exercises.html)
 
 ### 8. Attention and application vision — 12 February
+
+*Lecturer: Kristoffer Wickstrøm*
 
 *Draft.*
 
@@ -107,6 +113,8 @@ Slides and exercises for **FYS-3033 Deep Learning** at UiT The Arctic University
 [![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/13/initialization/exercises.html)
 
 ### 14. Transfer learning and loss surface — 19 March
+
+*Lecturer: Kristoffer Wickstrøm*
 
 *Draft.*
 

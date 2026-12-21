@@ -141,6 +141,8 @@ UiT The Arctic University of Norway
 
 *Lecture 14 · 19 March*
 
+Kristoffer Wickstrøm
+
 ---
 
 ## Lecture outline

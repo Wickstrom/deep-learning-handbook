@@ -141,6 +141,8 @@ UiT The Arctic University of Norway
 
 *Lecture 6 · 5 February*
 
+Kristoffer Wickstrøm
+
 ---
 
 ## Lecture outline
