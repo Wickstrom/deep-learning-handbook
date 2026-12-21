@@ -91,53 +91,15 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ---
 
-## Understanding 1 — LeNet-5 dimensions and parameters
+## Understanding — ResNet, transposed convolution and segmentation
 
-Consider LeNet-5 applied to $28\times 28$ single-channel images:
-
-$$I \;\to\; C1 \;\to\; P1 \;\to\; C2 \;\to\; P2 \;\to\; F1 \;\to\; F2 \;\to\; O$$
-
-- Two convolutional layers: $C1$ has 6 filters, $C2$ has 16 filters.
-- Two $2\times2$ max-pooling layers with stride 2.
-- Two hidden fully connected layers: $F1$ has 120 units, $F2$ has 84 units.
-- Output layer $O$: 10 classes. ReLU activations throughout.
-- No padding; convolutional stride is 1.
-- Feature maps: $C1$ output $6\times24\times24$, $P1$ output $6\times12\times12$, $C2$ output $16\times8\times8$, $P2$ output $16\times4\times4$.
-
-**Task:** find the filter dimensions in $C1$ and $C2$, find the input size $X$ to $F1$, and compute the total number of trainable weights including biases.
+1. **ResNet50 for CT classification:** briefly explain why ResNet50 is a good starting point for 3-class CT image classification without pretrained weights. You may use a prebuilt ResNet50 architecture, but no pretrained weights.
+2. **Transposed convolution:** explain how fractional strided convolution (deconvolution / transposed convolution) can build a segmentation network and perform upsampling.
+3. **Improving FCN-32s:** describe improvements to the FCN-32s architecture and argue why they will help.
 
 ---
 
-## Understanding 2 — Convolutions, ResNet and segmentation
-
-1. **Convolutions for grid data:** describe the benefits of convolutions when processing images and videos.
-2. **ResNet50 for CT classification:** briefly explain why ResNet50 is a good starting point for 3-class CT image classification without pretrained weights. You may use a prebuilt ResNet50 architecture, but no pretrained weights.
-3. **Transposed convolution:** explain how fractional strided convolution (deconvolution / transposed convolution) can build a segmentation network and perform upsampling.
-4. **Improving FCN-32s:** describe improvements to the FCN-32s architecture and argue why they will help.
-
----
-
-## Practical 1 — LeNet-5 in NumPy
-
-Train a LeNet-5-style classifier on MNIST using NumPy only (no deep-learning framework).
-
-- Data: $28\times28$ grayscale digits; use the provided subset of 2000 training and 500 test images.
-- Architecture: $I(28\times28) \to C1(6) \to P1 \to C2(16) \to P2 \to F1(120) \to F2(84) \to O(10)$.
-- No padding in convolutions; conv stride 1; $2\times2$ max pooling with stride 2; $5\times5$ filters.
-- Starter code: the mandatory assignment code; complete `cnn.py` with the input size $X$ to $F1$.
-
-In `layers.py`, implement the forward and backward passes for:
-
-- `ReluLayer`
-- `FullyConnectedLayer`
-- `ConvolutionalLayer`
-- `MaxPoolingLayer`
-
-Run the gradient checker; every relative error must be below `1e-6`. Then train the network and report your results.
-
----
-
-## Practical 2 — FCN-32s segmentation
+## Practical 1 — FCN-32s segmentation
 
 Implement the Fully Convolutional Network FCN-32s with **bilinear upsampling** on the provided segmentation data.
 
@@ -152,7 +114,7 @@ Implement the Fully Convolutional Network FCN-32s with **bilinear upsampling** o
 
 ---
 
-## Practical 3 — ResNet50 CT classifier
+## Practical 2 — ResNet50 CT classifier
 
 Train a ResNet50 for 3-class CT classification **from scratch** (prebuilt architecture allowed; no pretrained weights).
 

@@ -127,12 +127,14 @@ build_scaffold_deck() {
     local dir="$1"
     local label="$2"
     local slides="$3"
-    local exercises="$4"
+    local exercises="${4:-}"
     echo "→ $label (Marp)"
     "$MARP" --html --allow-local-files \
         --output "$STAGE/$dir/index.html" "$slides"
-    "$MARP" --html --allow-local-files \
-        --output "$STAGE/$dir/exercises.html" "$exercises"
+    if [ -n "$exercises" ]; then
+        "$MARP" --html --allow-local-files \
+            --output "$STAGE/$dir/exercises.html" "$exercises"
+    fi
 }
 
 build_scaffold_deck 04/architectures "Lecture 4: Architectures, Segmentation and Detection" \
@@ -142,11 +144,9 @@ build_scaffold_deck 05/visualization "Lecture 5: Visualization and Uncertainty" 
     slides/05-visualization-and-uncertainty.md \
     exercises/05-visualization-and-uncertainty.md
 build_scaffold_deck 06/rnn "Lecture 6: Introduction to Recurrent Neural Networks" \
-    slides/06-recurrent-neural-networks-intro.md \
-    exercises/06-recurrent-neural-networks-intro.md
+    slides/06-recurrent-neural-networks-intro.md
 build_scaffold_deck 07/rnn-gated "Lecture 7: RNNs, GRUs and LSTMs" \
-    slides/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory.md \
-    exercises/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory.md
+    slides/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory.md
 build_scaffold_deck 08/attention "Lecture 8: Attention and Application Vision" \
     slides/08-attention-and-application-vision.md \
     exercises/08-attention-and-application-vision.md
@@ -201,9 +201,7 @@ decks = [
     root / "05/visualization/index.html",
     root / "05/visualization/exercises.html",
     root / "06/rnn/index.html",
-    root / "06/rnn/exercises.html",
     root / "07/rnn-gated/index.html",
-    root / "07/rnn-gated/exercises.html",
     root / "08/attention/index.html",
     root / "08/attention/exercises.html",
     root / "09/autoencoders/index.html",

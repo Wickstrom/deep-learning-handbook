@@ -57,7 +57,6 @@ Slides and exercises for **FYS-3033 Deep Learning** at UiT The Arctic University
 *Draft.*
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/06/rnn/index.html)
-[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/06/rnn/exercises.html)
 
 ### 7. Recurrent neural networks, gated recurrent units and long short-term memory — 10 February
 
@@ -66,7 +65,6 @@ Slides and exercises for **FYS-3033 Deep Learning** at UiT The Arctic University
 *Draft.*
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/07/rnn-gated/index.html)
-[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/07/rnn-gated/exercises.html)
 
 ### 8. Attention and application vision — 12 February
 
