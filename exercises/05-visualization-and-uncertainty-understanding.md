@@ -110,8 +110,6 @@ and the input is $\mathbf{x} = (2, 3)$. The dashed line is the decision boundary
 
 <img src="assets/05/saliency_data.svg" alt="Scatter plot of two classes in the x1-x2 plane; the classes are separated along x2 and overlap along x1, with the linear decision boundary and the input point x = (2, 3)" style="display:block;width:58%;height:auto;margin:0.3em auto;">
 
-**Task:** From the figure, which feature separates the two classes most clearly? Which feature is less informative?
-
 ---
 
 ## Problem 2 — Gradient by hand
@@ -121,7 +119,7 @@ Using the linear model from the previous slide:
 **Task:**
 
 1. Compute the partial derivatives $\partial \hat{y} / \partial x_1$ and $\partial \hat{y} / \partial x_2$ by hand, and write down $\nabla_{\mathbf{x}} \hat{y}$ at the given input.
-2. Use the gradient magnitudes to decide which feature is most important for the prediction. Is this consistent with the figure? What does the sign of the gradient say about $x_2$?
+2. For the dataset shown above, which feature do you believe carries the most information for separating class 1 and class 2? How does this align with your gradients from the previous problem?
 
 ---
 

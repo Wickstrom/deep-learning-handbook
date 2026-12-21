@@ -73,7 +73,7 @@ def figure_saliency_data():
         facecolor="#93c5fd",
         edgecolor=ACCENT,
         linewidth=1.1,
-        label="Class 0",
+        label="Class 1",
         zorder=3,
     )
     ax.scatter(
@@ -83,7 +83,7 @@ def figure_saliency_data():
         facecolor="#fcd34d",
         edgecolor=WARN,
         linewidth=1.1,
-        label="Class 1",
+        label="Class 2",
         zorder=3,
     )
 
