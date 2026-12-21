@@ -126,3 +126,12 @@ $$L = \frac{1}{N}\sum_{i=M+1}^{d}\sum_{n=1}^{N}\left[(\mathbf{x}^{(n)}-\bar{\mat
    where $\hat{\boldsymbol{\Sigma}}$ is the data covariance matrix.
 
 2. How do you interpret this expression? What is the connection between the representation obtained by doing PCA and the representation obtained by minimizing the loss of the linear autoencoder in Problem 1?
+
+---
+
+## Problem 2 — Linear autoencoder versus PCA
+
+**Task:**
+
+1. Describe the similarities between the linear autoencoder and PCA.
+2. What separates the autoencoder solution from the PCA solution?
