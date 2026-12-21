@@ -78,69 +78,17 @@ style: |
   }
 ---
 
+
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-# Exercises
+# Practical exercises
 
 **Special Topics**
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Lecture 12*
-
----
-
-## Understanding 1 — NT-Xent decomposition
-
-For a positive pair $(\mathbf{z}_i,\mathbf{z}_j)$, the NT-Xent loss is
-
-$$l_{ij} = -\log\left(\frac{\exp(\mathrm{sim}(\mathbf{z}_i,\mathbf{z}_j)/\tau)}{\sum_{k=1}^{2N}\mathbb{1}_{[k\neq i]}\exp(\mathrm{sim}(\mathbf{z}_i,\mathbf{z}_k)/\tau)}\right),$$
-
-where $\mathrm{sim}(\cdot,\cdot)$ is cosine similarity and $\tau$ is a temperature parameter.
-
-For input vectors $\mathbf{u}$, a positive sample $\mathbf{v}^+$ and a negative sample $\mathbf{v}^-$, show that the negative NT-Xent objective can be written as
-
-$$\mathrm{NT\text{-}Xent} = \frac{\mathrm{sim}(\mathbf{u},\mathbf{v}^+)}{\tau} - \log\left(\sum_{\mathbf{v}\in\{\mathbf{v}^+,\mathbf{v}^-\}}\exp\frac{\mathrm{sim}(\mathbf{u},\mathbf{v})}{\tau}\right).$$
-
----
-
-## Understanding 2 — Gradient of NT-Xent
-
-Assume all vectors are normalized so that $\mathrm{sim}(\mathbf{u},\mathbf{v})=\mathbf{u}^{\top}\mathbf{v}$. Show that
-
-$$\frac{\partial\,\mathrm{NT\text{-}Xent}}{\partial\mathbf{u}} = \left(1-\frac{\exp(\mathrm{sim}(\mathbf{u},\mathbf{v}^+)/\tau)}{Z(\mathbf{u})}\right)\frac{\mathbf{v}^+}{\tau} - \sum_{\mathbf{v}^-}\frac{\exp(\mathrm{sim}(\mathbf{u},\mathbf{v}^-)/\tau)}{Z(\mathbf{u})}\frac{\mathbf{v}^-}{\tau},$$
-
-where
-
-$$Z(\mathbf{u})=\sum_{\mathbf{v}\in\{\mathbf{v}^+,\mathbf{v}^-\}}\exp\left(\frac{\mathrm{sim}(\mathbf{u},\mathbf{v})}{\tau}\right).$$
-
-*(This uses the negative-loss sign convention of the exercise bank; the training loss has the opposite sign.)*
-
----
-
-## Understanding 3 — NT-Logistic loss and temperature
-
-An alternative pairwise self-supervised objective is
-
-$$\mathrm{NT\text{-}Logistic} = \log\sigma\!\left(\frac{\mathrm{sim}(\mathbf{u},\mathbf{v}^+)}{\tau}\right) + \log\sigma\!\left(-\frac{\mathrm{sim}(\mathbf{u},\mathbf{v}^-)}{\tau}\right),$$
-
-with the same negative-loss sign convention.
-
-1. Show that
-
-   $$\frac{\partial\,\mathrm{NT\text{-}Logistic}}{\partial\mathbf{u}} = \sigma\!\left(-\frac{\mathrm{sim}(\mathbf{u},\mathbf{v}^+)}{\tau}\right)\frac{\mathbf{v}^+}{\tau} - \sigma\!\left(\frac{\mathrm{sim}(\mathbf{u},\mathbf{v}^-)}{\tau}\right)\frac{\mathbf{v}^-}{\tau}.$$
-
-2. Compare NT-Xent with NT-Logistic, focusing on how negative samples are weighted.
-3. Discuss the role of the temperature $\tau$ in both losses. What happens when $\tau$ becomes very small or very large?
-
----
-
-## Understanding 4 — Multimodal fusion
-
-1. Explain how multimodal learning combines information from multiple sources or modalities.
-2. Describe at least two ways in which information from different modalities can be fused in a deep model, and explain how each strategy works.
-3. Discuss the trade-offs between early, intermediate and late fusion.
 
 ---
 

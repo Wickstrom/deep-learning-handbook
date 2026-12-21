@@ -78,26 +78,17 @@ style: |
   }
 ---
 
+
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-# Exercises
+# Practical exercises
 
 **Attention and Application Vision**
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Lecture 8*
-
----
-
-## Understanding — Transformers for text classification
-
-You have a news-classification dataset with 120 000 labeled short news texts in four classes (world, sports, business, technology), plus 7600 unlabeled texts.
-
-Briefly explain why a Transformer model such as BERT could be a good starting point for this task **without pretrained weights**.
-
-You may use a prebuilt Transformer architecture from a library such as Hugging Face, but not pretrained weights.
 
 ---
 

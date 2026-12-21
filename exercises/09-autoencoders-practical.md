@@ -78,53 +78,17 @@ style: |
   }
 ---
 
+
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-# Exercises
+# Practical exercises
 
 **Autoencoders**
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Lecture 9*
-
----
-
-## Understanding 1 — Tied-weight linear autoencoder
-
-Let $\mathbf{x}^{(n)} \in \mathbb{R}^{d}$ be the $n$-th sample. Consider a linear autoencoder with one hidden layer of $M$ neurons, no biases, and tied weights:
-
-$$h(\mathbf{x}^{(n)}) = \mathbf{W}\mathbf{x}^{(n)} = \mathbf{c}^{(n)}, \qquad g(\mathbf{c}^{(n)}) = \mathbf{W}^{\top}\mathbf{c}^{(n)} = \tilde{\mathbf{x}}^{(n)},$$
-
-where $\mathbf{W} \in \mathbb{R}^{M \times d}$.
-
-**Task:**
-
-1. Assuming a mean squared error loss and tied weights, write the loss function of this autoencoder.
-2. Assume $d > M$. What is this type of autoencoder called, and why?
-3. Explain what the bottleneck representation $\mathbf{c}^{(n)}$ captures.
-
----
-
-## Understanding 2 — PCA and linear autoencoders
-
-Represent each sample in an orthonormal basis $\mathbf{u}_1,\dots,\mathbf{u}_d$:
-
-$$\mathbf{x}^{(n)} = \bar{\mathbf{x}} + \sum_{i=1}^{d} z_i^{(n)}\mathbf{u}_i.$$
-
-Keeping only the first $M$ components gives the reconstruction $\hat{\mathbf{x}}^{(n)}$. The reconstruction loss can be written as
-
-$$L = \frac{1}{N}\sum_{i=M+1}^{d}\sum_{n=1}^{N}\left[(\mathbf{x}^{(n)}-\bar{\mathbf{x}})^{\top}\mathbf{u}_i\right]^2.$$
-
-**Task:**
-
-1. Show that
-
-   $$L = \sum_{i=M+1}^{d}\mathbf{u}_i^{\top}\hat{\boldsymbol{\Sigma}}\mathbf{u}_i, \qquad \hat{\Sigma}_{ij} = \frac{1}{N}\sum_{n=1}^{N}(x_i^{(n)}-\bar{x}_i)(x_j^{(n)}-\bar{x}_j).$$
-
-2. Interpret this expression.
-3. What is the connection between the representation obtained by PCA and the representation obtained by minimizing the loss of the linear autoencoder in Problem 1?
 
 ---
 

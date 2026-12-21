@@ -78,24 +78,17 @@ style: |
   }
 ---
 
+
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-# Exercises
+# Practical exercises
 
 **Architectures, Segmentation and Detection**
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Lecture 4*
-
----
-
-## Understanding — ResNet, transposed convolution and segmentation
-
-1. **ResNet50 for CT classification:** briefly explain why ResNet50 is a good starting point for 3-class CT image classification without pretrained weights. You may use a prebuilt ResNet50 architecture, but no pretrained weights.
-2. **Transposed convolution:** explain how fractional strided convolution (deconvolution / transposed convolution) can build a segmentation network and perform upsampling.
-3. **Improving FCN-32s:** describe improvements to the FCN-32s architecture and argue why they will help.
 
 ---
 

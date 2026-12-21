@@ -78,42 +78,17 @@ style: |
   }
 ---
 
+
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-# Exercises
+# Practical exercises
 
 **Initialization, Dropout, Batch Normalization and Data Augmentation**
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Lecture 13*
-
----
-
-## Understanding 1 — Weight initialization
-
-1. Describe the importance of random initialization in deep learning.
-2. Derive **He initialization**, stating and discussing its underlying assumptions and their reasonableness.
-3. Discuss how He initialization differs from **Xavier initialization**.
-4. Explain which activation functions each initialization is intended for.
-
----
-
-## Understanding 2 — Dropout and Bayesian deep learning
-
-1. Explain Dropout and why it acts as a regularizer.
-2. Explain the role of Dropout in Bayesian deep learning.
-3. Describe how Monte Carlo Dropout produces predictive uncertainty at test time.
-4. Explain the difference between Dropout during training and during standard evaluation.
-
----
-
-## Understanding 3 — Batch normalization
-
-1. Explain Batch Normalization and how it changes the training of a deep network.
-2. Why is VGG-11 with Batch Normalization after the convolutional layers a good starting point for the provided $96\times96$ image-classification task?
-3. Discuss the learnable scale and shift parameters and the difference between training and evaluation behaviour.
 
 ---
 

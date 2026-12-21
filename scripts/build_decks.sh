@@ -127,50 +127,65 @@ build_scaffold_deck() {
     local dir="$1"
     local label="$2"
     local slides="$3"
-    local exercises="${4:-}"
+    local understanding="$4"
+    local practical="$5"
     echo "→ $label (Marp)"
     "$MARP" --html --allow-local-files \
         --output "$STAGE/$dir/index.html" "$slides"
-    if [ -n "$exercises" ]; then
-        "$MARP" --html --allow-local-files \
-            --output "$STAGE/$dir/exercises.html" "$exercises"
-    fi
+    "$MARP" --html --allow-local-files \
+        --output "$STAGE/$dir/exercises-understanding.html" "$understanding"
+    "$MARP" --html --allow-local-files \
+        --output "$STAGE/$dir/exercises-practical.html" "$practical"
 }
 
 build_scaffold_deck 04/architectures "Lecture 4: Architectures, Segmentation and Detection" \
     slides/04-architectures-segmentation-detection.md \
-    exercises/04-architectures-segmentation-detection.md
+    exercises/04-architectures-segmentation-detection-understanding.md \
+    exercises/04-architectures-segmentation-detection-practical.md
 build_scaffold_deck 05/visualization "Lecture 5: Visualization and Uncertainty" \
     slides/05-visualization-and-uncertainty.md \
-    exercises/05-visualization-and-uncertainty.md
+    exercises/05-visualization-and-uncertainty-understanding.md \
+    exercises/05-visualization-and-uncertainty-practical.md
 build_scaffold_deck 06/rnn "Lecture 6: Introduction to Recurrent Neural Networks" \
-    slides/06-recurrent-neural-networks-intro.md
+    slides/06-recurrent-neural-networks-intro.md \
+    exercises/06-recurrent-neural-networks-intro-understanding.md \
+    exercises/06-recurrent-neural-networks-intro-practical.md
 build_scaffold_deck 07/rnn-gated "Lecture 7: RNNs, GRUs and LSTMs" \
-    slides/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory.md
+    slides/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory.md \
+    exercises/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory-understanding.md \
+    exercises/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory-practical.md
 build_scaffold_deck 08/attention "Lecture 8: Attention and Application Vision" \
     slides/08-attention-and-application-vision.md \
-    exercises/08-attention-and-application-vision.md
+    exercises/08-attention-and-application-vision-understanding.md \
+    exercises/08-attention-and-application-vision-practical.md
 build_scaffold_deck 09/autoencoders "Lecture 9: Autoencoders" \
     slides/09-autoencoders.md \
-    exercises/09-autoencoders.md
+    exercises/09-autoencoders-understanding.md \
+    exercises/09-autoencoders-practical.md
 build_scaffold_deck 10/vae "Lecture 10: Variational Autoencoders" \
     slides/10-variational-autoencoders.md \
-    exercises/10-variational-autoencoders.md
+    exercises/10-variational-autoencoders-understanding.md \
+    exercises/10-variational-autoencoders-practical.md
 build_scaffold_deck 11/gans "Lecture 11: Generative Adversarial Networks" \
     slides/11-generative-adversarial-networks.md \
-    exercises/11-generative-adversarial-networks.md
+    exercises/11-generative-adversarial-networks-understanding.md \
+    exercises/11-generative-adversarial-networks-practical.md
 build_scaffold_deck 12/special-topics "Lecture 12: Special Topics" \
     slides/12-special-topics.md \
-    exercises/12-special-topics.md
+    exercises/12-special-topics-understanding.md \
+    exercises/12-special-topics-practical.md
 build_scaffold_deck 13/initialization "Lecture 13: Initialization, Dropout, Batch Normalization and Data Augmentation" \
     slides/13-initialization-dropout-batch-normalization-data-augmentation.md \
-    exercises/13-initialization-dropout-batch-normalization-data-augmentation.md
+    exercises/13-initialization-dropout-batch-normalization-data-augmentation-understanding.md \
+    exercises/13-initialization-dropout-batch-normalization-data-augmentation-practical.md
 build_scaffold_deck 14/transfer-learning "Lecture 14: Transfer Learning and Loss Surface" \
     slides/14-transfer-learning-and-loss-surface.md \
-    exercises/14-transfer-learning-and-loss-surface.md
+    exercises/14-transfer-learning-and-loss-surface-understanding.md \
+    exercises/14-transfer-learning-and-loss-surface-practical.md
 build_scaffold_deck 15/repetition "Lecture 15: Repetition" \
     slides/15-repetition.md \
-    exercises/15-repetition.md
+    exercises/15-repetition-understanding.md \
+    exercises/15-repetition-practical.md
 
 cp index.html "$STAGE/index.html"
 find "$STAGE" -name 'CLAUDE.md' -delete
@@ -197,27 +212,41 @@ decks = [
     root / "03/cnn/exercises-understanding.html",
     root / "03/cnn/exercises-practical.html",
     root / "04/architectures/index.html",
-    root / "04/architectures/exercises.html",
+    root / "04/architectures/exercises-understanding.html",
+    root / "04/architectures/exercises-practical.html",
     root / "05/visualization/index.html",
-    root / "05/visualization/exercises.html",
+    root / "05/visualization/exercises-understanding.html",
+    root / "05/visualization/exercises-practical.html",
     root / "06/rnn/index.html",
+    root / "06/rnn/exercises-understanding.html",
+    root / "06/rnn/exercises-practical.html",
     root / "07/rnn-gated/index.html",
+    root / "07/rnn-gated/exercises-understanding.html",
+    root / "07/rnn-gated/exercises-practical.html",
     root / "08/attention/index.html",
-    root / "08/attention/exercises.html",
+    root / "08/attention/exercises-understanding.html",
+    root / "08/attention/exercises-practical.html",
     root / "09/autoencoders/index.html",
-    root / "09/autoencoders/exercises.html",
+    root / "09/autoencoders/exercises-understanding.html",
+    root / "09/autoencoders/exercises-practical.html",
     root / "10/vae/index.html",
-    root / "10/vae/exercises.html",
+    root / "10/vae/exercises-understanding.html",
+    root / "10/vae/exercises-practical.html",
     root / "11/gans/index.html",
-    root / "11/gans/exercises.html",
+    root / "11/gans/exercises-understanding.html",
+    root / "11/gans/exercises-practical.html",
     root / "12/special-topics/index.html",
-    root / "12/special-topics/exercises.html",
+    root / "12/special-topics/exercises-understanding.html",
+    root / "12/special-topics/exercises-practical.html",
     root / "13/initialization/index.html",
-    root / "13/initialization/exercises.html",
+    root / "13/initialization/exercises-understanding.html",
+    root / "13/initialization/exercises-practical.html",
     root / "14/transfer-learning/index.html",
-    root / "14/transfer-learning/exercises.html",
+    root / "14/transfer-learning/exercises-understanding.html",
+    root / "14/transfer-learning/exercises-practical.html",
     root / "15/repetition/index.html",
-    root / "15/repetition/exercises.html",
+    root / "15/repetition/exercises-understanding.html",
+    root / "15/repetition/exercises-practical.html",
 ]
 sources = sorted((repo / "slides").glob("*.md"))
 sources += sorted((repo / "exercises").glob("*.md"))

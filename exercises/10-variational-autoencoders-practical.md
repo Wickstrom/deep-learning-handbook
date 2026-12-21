@@ -78,67 +78,17 @@ style: |
   }
 ---
 
+
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-# Exercises
+# Practical exercises
 
 **Variational Autoencoders**
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Lecture 10*
-
----
-
-## Understanding 1 — The VAE loss
-
-The VAE objective for a sample $x^{(i)}$ is written as
-
-$$\begin{aligned}
-\log p_\theta(x^{(i)}) = \;& \mathbb{E}_z\!\left[\log p_\theta(x^{(i)}\mid z)\right]
-- \mathbb{E}_z\!\left[\log \frac{q_\phi(z\mid x^{(i)})}{p_\theta(z)}\right] \\
-& + \mathbb{E}_z\!\left[\log \frac{q_\phi(z\mid x^{(i)})}{p_\theta(z\mid x^{(i)})}\right].
-\end{aligned}$$
-
-**Task:**
-
-1. Interpret each term: reconstruction, KL to the prior, and the posterior approximation gap.
-2. Why is the last term intractable?
-3. What is the interpretation of the objective if the last term is removed?
-4. Explain what the encoder $q_\phi(z\mid x)$ and decoder $p_\theta(x\mid z)$ learn.
-
----
-
-## Understanding 2 — The reparameterization trick
-
-1. What is the purpose of the reparameterization trick in VAEs?
-2. In a VAE the latent variable is sampled from a normal distribution whose parameters $\mu_{z\mid x}$ and $\sigma_{z\mid x}$ are predicted by the encoder. The reparameterization trick samples
-
-   $$z = \mu_{z\mid x} + \sigma_{z\mid x}\epsilon, \qquad \epsilon \sim \mathcal{N}(0,1).$$
-
-   Show that $z$ follows a normal distribution with mean $\mu_{z\mid x}$ and variance $\sigma_{z\mid x}^2$.
-3. Explain why this form allows gradients to flow through the sampling operation to the encoder.
-
----
-
-## Understanding 3 — Gaussian KL divergence
-
-Derive the KL divergence between two univariate Gaussians $p(x)=\mathcal{N}(\mu_1,\sigma_1^2)$ and $q(x)=\mathcal{N}(\mu_2,\sigma_2^2)$:
-
-$$\mathrm{KL}(p\,\|\,q) = \log\frac{\sigma_2}{\sigma_1} + \frac{\sigma_1^2 + (\mu_1-\mu_2)^2}{2\sigma_2^2} - \frac{1}{2}.$$
-
-Discuss how this result is used in a variational autoencoder.
-
----
-
-## Understanding 4 — Bernoulli KL divergence
-
-Derive the KL divergence between two univariate Bernoulli distributions $p=\mathrm{Bern}(p_1)$ and $q=\mathrm{Bern}(p_2)$:
-
-$$\mathrm{KL}(p\,\|\,q) = \log\frac{1-p_1}{1-p_2} + p_1\log\frac{p_1(1-p_2)}{p_2(1-p_1)}.$$
-
-Discuss how this result can be used in variational autoencoders, for example when the decoder models binary observations.
 
 ---
 

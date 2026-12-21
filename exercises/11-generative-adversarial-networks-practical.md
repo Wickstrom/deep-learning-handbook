@@ -78,49 +78,17 @@ style: |
   }
 ---
 
+
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-# Exercises
+# Practical exercises
 
 **Generative Adversarial Networks**
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Lecture 11*
-
----
-
-## Understanding 1 — The GAN objective
-
-A GAN has a generator $G$ that maps noise $\mathbf{z}\sim p_{\mathbf{z}}$ to samples, and a discriminator $D$ that tries to distinguish real data from generated samples. The minimax objective is
-
-$$\min_G \max_D\; V(D,G) = \mathbb{E}_{\mathbf{x}\sim p_{\mathrm{data}}}\left[\log D(\mathbf{x})\right] + \mathbb{E}_{\mathbf{z}\sim p_{\mathbf{z}}}\left[\log\left(1-D(G(\mathbf{z}))\right)\right].$$
-
-**Task:**
-
-1. Describe each term of the objective.
-2. Explain how alternating between optimizing $D$ and $G$ is intended to reach the goal of sampling from the data distribution.
-3. If the generator succeeds, what should a plot of the discriminator and generator cost curves look like as a function of training iterations? Explain why.
-
----
-
-## Understanding 2 — Optimal discriminator
-
-Fix the generator $G$ and consider the discriminator objective
-
-$$V(D,G) = \int p_{\mathrm{data}}(\mathbf{x})\log D(\mathbf{x})\,d\mathbf{x} + \int p_g(\mathbf{x})\log\left(1-D(\mathbf{x})\right)d\mathbf{x},$$
-
-where $p_g$ is the distribution induced by $G$.
-
-**Task:**
-
-1. Show that the optimal discriminator for a fixed generator is
-
-   $$D^*(\mathbf{x}) = \frac{p_{\mathrm{data}}(\mathbf{x})}{p_{\mathrm{data}}(\mathbf{x})+p_g(\mathbf{x})}.$$
-
-2. When $p_g=p_{\mathrm{data}}$, show that $D^*(\mathbf{x})=\tfrac12$.
-3. Show that substituting this optimum gives $V(D^*,G)=-\log 4$.
 
 ---
 

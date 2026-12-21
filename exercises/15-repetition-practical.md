@@ -78,24 +78,17 @@ style: |
   }
 ---
 
+
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-# Exercises
+# Practical exercises
 
 **Repetition**
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Lecture 15*
-
----
-
-## Understanding — Review questions
-
-1. **Self-supervised transfer:** explain how self-supervised learning can be used in the context of transfer learning.
-2. **Dropout in Bayesian deep learning:** explain the role of Dropout in Bayesian deep learning, and how Monte Carlo Dropout gives predictive uncertainty.
-3. **Backpropagation for visualization:** explain how backpropagation can be used to visualize and understand the prediction of a neural network. How is the backpropagation algorithm altered in guided backpropagation?
 
 ---
 

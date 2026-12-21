@@ -78,44 +78,17 @@ style: |
   }
 ---
 
+
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-# Exercises
+# Practical exercises
 
 **Visualization and Uncertainty**
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Lecture 5*
-
----
-
-## Understanding 1 — Explanations and saliency
-
-1. **Local vs global:** explain one approach that can interpret a specific prediction of a deep learning model and one approach that can interpret the model as a whole.
-2. **XAI methods:** briefly describe the purpose of explainable AI (XAI), and briefly describe **one** of:
-   - Saliency
-   - GRAD-CAM
-   - SmoothGrad
-   - LIME
-3. **Backpropagation for visualization:** explain how backpropagation can be used to visualize and understand a prediction, and how **guided backpropagation** alters backpropagation.
-
----
-
-## Understanding 2 — Uncertainty
-
-1. **Dropout and uncertainty:** explain Dropout, how it can model uncertainty through Monte Carlo Dropout, and its role in Bayesian deep learning.
-2. **Uncertainty methods:** briefly describe **one** of:
-   - Monte Carlo Dropout
-   - Monte Carlo BatchNorm
-   - Ensembles
-   - Test-Time Augmentation
-3. **Entropy:** for a mean softmax output $\hat{\mathbf{y}}$ with $C$ classes, the entropy is
-
-   $$H(\hat{\mathbf{y}}) = -\sum_{i=1}^{C} \hat{y}_i \log \hat{y}_i.$$
-
-   Explain why this entropy can be interpreted as uncertainty.
 
 ---
 

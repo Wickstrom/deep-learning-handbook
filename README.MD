@@ -41,14 +41,16 @@ Slides and exercises for **FYS-3033 Deep Learning** at UiT The Arctic University
 *Draft.*
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/04/architectures/index.html)
-[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/04/architectures/exercises.html)
+[![Understanding exercises](https://img.shields.io/badge/-Understanding%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/04/architectures/exercises-understanding.html)
+[![Practical exercises](https://img.shields.io/badge/-Practical%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/04/architectures/exercises-practical.html)
 
 ### 5. Visualization and uncertainty — 3 February
 
 *Draft.*
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/05/visualization/index.html)
-[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/05/visualization/exercises.html)
+[![Understanding exercises](https://img.shields.io/badge/-Understanding%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/05/visualization/exercises-understanding.html)
+[![Practical exercises](https://img.shields.io/badge/-Practical%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/05/visualization/exercises-practical.html)
 
 ### 6. Introduction to recurrent neural networks — 5 February
 
@@ -57,6 +59,8 @@ Slides and exercises for **FYS-3033 Deep Learning** at UiT The Arctic University
 *Draft.*
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/06/rnn/index.html)
+[![Understanding exercises](https://img.shields.io/badge/-Understanding%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/06/rnn/exercises-understanding.html)
+[![Practical exercises](https://img.shields.io/badge/-Practical%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/06/rnn/exercises-practical.html)
 
 ### 7. Recurrent neural networks, gated recurrent units and long short-term memory — 10 February
 
@@ -65,6 +69,8 @@ Slides and exercises for **FYS-3033 Deep Learning** at UiT The Arctic University
 *Draft.*
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/07/rnn-gated/index.html)
+[![Understanding exercises](https://img.shields.io/badge/-Understanding%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/07/rnn-gated/exercises-understanding.html)
+[![Practical exercises](https://img.shields.io/badge/-Practical%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/07/rnn-gated/exercises-practical.html)
 
 ### 8. Attention and application vision — 12 February
 
@@ -73,42 +79,48 @@ Slides and exercises for **FYS-3033 Deep Learning** at UiT The Arctic University
 *Draft.*
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/08/attention/index.html)
-[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/08/attention/exercises.html)
+[![Understanding exercises](https://img.shields.io/badge/-Understanding%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/08/attention/exercises-understanding.html)
+[![Practical exercises](https://img.shields.io/badge/-Practical%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/08/attention/exercises-practical.html)
 
 ### 9. Autoencoders — 3 March
 
 *Draft.*
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/09/autoencoders/index.html)
-[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/09/autoencoders/exercises.html)
+[![Understanding exercises](https://img.shields.io/badge/-Understanding%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/09/autoencoders/exercises-understanding.html)
+[![Practical exercises](https://img.shields.io/badge/-Practical%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/09/autoencoders/exercises-practical.html)
 
 ### 10. Variational autoencoders — 5 March
 
 *Draft.*
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/10/vae/index.html)
-[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/10/vae/exercises.html)
+[![Understanding exercises](https://img.shields.io/badge/-Understanding%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/10/vae/exercises-understanding.html)
+[![Practical exercises](https://img.shields.io/badge/-Practical%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/10/vae/exercises-practical.html)
 
 ### 11. Generative adversarial networks — 10 March
 
 *Draft.*
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/11/gans/index.html)
-[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/11/gans/exercises.html)
+[![Understanding exercises](https://img.shields.io/badge/-Understanding%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/11/gans/exercises-understanding.html)
+[![Practical exercises](https://img.shields.io/badge/-Practical%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/11/gans/exercises-practical.html)
 
 ### 12. Special topics — 12 March
 
 *Draft.*
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/12/special-topics/index.html)
-[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/12/special-topics/exercises.html)
+[![Understanding exercises](https://img.shields.io/badge/-Understanding%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/12/special-topics/exercises-understanding.html)
+[![Practical exercises](https://img.shields.io/badge/-Practical%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/12/special-topics/exercises-practical.html)
 
 ### 13. Initialization, dropout, batch normalization and data augmentation — 17 March
 
 *Draft.*
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/13/initialization/index.html)
-[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/13/initialization/exercises.html)
+[![Understanding exercises](https://img.shields.io/badge/-Understanding%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/13/initialization/exercises-understanding.html)
+[![Practical exercises](https://img.shields.io/badge/-Practical%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/13/initialization/exercises-practical.html)
 
 ### 14. Transfer learning and loss surface — 19 March
 
@@ -117,14 +129,16 @@ Slides and exercises for **FYS-3033 Deep Learning** at UiT The Arctic University
 *Draft.*
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/14/transfer-learning/index.html)
-[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/14/transfer-learning/exercises.html)
+[![Understanding exercises](https://img.shields.io/badge/-Understanding%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/14/transfer-learning/exercises-understanding.html)
+[![Practical exercises](https://img.shields.io/badge/-Practical%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/14/transfer-learning/exercises-practical.html)
 
 ### 15. Repetition — Week 15
 
 *Draft.*
 
 [![Slides](https://img.shields.io/badge/-Slides-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/15/repetition/index.html)
-[![Exercises](https://img.shields.io/badge/-Exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/15/repetition/exercises.html)
+[![Understanding exercises](https://img.shields.io/badge/-Understanding%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/15/repetition/exercises-understanding.html)
+[![Practical exercises](https://img.shields.io/badge/-Practical%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/15/repetition/exercises-practical.html)
 
 ## Build locally
 

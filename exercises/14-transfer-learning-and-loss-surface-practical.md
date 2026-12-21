@@ -78,62 +78,17 @@ style: |
   }
 ---
 
+
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-# Exercises
+# Practical exercises
 
 **Transfer Learning and Loss Surface**
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Lecture 14*
-
----
-
-## Understanding 1 — Pretrained weights
-
-Compare training from scratch with using pretrained weights on the two course tasks:
-
-1. **CT classification:** compare the ResNet50 trained from scratch (Lecture 4) with a ResNet50 fine-tuned from pretrained DINO weights (Practical 1 below).
-2. **News classification:** compare the Transformer trained from scratch (Lecture 8) with a pretrained BERT model (Lecture 8).
-
-What do you observe about training loss, validation accuracy and convergence speed? Discuss why pretrained representations help.
-
----
-
-## Understanding 2 — Domain adaptation
-
-A classifier is trained on labeled SVHN images and then applied directly to MNIST images.
-
-1. Explain why the SVHN model performs significantly worse on MNIST even though both datasets contain digits.
-2. In ADDA, a discriminator aligns target features with source features. Why is replacing the discriminator with a mean squared error loss between source and target features not a good idea?
-3. What does adversarial feature alignment try to learn instead?
-
----
-
-## Understanding 3 — Self-supervised transfer
-
-1. Explain how self-supervised learning can be used in the context of transfer learning.
-2. Explain the following self-supervised methods, and highlight their strengths and weaknesses:
-   - **SimCLR**
-   - **SimSiam**
-   - **DeepCluster**
-
----
-
-## Understanding 4 — Cross-entropy and regularization review
-
-A binary neural classifier outputs a probability vector $\mathbf{z}=(z_0,z_1)\in\mathbb{R}^2$ and is trained against the one-hot label $\mathbf{y}=(1,0)$ for a single sample.
-
-1. State the cross-entropy between $\mathbf{z}$ and $\mathbf{y}$ and show that it simplifies to the logarithm of a single term.
-2. What can happen if $\mathbf{z}$ is not stochastic (does not define a valid probability distribution)?
-3. For $N>0$ samples, give pseudo-code that computes the cross-entropy in $2N$ operations. Accessing a coordinate is not an operation, but a test is. Bonus: give a Python one-liner.
-4. Restricting $\mathbf{z}$ to the probability simplex, compute
-
-   $$\arg\min_{\mathbf{z}}\;\mathrm{CE}(\mathbf{z};\mathbf{y}), \qquad \arg\min_{\mathbf{z}}\;\mathrm{CE}(\mathbf{z};\mathbf{y})+\|\mathbf{z}\|_2^2, \qquad \arg\min_{\mathbf{z}}\;\mathrm{CE}(\mathbf{z};\mathbf{y})+\|\mathbf{z}\|_1.$$
-
-5. Discuss the results of the previous question. How does the regularization change the optimum?
 
 ---
 
