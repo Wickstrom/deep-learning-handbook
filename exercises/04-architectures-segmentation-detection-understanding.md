@@ -142,8 +142,6 @@ print(conv(X))
 | 1 | $(1, 10, 15, 40, 60)$ |
 | 2 | $(2, 55, 20, 95, 80)$ |
 
-where the coordinates are pixel positions in the image.
-
 **Task:**
 
 1. Explain what the five numbers in a label represent.
