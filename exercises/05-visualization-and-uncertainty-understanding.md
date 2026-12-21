@@ -104,11 +104,11 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 **Given:** the two-dimensional dataset with two classes below. A linear model is
 
-$$\hat{y} = w_1 x_1 + w_2 x_2 + b, \qquad \mathbf{w} = (0.5, -2), \quad b = 3.5,$$
+$$\hat{y} = w_1 x_1 + w_2 x_2 + b, \qquad \mathbf{w} = (0.5, 2), \quad b = -6.5,$$
 
 and the input is $\mathbf{x} = (2, 3)$. The dashed line is the decision boundary $\hat{y} = 0$.
 
-<img src="assets/05/saliency_data.svg" alt="Scatter plot of two classes in the x1-x2 plane; the classes are separated along x2 and overlap along x1, with the linear decision boundary and the input point x = (2, 3)" style="display:block;width:58%;height:auto;margin:0.3em auto;">
+<img src="assets/05/saliency_data_positive.svg" alt="Scatter plot of two classes in the x1-x2 plane; the classes are separated along x2 and overlap along x1, with the linear decision boundary and the input point x = (2, 3)" style="display:block;width:58%;height:auto;margin:0.3em auto;">
 
 ---
 
@@ -123,7 +123,30 @@ Using the linear model from the previous slide:
 
 ---
 
-## Problem 3 — Dropout in Bayesian deep learning
+## Problem 3 — Saliency of a linear model with a negative weight
+
+**Given:** the same two-dimensional dataset. A linear model is
+
+$$\hat{y} = w_1 x_1 + w_2 x_2 + b, \qquad \mathbf{w} = (0.5, -2), \quad b = 3.5,$$
+
+and the input is $\mathbf{x} = (2, 3)$. The dashed line is the decision boundary $\hat{y} = 0$.
+
+<img src="assets/05/saliency_data_negative.svg" alt="Scatter plot of two classes in the x1-x2 plane; the classes are separated along x2 and overlap along x1, with the linear decision boundary and the input point x = (2, 3)" style="display:block;width:58%;height:auto;margin:0.3em auto;">
+
+---
+
+## Problem 3 — Gradient by hand
+
+Using the linear model from the previous slide:
+
+**Task:**
+
+1. Compute the partial derivatives $\partial \hat{y} / \partial x_1$ and $\partial \hat{y} / \partial x_2$ by hand, and write down $\nabla_{\mathbf{x}} \hat{y}$ at the given input.
+2. For the dataset shown above, which feature do you believe carries the most information for separating class 1 and class 2? How does this align with your gradients from the previous problem?
+
+---
+
+## Problem 4 — Dropout in Bayesian deep learning
 
 **Given:** a neural network with Dropout layers.
 
@@ -131,7 +154,7 @@ Using the linear model from the previous slide:
 
 ---
 
-## Problem 4 — Dropout scaling
+## Problem 5 — Dropout scaling
 
 **Given:** a single neuron with inputs $\mathbf{x} = (2, 3, 3, 2)$, weights $\mathbf{w} = (1, 1, 1, 1)$ and no bias, so its output is
 

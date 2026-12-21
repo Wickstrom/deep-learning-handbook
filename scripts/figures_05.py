@@ -53,7 +53,7 @@ def save(fig, name: str) -> None:
     print(f"wrote {path.relative_to(ROOT)}")
 
 
-def figure_saliency_data():
+def draw_saliency_data(name: str, *, w2: float, b: float) -> None:
     rng = np.random.default_rng(7)
     n = 22
 
@@ -88,13 +88,14 @@ def figure_saliency_data():
     )
 
     xs = np.linspace(0.2, 5.8, 100)
-    ax.plot(xs, 0.25 * xs + 1.75, color=INK, linestyle="--", linewidth=1.8,
+    # Decision boundary for 0.5*x1 + w2*x2 + b = 0.
+    ax.plot(xs, -(b + 0.5 * xs) / w2, color=INK, linestyle="--", linewidth=1.8,
             label=r"$\hat{y}=0$")
 
     ax.scatter([2.0], [3.0], s=190, marker="*", facecolor=INK, edgecolor="white",
                linewidth=1.0, zorder=5)
     ax.annotate(r"input $\mathbf{x}=(2,3)$", (2.0, 3.0), textcoords="offset points",
-                xytext=(10, -16), fontsize=11, color=INK)
+                xytext=(10, 10), fontsize=11, color=INK)
 
     ax.set_xlim(0, 6)
     ax.set_ylim(-0.3, 5.3)
@@ -103,8 +104,13 @@ def figure_saliency_data():
     ax.grid(color=GRID, linewidth=0.8, zorder=0)
     ax.legend(loc="upper right", frameon=False, fontsize=11, handles=None)
     fig.tight_layout()
-    save(fig, "saliency_data.svg")
+    save(fig, name)
+
+
+def figures_saliency_data() -> None:
+    draw_saliency_data("saliency_data_positive.svg", w2=2.0, b=-6.5)
+    draw_saliency_data("saliency_data_negative.svg", w2=-2.0, b=3.5)
 
 
 if __name__ == "__main__":
-    figure_saliency_data()
+    figures_saliency_data()
