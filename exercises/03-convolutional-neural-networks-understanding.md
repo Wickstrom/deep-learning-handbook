@@ -129,5 +129,5 @@ and a $2\times2$ max-pooling layer with stride $2$.
 
 **Task:**
 
-1. Describe max pooling as a pooling kernel plus an operation on top: give the kernel entries and the operation (for example, a $2\times2$ kernel with $1$ in each entry followed by a max).
+1. Describe max pooling as a pooling kernel plus an operation on top: give the kernel entries and the operation.
 2. Compute the $2\times2$ output by hand.
