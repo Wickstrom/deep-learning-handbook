@@ -3,6 +3,131 @@ marp: true
 theme: default
 paginate: true
 size: 16:9
+math: katex
+style: |
+  section {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 25px;
+    line-height: 1.36;
+    color: #0f172a;
+    padding: 34px 54px 44px;
+  }
+  section h1 {
+    font-size: 54px;
+    color: #0f172a;
+    margin-bottom: 12px;
+  }
+  section h2 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 12px 0;
+    padding-bottom: 6px;
+    border-bottom: 3px solid #2563eb;
+    display: inline-block;
+  }
+  section p {
+    margin: 0.32em 0;
+  }
+  section ul, section ol {
+    margin: 0.3em 0 0.3em 1.05em;
+  }
+  section li {
+    margin: 0.24em 0;
+  }
+  section strong {
+    color: #0f172a;
+  }
+  section a {
+    color: #2563eb;
+    text-decoration: none;
+  }
+  section code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+  }
+  section pre {
+    font-size: 0.74em;
+    line-height: 1.3;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+  section pre code {
+    font-size: 1em;
+  }
+  section .katex-display {
+    font-size: 1.12em;
+    margin: 0.5em 0;
+  }
+  section blockquote {
+    border-left: 4px solid #2563eb;
+    background: #eff6ff;
+    padding: 12px 18px;
+    margin: 0.5em 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 1.02em;
+  }
+  section table {
+    margin: 0.45em auto;
+    border-collapse: collapse;
+    font-size: 1.05em;
+  }
+  section th, section td {
+    padding: 4px 20px;
+  }
+  section::after {
+    color: #94a3b8;
+    font-size: 14px;
+  }
+  figure { margin: 0; text-align: center; }
+  figure img { max-width: 100%; height: auto; }
+  .caption {
+    font-size: 17px;
+    color: #64748b;
+    margin-top: 6px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 34px;
+    align-items: center;
+  }
+  .callout {
+    border-left: 4px solid #2563eb;
+    background: #eff6ff;
+    padding: 10px 16px;
+    border-radius: 0 8px 8px 0;
+  }
+  .callout.warn {
+    border-left-color: #d97706;
+    background: #fffbeb;
+  }
+  .callout.good {
+    border-left-color: #059669;
+    background: #ecfdf5;
+  }
+  .callout.bad {
+    border-left-color: #dc2626;
+    background: #fef2f2;
+  }
+  .callout.muted {
+    border-left-color: #6b7280;
+    background: #f9fafb;
+  }
+  section.compact {
+    font-size: 21px;
+  }
+  section.compact h2 {
+    font-size: 33px;
+  }
+  section.compact table {
+    font-size: 0.98em;
+  }
+  section.compact li {
+    margin: 0.14em 0;
+  }
 ---
 
 <!-- _class: lead -->
@@ -14,58 +139,160 @@ size: 16:9
 
 UiT The Arctic University of Norway
 
-*Lecture 14 · 19 March · under construction*
+*Lecture 14 · 19 March*
 
 ---
 
 ## Lecture outline
 
-- Optimization background
-- Transfer learning
-- Loss surface
-- Generalization
+- Optimization background: learning rates, preprocessing and optimizers
+- Transfer learning and domain adaptation
+- Self-supervised pretraining
+- Loss surfaces of deep networks
+- Generalization: bounds, overfitting and implicit bias
 
 ---
 
-## Optimization background
+## Optimization: learning rate and schedules
 
-- Learning rate and schedules
-- Input shifting and scaling
-- Stochastic gradient descent
-- Momentum and Nesterov momentum
-- Adaptive methods: AdaGrad, RMSprop, Adadelta, Adam
-- Second-order methods are usually impractical
+The learning rate controls step size in gradient-based optimization:
 
----
+- Too large: loss oscillates or diverges.
+- Too small: training is slow and may get stuck on flat regions.
+- A good schedule often starts larger and decays over training.
 
-## Transfer learning
+Common decay strategies:
 
-- Reuse representations learned on a large dataset
-- Medium dataset: pretrain and finetune the network
-- Small dataset: freeze a feature extractor and train a classifier
-- Choose how many layers to unfreeze
-- Domain shift and domain adaptation
-- Self-supervised pretraining as a source of transferable features
+- **Step decay:** reduce the learning rate by a factor every few epochs.
+- **Exponential decay:** multiply the rate by a decaying exponential over time.
+- **Multiplicative decay:** divide by a factor that grows linearly with time.
+- **Warmup** is often used in modern transformer training to avoid early instability.
+
+Always inspect training and validation loss curves; the best schedule depends on batch size, architecture and optimizer.
 
 ---
 
-## Loss surface
+## Preprocessing and stochastic gradient descent
 
-- Deep networks are highly non-convex
-- Many local minima and saddle points in high dimensions
-- Why does gradient descent still work well?
-- Visualization of loss landscapes
-- Skip connections make landscapes smoother
-- Effects of layer width and batch size
-- Role of the optimizer and implicit bias
+Input shifting and scaling make optimization easier:
+
+- Shift inputs to have zero mean over the dataset.
+- Scale inputs to unit variance.
+- Decorrelate inputs, for example with PCA.
+- Apply the same preprocessing consistently to training, validation and test data.
+
+**Stochastic gradient descent**:
+
+- Datasets contain redundant examples, so the full gradient is expensive and unnecessary.
+- Mini-batch SGD estimates the gradient from a small random subset.
+- Batch gradient descent uses the full dataset; online SGD updates from one example at a time.
+- Stochasticity can help escape shallow regions and makes each update cheap.
+
+---
+
+## Momentum and adaptive optimizers
+
+**SGD with momentum** accumulates a velocity term:
+
+- Smooths noisy gradients and accelerates movement along consistent directions.
+- **Nesterov momentum** looks ahead at the gradient at the extrapolated position, reducing overshoot.
+
+**Adaptive methods** adjust the learning rate per parameter:
+
+- **Adagrad:** accumulates squared gradients per dimension and reduces the rate for frequently changing parameters. It can suffer from “dying dimensions” as the accumulated denominator grows without bound.
+- **RMSprop:** replaces the full accumulation with a running average of recent squared gradients.
+- **Adadelta:** removes the learning rate using accumulated update information with consistent units.
+- **Adam:** combines momentum with adaptive scaling using exponential moving averages of gradients and squared gradients, with bias correction. It is a common default choice.
+
+---
+
+## Second-order methods and optimizer choice
+
+Second-order methods use curvature information, such as the Hessian:
+
+- The Hessian describes local curvature and could give better step directions.
+- Computing and inverting it is impractical for networks with millions of parameters.
+- Hessian-free approximations exist, but they add complexity and cost.
+
+In practice:
+
+- Adam is a strong default, especially for transformers and quickly getting a model training.
+- SGD with momentum can generalize slightly differently and remains popular in computer vision.
+- Adaptive methods can converge faster early but may not always generalize better.
+- Compare optimizers on a validation split with the same data, architecture and evaluation protocol.
+
+---
+
+## Transfer learning basics
+
+Transfer learning reuses representations learned on a large source dataset for a new target task:
+
+- **Medium target dataset:** initialize a pretrained network and fine-tune its weights on the target data.
+- **Small target dataset:** freeze the pretrained feature extractor and train a new classifier head on top.
+- **Intermediate:** unfreeze only later layers, or use smaller learning rates for pretrained layers.
+- **Layer choice:** early layers learn generic features (edges, textures) that transfer well; later layers are more task-specific and may need fine-tuning.
+- **Domain shift:** when the target distribution differs from the source, performance can drop; domain adaptation methods try to align representations.
+
+Pretraining is especially useful when labels are scarce but unlabelled data or related labelled data is available.
+
+---
+
+## Transfer and adaptation in this course
+
+Examples from the exercises and course projects:
+
+- **CT classification:** compare ResNet50 trained from scratch with a ResNet50 fine-tuned from pretrained DINO weights. Pretraining usually improves convergence and validation accuracy, especially with limited labelled medical images.
+- **News classification:** compare a Transformer trained from scratch with a pretrained BERT model. Pretrained language representations reduce the data needed for good accuracy.
+- **Domain adaptation SVHN to MNIST:** an SVHN-trained classifier drops on MNIST because the domains differ. ADDA trains a target encoder with an adversarial discriminator that aligns target features with source features, initialized from the source encoder.
+- **Self-supervised pretraining:** SimCLR, SimSiam and DeepCluster learn features without labels and can be transferred to downstream tasks. They differ in how they construct positives and prevent collapse.
+
+---
+
+## Loss surfaces
+
+Deep networks are highly non-convex, with many local minima and saddle points. Why does gradient descent still find good solutions?
+
+Intuition from high-dimensional landscapes:
+
+- In low dimensions, local minima look dangerous; in very high dimensions, most critical points are saddle points or flat valleys.
+- Many local minima are close in loss value to the global minimum, so reaching a good one is sufficient.
+- Over-parameterization creates many paths and smooths the landscape.
+- Visualizations show that skip connections smooth the loss surface and make optimization easier.
+- Wider layers and appropriate batch sizes also affect sharpness and trainability.
+- The optimizer itself can carry an implicit bias toward particular solutions.
+
+The question of why gradient descent generalizes is still an active research area, not a solved theorem.
 
 ---
 
 ## Generalization
 
-- Goal: minimize expected risk, not just training error
-- Overfitting and the train/validation gap
-- Traditional bounds: hypothesis space, VC dimension, shattering
-- Classic bounds fail to explain deep networks
-- Tighter validation-based bounds
-- Understanding generalization in deep learning remains an active topic
+The goal is to minimize **expected risk** on unseen data, not just training error:
+
+- **Overfitting:** training error keeps falling while validation error rises.
+- **Underfitting:** both training and validation error are high.
+- The train–validation gap measures overfitting, but the test set must remain untouched until final evaluation.
+
+Classical generalization theory:
+
+- **VC dimension** measures the capacity of a hypothesis class by the largest set of points it can shatter.
+- Classical bounds combine training error, hypothesis complexity and the size of the training set.
+- Shattering: a hypothesis class shatters a set of points if it can realize every possible labelling of those points. Linear classifiers in two dimensions have VC dimension 3.
+- These bounds are loose for deep networks: networks can fit random labels, yet generalize well on real data.
+
+Tighter validation-based bounds and implicit-bias analyses try to explain this gap; understanding deep generalization remains open.
+
+---
+
+## Summary and next lecture
+
+**Key takeaways**
+
+- Learning rate schedules, input preprocessing, momentum and adaptive optimizers determine how effectively gradient descent trains deep networks.
+- Transfer learning reuses pretrained representations through fine-tuning or feature extraction; domain adaptation addresses distribution shift.
+- Deep loss surfaces are non-convex but high-dimensional and often dominated by saddle points and flat regions; skip connections and width smooth optimization.
+- Generalization is about expected risk, not training error; VC-style bounds are loose for deep networks and validation-based or implicit-bias views remain active research.
+
+**Next:** Lecture 15 — Repetition and exam preparation.
+
+**Reading:** *Dive into Deep Learning* — [Optimization](https://d2l.ai/chapter_optimization/index.html); Zhang et al. (2017), “Understanding deep learning requires rethinking generalization”; Li et al. (2018), “Visualizing the loss landscape of neural nets”; Kawaguchi et al. (2022), “Generalization in deep learning”.
