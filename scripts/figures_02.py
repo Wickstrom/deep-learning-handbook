@@ -182,10 +182,10 @@ def figure_overview():
     ax.text(3.58, 3.22, "$b,\\ \\varphi$", color="#b45309", fontsize=13.5, ha="left")
 
     labels = [
-        "input\n$\\mathbf{X}$",
+        "input\n$\\mathbf{x}$",
         "hidden\nlayer 1",
         "hidden\nlayer 2",
-        "output\n$\\hat{\\mathbf{Y}}$",
+        "output\n$\\hat{\\mathbf{y}}$",
     ]
     for x, label in zip(xs, labels):
         ax.text(x, 0.5, label, ha="center", va="center", fontsize=13,
@@ -214,7 +214,7 @@ def figure_overview():
     lines = [
         ("weights $w$: on the incoming edges", ACCENT),
         ("bias $b$: added inside the neuron", "#b45309"),
-        ("pre-activation  $z = \\mathbf{W}^\\top \\mathbf{X} + b$", INK),
+        ("pre-activation  $z = \\mathbf{w}^\\top \\mathbf{x} + b$", INK),
         ("activation  $a = \\varphi(z)$", INK),
         ("a layer stacks these neurons", "#64748b"),
     ]
@@ -238,10 +238,10 @@ def figure_supervised():
     ax.axis("off")
 
     boxes = [
-        (1.75, 2.45, "Data\n$(\\mathbf{X}_i, \\mathbf{Y}_i)$", "white", ACCENT),
-        (5.15, 2.45, "Model\n$f_{\\boldsymbol{\\Theta}}(\\mathbf{X})$", "white", ACCENT),
-        (8.55, 2.45, "Prediction\n$\\hat{\\mathbf{Y}} = f_{\\boldsymbol{\\Theta}}(\\mathbf{X})$", "white", ACCENT),
-        (11.85, 2.45, "Loss\n$\\mathcal{L}(\\hat{\\mathbf{Y}}, \\mathbf{Y})$", "white", WARN),
+        (1.75, 2.45, "Data\n$(\\mathbf{x}_i, \\mathbf{y}_i)$", "white", ACCENT),
+        (5.15, 2.45, "Model\n$f_{\\boldsymbol{\\Theta}}(\\mathbf{x})$", "white", ACCENT),
+        (8.55, 2.45, "Prediction\n$\\hat{\\mathbf{y}} = f_{\\boldsymbol{\\Theta}}(\\mathbf{x})$", "white", ACCENT),
+        (11.85, 2.45, "Loss\n$\\mathcal{L}(\\hat{\\mathbf{y}}, \\mathbf{y})$", "white", WARN),
     ]
     for x, y, text, face, edge in boxes:
         rounded_box(ax, x, y, 2.75, 1.2, text, face=face, edge=edge, fontsize=14.5)
@@ -310,7 +310,7 @@ def figure_neuron():
         arrowprops=dict(arrowstyle="-|>", color=INK, linewidth=1.8),
         zorder=5,
     )
-    ax.text(0.72, 1.2, "$\\mathbf{W}$", fontsize=14, color=INK, fontweight="bold")
+    ax.text(0.72, 1.2, "$\\mathbf{w}$", fontsize=14, color=INK, fontweight="bold")
     ax.annotate(
         "$z = 0$",
         xy=(-1.55, 1.55),
@@ -524,7 +524,7 @@ def figure_mlp():
     xs = [1.6, 5.0, 8.4]
     counts = [3, 4, 2]
     pos = draw_network(ax, xs, counts, ys_center=2.05, spacing=0.7, radius=0.23)
-    labels = ["input\n$\\mathbf{X}$", "hidden layer", "output\n$\\hat{\\mathbf{Y}}$"]
+    labels = ["input\n$\\mathbf{x}$", "hidden layer", "output\n$\\hat{\\mathbf{y}}$"]
     for x, label in zip(xs, labels):
         ax.text(x, 0.58, label, ha="center", va="center", fontsize=15,
                 color="#334155", linespacing=1.3)
@@ -575,10 +575,10 @@ def figure_forward_backward():
     ax.axis("off")
 
     boxes = [
-        (1.5, "Input\n$\\mathbf{X}$"),
-        (4.25, "Layer 1\n$\\mathbf{Z}^{(1)},\\ \\mathbf{A}^{(1)}$"),
-        (7.0, "Layer 2\n$\\mathbf{Z}^{(2)},\\ \\mathbf{A}^{(2)}$"),
-        (9.75, "Softmax\n$\\hat{\\mathbf{Y}}$"),
+        (1.5, "Input\n$\\mathbf{x}$"),
+        (4.25, "Layer 1\n$\\mathbf{z}^{(1)},\\ \\mathbf{a}^{(1)}$"),
+        (7.0, "Layer 2\n$\\mathbf{z}^{(2)},\\ \\mathbf{a}^{(2)}$"),
+        (9.75, "Softmax\n$\\hat{\\mathbf{y}}$"),
         (12.5, "Loss\n$\\mathcal{L}$"),
     ]
     for x, text in boxes:
@@ -671,9 +671,9 @@ def figure_layer_backward():
     top_y = 2.9
     bot_y = 1.0
     top = [
-        "$\\mathbf{A}$",
-        "$\\mathbf{Z} = \\mathbf{W}\\mathbf{A} + \\mathbf{B}$",
-        "$\\mathbf{A}_{\\mathrm{out}} = \\varphi(\\mathbf{Z})$",
+        "$\\mathbf{a}$",
+        "$\\mathbf{z} = \\mathbf{W}\\mathbf{a} + \\mathbf{b}$",
+        "$\\mathbf{a}_{\\mathrm{out}} = \\varphi(\\mathbf{z})$",
     ]
     for x, text in zip(xs, top):
         rounded_box(ax, x, top_y, bw, 1.08, text, face="#eff6ff", edge=ACCENT,
@@ -683,9 +683,9 @@ def figure_layer_backward():
               lw=2.0, mutation=16)
 
     bottom = [
-        "$\\partial \\mathcal{L}/\\partial \\mathbf{W} = (\\partial \\mathcal{L}/\\partial \\mathbf{Z})\\,\\mathbf{A}^\\top$\n$\\partial \\mathcal{L}/\\partial \\mathbf{B} = \\partial \\mathcal{L}/\\partial \\mathbf{Z}$\n$\\partial \\mathcal{L}/\\partial \\mathbf{A} = \\mathbf{W}^\\top (\\partial \\mathcal{L}/\\partial \\mathbf{Z})$",
-        "$\\partial \\mathcal{L}/\\partial \\mathbf{Z} = (\\partial \\mathcal{L}/\\partial \\mathbf{A}_{\\mathrm{out}}) \\odot \\varphi^{\\prime}(\\mathbf{Z})$",
-        "$\\partial \\mathcal{L}/\\partial \\mathbf{A}_{\\mathrm{out}}$",
+        "$\\partial \\mathcal{L}/\\partial \\mathbf{W} = (\\partial \\mathcal{L}/\\partial \\mathbf{z})\\,\\mathbf{a}^\\top$\n$\\partial \\mathcal{L}/\\partial \\mathbf{b} = \\partial \\mathcal{L}/\\partial \\mathbf{z}$\n$\\partial \\mathcal{L}/\\partial \\mathbf{a} = \\mathbf{W}^\\top (\\partial \\mathcal{L}/\\partial \\mathbf{z})$",
+        "$\\partial \\mathcal{L}/\\partial \\mathbf{z} = (\\partial \\mathcal{L}/\\partial \\mathbf{a}_{\\mathrm{out}}) \\odot \\varphi^{\\prime}(\\mathbf{z})$",
+        "$\\partial \\mathcal{L}/\\partial \\mathbf{a}_{\\mathrm{out}}$",
     ]
     for x, text in zip(xs, bottom):
         rounded_box(ax, x, bot_y, bw, 1.48, text, face="#fffbeb", edge=WARN,

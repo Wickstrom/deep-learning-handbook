@@ -145,7 +145,7 @@ Lecture 2 · December 2026
 <img src="assets/02/supervised.svg" alt="Supervised learning loop: data, model, prediction, loss, and parameter update" style="width:96%;height:auto;">
 </figure>
 
-$$\min_{\boldsymbol{\Theta}} \; \frac{1}{N}\sum_{i=1}^{N}\mathcal{L}\big(f_{\boldsymbol{\Theta}}(\mathbf{X}_i), \mathbf{Y}_i\big)$$
+$$\min_{\boldsymbol{\Theta}} \; \frac{1}{N}\sum_{i=1}^{N}\mathcal{L}\big(f_{\boldsymbol{\Theta}}(\mathbf{x}_i), \mathbf{y}_i\big)$$
 
 **Regression:** squared error · **Classification:** softmax + cross-entropy
 
@@ -155,9 +155,9 @@ $$\min_{\boldsymbol{\Theta}} \; \frac{1}{N}\sum_{i=1}^{N}\mathcal{L}\big(f_{\bol
 
 ## The artificial neuron
 
-$$z = \mathbf{W}^\top \mathbf{X} + b, \qquad a = \varphi(z)$$
+$$z = \mathbf{w}^\top \mathbf{x} + b, \qquad a = \varphi(z)$$
 
-$\mathbf{X}$ input vector · $\mathbf{W}$ weight vector · $b$ bias · $z$ pre-activation · $a = \varphi(z)$ activation
+$\mathbf{x}$ input vector · $\mathbf{w}$ weight vector · $b$ bias · $z$ pre-activation · $a = \varphi(z)$ activation
 
 <div class="demo-embed">
 <iframe src="demos/neuron/index.html" title="Interactive artificial neuron demo" style="width:100%;height:440px;border:0;border-radius:10px;"></iframe>
@@ -223,9 +223,9 @@ $\mathbf{X}$ input vector · $\mathbf{W}$ weight vector · $b$ bias · $z$ pre-a
 <img src="assets/02/mlp.svg" alt="A two-layer network: input, hidden layer, and output" style="width:94%;height:auto;">
 </figure>
 
-$$\mathbf{Z}^{(1)} = \mathbf{W}^{(1)}\mathbf{X} + \mathbf{B}^{(1)}, \qquad \mathbf{A}^{(1)} = \varphi\big(\mathbf{Z}^{(1)}\big)$$
+$$\mathbf{z}^{(1)} = \mathbf{W}^{(1)}\mathbf{x} + \mathbf{b}^{(1)}, \qquad \mathbf{a}^{(1)} = \varphi\big(\mathbf{z}^{(1)}\big)$$
 
-$$\mathbf{Z}^{(2)} = \mathbf{W}^{(2)}\mathbf{A}^{(1)} + \mathbf{B}^{(2)}, \qquad \hat{\mathbf{Y}} = \mathrm{softmax}\big(\mathbf{Z}^{(2)}\big)$$
+$$\mathbf{z}^{(2)} = \mathbf{W}^{(2)}\mathbf{a}^{(1)} + \mathbf{b}^{(2)}, \qquad \hat{\mathbf{y}} = \mathrm{softmax}\big(\mathbf{z}^{(2)}\big)$$
 
 <div class="footer">Source: Dive into Deep Learning, <a href="https://d2l.ai/chapter_multilayer-perceptrons/mlp.html">§4.1</a></div>
 
@@ -236,7 +236,7 @@ $$\mathbf{Z}^{(2)} = \mathbf{W}^{(2)}\mathbf{A}^{(1)} + \mathbf{B}^{(2)}, \qquad
 <div class="cols">
 <div>
 
-**Logits** $\mathbf{Z}$: raw class scores (one per class)
+**Logits** $\mathbf{z}$: raw class scores (one per class)
 
 $$\hat{y}_k = \frac{\exp(z_k)}{\sum_{j=1}^{K}\exp(z_j)}$$
 
@@ -293,7 +293,7 @@ $$g(z) = 2\,\mathrm{ReLU}(z) - 4\,\mathrm{ReLU}(z - \tfrac12), \qquad z \in [0, 
 <img src="assets/02/forward_backward.svg" alt="Forward pass computes activations left to right; backward pass propagates gradients right to left" style="width:98%;height:auto;">
 </figure>
 
-- **Forward:** cache $\mathbf{Z}^{(l)}, \mathbf{A}^{(l)}$
+- **Forward:** cache $\mathbf{z}^{(l)}, \mathbf{a}^{(l)}$
 - **Backward:** chain rule, reuse the cache
 - One sweep gives all $\partial \mathcal{L} / \partial \boldsymbol{\Theta}$
 
@@ -306,9 +306,9 @@ $$g(z) = 2\,\mathrm{ReLU}(z) - 4\,\mathrm{ReLU}(z - \tfrac12), \qquad z \in [0, 
 <div class="cols">
 <div>
 
-True class $c$, one-hot label $\mathbf{Y}$, prediction $\hat{\mathbf{Y}} = \mathrm{softmax}(\mathbf{Z})$:
+True class $c$, one-hot label $\mathbf{y}$, prediction $\hat{\mathbf{y}} = \mathrm{softmax}(\mathbf{z})$:
 
-$$\mathcal{L}(\mathbf{Y}, \hat{\mathbf{Y}}) = -\log \hat{y}_c = -\sum_{k=1}^{K} y_k \log \hat{y}_k$$
+$$\mathcal{L}(\mathbf{y}, \hat{\mathbf{y}}) = -\log \hat{y}_c = -\sum_{k=1}^{K} y_k \log \hat{y}_k$$
 
 </div>
 <div>
@@ -320,7 +320,7 @@ $$\mathcal{L}(\mathbf{Y}, \hat{\mathbf{Y}}) = -\log \hat{y}_c = -\sum_{k=1}^{K} 
 </div>
 </div>
 
-Softmax + cross-entropy: gradient w.r.t. logits is $\hat{\mathbf{Y}} - \mathbf{Y}$.
+Softmax + cross-entropy: gradient w.r.t. logits is $\hat{\mathbf{y}} - \mathbf{y}$.
 
 <div class="footer">Source: Dive into Deep Learning, <a href="https://d2l.ai/chapter_linear-classification/softmax-regression.html">§3.1</a>, <a href="https://d2l.ai/chapter_linear-classification/classification.html">§3.4</a></div>
 
@@ -429,7 +429,7 @@ For $e = (a + b)(b + 1)$, $a = 2$, $b = 1$: shared variable → **sum** the cont
 
 **Key takeaways**
 
-- Neuron: $z = \mathbf{W}^\top \mathbf{X} + b$, $a = \varphi(z)$
+- Neuron: $z = \mathbf{w}^\top \mathbf{x} + b$, $a = \varphi(z)$
 - Depth + nonlinearity → expressive
 - Softmax + cross-entropy → classification
 - Backprop = reverse-mode autodiff

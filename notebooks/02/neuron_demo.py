@@ -222,7 +222,7 @@ def _(act, b, mo, w1, w2):
         <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#334155;line-height:1.55;min-width:210px;">
           <div><strong>{terms}</strong></div>
           <div>black line: z = 0</div>
-          <div>at x = (0, 0): z = {z0:.1f}</div>
+          <div>at <strong>x</strong> = (0, 0): z = {z0:.1f}</div>
           <div>a = φ(z) = <span style="color:#b45309;"><strong>{a0:.2f}</strong></span></div>
         </div>
         """
