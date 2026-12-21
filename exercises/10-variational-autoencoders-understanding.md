@@ -127,7 +127,7 @@ $$z = \mu_{z\mid x} + \sigma_{z\mid x}\epsilon, \qquad \epsilon \sim \mathcal{N}
 
 ## Problem 3 — The reparameterization trick for a Bernoulli VAE
 
-**Given:** a Bernoulli VAE with a binary latent variable $z$ described by the probability $p_{z\mid x}$ predicted by the encoder. The relaxed latent sample is
+**Given:** some generative models use a latent variable to describe the data and generate new samples. In a Bernoulli VAE, the latent variable is binary and sampled from a Bernoulli distribution with parameter $p_{z\mid x}$, which is predicted by the encoder. Because this distribution is discrete, the reparameterization trick uses a continuous relaxation with uniform noise:
 
 $$z = \operatorname{sigmoid}\!\left(\frac{\log\frac{p_{z\mid x}}{1-p_{z\mid x}} + \log\frac{u}{1-u}}{\tau}\right), \qquad u \sim \mathrm{Uniform}(0,1),$$
 
@@ -135,6 +135,5 @@ where $\tau > 0$ is a temperature and $\operatorname{sigmoid}(a) = 1/(1+e^{-a})$
 
 **Task:**
 
-1. What is the purpose of this reparameterization in a Bernoulli VAE?
-2. Show that in the limit $\tau \to 0$, $z$ follows a Bernoulli distribution with parameter $p_{z\mid x}$.
-3. Explain why the exact Bernoulli sample cannot be used for backpropagation and what role the temperature $\tau$ plays during training.
+1. Show that in the limit $\tau \to 0$, $z$ follows a Bernoulli distribution with parameter $p_{z\mid x}$.
+2. Explain why the exact Bernoulli sample cannot be used for backpropagation and what role the temperature $\tau$ plays during training.
