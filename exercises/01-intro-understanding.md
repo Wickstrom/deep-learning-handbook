@@ -145,6 +145,8 @@ with $a^{(0)}=x$ and $a^{(4)}=\hat{y}$. The loss is the mean squared error
 
 $$\mathcal{L}_{\mathrm{MSE}}(y,\hat{y}) = \frac{1}{2}\left(\hat{y}-y\right)^2.$$
 
+<img src="assets/01/simple_nn.png" alt="A simple multilayer perceptron with one neuron in each layer" style="display:block;width:48%;height:auto;margin:0.3em auto;">
+
 **Task:** Using Problems 1–2, derive explicit expressions for the gradients with respect to the weight and bias of the **second hidden layer**:
 
 $$\frac{\partial \mathcal{L}}{\partial w^{(2)}}, \qquad \frac{\partial \mathcal{L}}{\partial b^{(2)}}.$$

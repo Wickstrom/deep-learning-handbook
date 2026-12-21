@@ -77,6 +77,7 @@ PY
 
 echo "→ Lecture 1: Introduction (Marp + exercises)"
 cp -R slides/assets/01 "$STAGE/01/intro/assets/01"
+cp -R exercises/assets/01/. "$STAGE/01/intro/assets/01/"
 "$MARP" --html --allow-local-files \
     --output "$STAGE/01/intro/index.html" slides/01-intro.md
 "$MARP" --html --allow-local-files \
