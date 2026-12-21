@@ -93,7 +93,7 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ## Problem 1 — Softmax gives a probability distribution
 
-**Given:** the logits $\mathbf{Z}^{(L)} \in \mathbb{R}^C$ from the output layer and the softmax
+**Given:** the logit vector $\mathbf{Z}^{(L)} \in \mathbb{R}^C$ from the output layer, with scalar entries $z_i^{(L)}$, and the softmax
 
 $$\hat{y}_i = \frac{\exp\!\left(z_i^{(L)}\right)}{\sum_{j=1}^{C} \exp\!\left(z_j^{(L)}\right)}, \qquad i = 1, \dots, C$$
 
@@ -108,7 +108,7 @@ $$\hat{y}_i = \frac{\exp\!\left(z_i^{(L)}\right)}{\sum_{j=1}^{C} \exp\!\left(z_j
 
 **Given:** the softmax function from Problem 1.
 
-**Task:** Derive the derivative of a softmax output with respect to the logits. Show that
+**Task:** Derive the derivative of a softmax output with respect to a scalar logit $z_j^{(L)}$. Show that
 
 $$\frac{\partial \hat{y}_i}{\partial z_j^{(L)}} =
 \begin{cases}
@@ -135,7 +135,7 @@ $$\mathcal{L}_{\mathrm{ce}} = -\sum_{i=1}^{C} y_i \log \hat{y}_i.$$
 
 **Given:** Problems 1–3.
 
-**Task:** Show that the derivative of the cross-entropy loss with respect to the logits is
+**Task:** Show that the derivative of the cross-entropy loss with respect to a scalar logit $z_j^{(L)}$ is
 
 $$\frac{\partial \mathcal{L}_{\mathrm{ce}}}{\partial z_j^{(L)}} = \hat{y}_j - y_j.$$
 
