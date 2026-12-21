@@ -407,7 +407,7 @@ trained on images, text, audio and video together.
 
 A deep network composes simple transformations:
 
-$$\mathbf{X} \;\longrightarrow\; \mathbf{H}_1 \;\longrightarrow\; \mathbf{H}_2 \;\longrightarrow\; \cdots \;\longrightarrow\; \hat{\mathbf{Y}}$$
+$$\mathbf{x} \;\longrightarrow\; \mathbf{h}_1 \;\longrightarrow\; \mathbf{h}_2 \;\longrightarrow\; \cdots \;\longrightarrow\; \hat{\mathbf{y}}$$
 
 - Early layers detect **edges and colours**.
 - Middle layers combine them into **textures and parts**.

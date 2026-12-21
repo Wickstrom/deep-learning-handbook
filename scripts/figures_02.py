@@ -239,8 +239,8 @@ def figure_supervised():
 
     boxes = [
         (1.75, 2.45, "Data\n$(\\mathbf{x}_i, \\mathbf{y}_i)$", "white", ACCENT),
-        (5.15, 2.45, "Model\n$f_{\\boldsymbol{\\Theta}}(\\mathbf{x})$", "white", ACCENT),
-        (8.55, 2.45, "Prediction\n$\\hat{\\mathbf{y}} = f_{\\boldsymbol{\\Theta}}(\\mathbf{x})$", "white", ACCENT),
+        (5.15, 2.45, "Model\n$f_{\\boldsymbol{\\theta}}(\\mathbf{x})$", "white", ACCENT),
+        (8.55, 2.45, "Prediction\n$\\hat{\\mathbf{y}} = f_{\\boldsymbol{\\theta}}(\\mathbf{x})$", "white", ACCENT),
         (11.85, 2.45, "Loss\n$\\mathcal{L}(\\hat{\\mathbf{y}}, \\mathbf{y})$", "white", WARN),
     ]
     for x, y, text, face, edge in boxes:
@@ -256,7 +256,7 @@ def figure_supervised():
         0.55,
         3.1,
         0.82,
-        "Train: update $\\boldsymbol{\\Theta}$",
+        "Train: update $\\boldsymbol{\\theta}$",
         face="#f0fdf4",
         edge=GREEN,
         fontsize=14,
@@ -763,15 +763,15 @@ def figure_gradient_descent():
         ax.plot([x1, x1], [y0, y1], color="#94a3b8", linestyle="--", linewidth=1.5)
     for k, (x, y) in enumerate(zip(pts, vals)):
         ax.scatter([x], [y], color=WARN, s=58, zorder=5, edgecolor="white", linewidth=1.2)
-    ax.text(-2.2, 4.05, "$\\boldsymbol{\\Theta}_0$", fontsize=15, color=INK, ha="center", va="bottom")
+    ax.text(-2.2, 4.05, "$\\boldsymbol{\\theta}_0$", fontsize=15, color=INK, ha="center", va="bottom")
     ax.scatter([1.2], [0.35], color=INK, s=50, zorder=5)
-    ax.text(1.2, 0.55, "$\\boldsymbol{\\Theta}^*$", fontsize=15, color=INK, ha="center", va="bottom")
+    ax.text(1.2, 0.55, "$\\boldsymbol{\\theta}^*$", fontsize=15, color=INK, ha="center", va="bottom")
     ax.set_xlim(-3.1, 3.1)
     ax.set_ylim(0, 4.7)
     ax.set_xticks([])
     ax.set_yticks([])
-    ax.set_xlabel("$\\boldsymbol{\\Theta}$", fontsize=15)
-    ax.set_ylabel("$\\mathcal{L}(\\boldsymbol{\\Theta})$", fontsize=15)
+    ax.set_xlabel("$\\boldsymbol{\\theta}$", fontsize=15)
+    ax.set_ylabel("$\\mathcal{L}(\\boldsymbol{\\theta})$", fontsize=15)
     fig.tight_layout()
     save(fig, "gradient_descent.svg")
 

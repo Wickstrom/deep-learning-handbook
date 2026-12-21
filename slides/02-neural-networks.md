@@ -145,7 +145,7 @@ Lecture 2 · December 2026
 <img src="assets/02/supervised.svg" alt="Supervised learning loop: data, model, prediction, loss, and parameter update" style="width:96%;height:auto;">
 </figure>
 
-$$\min_{\boldsymbol{\Theta}} \; \frac{1}{N}\sum_{i=1}^{N}\mathcal{L}\big(f_{\boldsymbol{\Theta}}(\mathbf{x}_i), \mathbf{y}_i\big)$$
+$$\min_{\boldsymbol{\theta}} \; \frac{1}{N}\sum_{i=1}^{N}\mathcal{L}\big(f_{\boldsymbol{\theta}}(\mathbf{x}_i), \mathbf{y}_i\big)$$
 
 **Regression:** squared error · **Classification:** softmax + cross-entropy
 
@@ -295,7 +295,7 @@ $$g(z) = 2\,\mathrm{ReLU}(z) - 4\,\mathrm{ReLU}(z - \tfrac12), \qquad z \in [0, 
 
 - **Forward:** cache $\mathbf{z}^{(l)}, \mathbf{a}^{(l)}$
 - **Backward:** chain rule, reuse the cache
-- One sweep gives all $\partial \mathcal{L} / \partial \boldsymbol{\Theta}$
+- One sweep gives all $\partial \mathcal{L} / \partial \boldsymbol{\theta}$
 
 <div class="footer">Source: Dive into Deep Learning, <a href="https://d2l.ai/chapter_multilayer-perceptrons/backprop.html">§4.3</a>, <a href="https://d2l.ai/chapter_mdl-calculus/mdl-chain-rule-graphs.html">§22.3</a></div>
 
@@ -331,11 +331,11 @@ Softmax + cross-entropy: gradient w.r.t. logits is $\hat{\mathbf{y}} - \mathbf{y
 <div class="cols">
 <div>
 
-$$\boldsymbol{\Theta} \leftarrow \boldsymbol{\Theta} - \eta \, \nabla_{\boldsymbol{\Theta}} \mathcal{L}(\boldsymbol{\Theta})$$
+$$\boldsymbol{\theta} \leftarrow \boldsymbol{\theta} - \eta \, \nabla_{\boldsymbol{\theta}} \mathcal{L}(\boldsymbol{\theta})$$
 
 - $\eta$: learning rate
 - Mini-batch SGD: gradient from a small batch
-- Backpropagation computes $\nabla_{\boldsymbol{\Theta}} \mathcal{L}$
+- Backpropagation computes $\nabla_{\boldsymbol{\theta}} \mathcal{L}$
 
 </div>
 <div>

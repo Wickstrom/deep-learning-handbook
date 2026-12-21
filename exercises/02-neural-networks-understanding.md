@@ -93,7 +93,7 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ## Problem 1 — Softmax gives a probability distribution
 
-**Given:** the logit vector $\mathbf{Z}^{(L)} \in \mathbb{R}^C$ from the output layer, with scalar entries $z_i^{(L)}$, and the softmax
+**Given:** the logit vector $\mathbf{z}^{(L)} \in \mathbb{R}^C$ from the output layer, with scalar entries $z_i^{(L)}$, and the softmax
 
 $$\hat{y}_i = \frac{\exp\!\left(z_i^{(L)}\right)}{\sum_{j=1}^{C} \exp\!\left(z_j^{(L)}\right)}, \qquad i = 1, \dots, C$$
 
@@ -120,7 +120,7 @@ $$\frac{\partial \hat{y}_i}{\partial z_j^{(L)}} =
 
 ## Problem 3 — Cross-entropy loss
 
-**Given:** a one-hot encoded label $\mathbf{Y}$ (an object in class $k$ has $\mathbf{Y} = [0,\dots,1,\dots,0]$ with the $1$ in position $k$) and softmax probabilities $\hat{\mathbf{Y}}$, with the cross-entropy loss
+**Given:** a one-hot encoded label $\mathbf{y}$ (an object in class $k$ has $\mathbf{y} = [0,\dots,1,\dots,0]$ with the $1$ in position $k$) and softmax probabilities $\hat{\mathbf{y}}$, with the cross-entropy loss
 
 $$\mathcal{L}_{\mathrm{ce}} = -\sum_{i=1}^{C} y_i \log \hat{y}_i.$$
 
@@ -139,4 +139,3 @@ $$\mathcal{L}_{\mathrm{ce}} = -\sum_{i=1}^{C} y_i \log \hat{y}_i.$$
 
 $$\frac{\partial \mathcal{L}_{\mathrm{ce}}}{\partial z_j^{(L)}} = \hat{y}_j - y_j.$$
 
-Hint: apply the chain rule through $\hat{y}_i$ and use the result of Problem 2.
