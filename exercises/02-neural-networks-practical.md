@@ -146,7 +146,7 @@ A **logistic regression** model is already implemented for you: one sigmoid outp
 - `train_and_evaluate(...)` — the **training loop**: shuffle the samples, split into mini-batches, and run gradient descent for every epoch.
 - `evaluate(model, x, y)` — the **evaluation loop**: mean loss and accuracy on a dataset.
 
-Download the starter files with the **Download logistic regression files** badge in the course README, then run:
+Download the starter files with the **Download practical files** badge in the course README. The zip contains both the Exercise 1 and Exercise 2 folders. Then run:
 
 ```bash
 uv run python train.py

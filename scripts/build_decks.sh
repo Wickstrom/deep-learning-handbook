@@ -55,23 +55,26 @@ mkdir -p \
     "$STAGE/15/repetition"
 
 pack_zip() {
-    "$UV" run python - "$1" "$2" <<'PY'
+    local output="$1"
+    shift
+    "$UV" run python - "$output" "$@" <<'PY'
 import sys
 import zipfile
 from pathlib import Path
 
-source = Path(sys.argv[1])
-output = Path(sys.argv[2])
+output = Path(sys.argv[1])
+sources = [Path(path) for path in sys.argv[2:]]
 with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
-    for path in sorted(source.rglob("*")):
-        if not path.is_file():
-            continue
-        relative = path.relative_to(source)
-        if any(part in {"__pycache__", ".venv"} or part.startswith(".") for part in relative.parts):
-            continue
-        if path.suffix == ".pyc":
-            continue
-        archive.write(path, Path(source.name) / relative)
+    for source in sources:
+        for path in sorted(source.rglob("*")):
+            if not path.is_file():
+                continue
+            relative = path.relative_to(source)
+            if any(part in {"__pycache__", ".venv"} or part.startswith(".") for part in relative.parts):
+                continue
+            if path.suffix == ".pyc":
+                continue
+            archive.write(path, Path(source.name) / relative)
 PY
 }
 
@@ -86,8 +89,8 @@ cp -R exercises/assets/01/. "$STAGE/01/intro/assets/01/"
 "$MARP" --html --allow-local-files \
     --output "$STAGE/01/intro/exercises-practical.html" \
     exercises/01-intro-practical.md
-pack_zip exercises/01-intro-practical-files \
-    "$STAGE/01/intro/exercises-practical-files.zip"
+pack_zip "$STAGE/01/intro/exercises-practical-files.zip" \
+    exercises/01-intro-practical-files
 
 echo "→ Lecture 2: Neural Networks (Marp + Marimo demos + exercises)"
 "$UV" run marimo export html-wasm notebooks/02/neuron_demo.py \
@@ -103,10 +106,9 @@ cp -R slides/assets/02 "$STAGE/02/neural-networks/assets/02"
 "$MARP" --html --allow-local-files \
     --output "$STAGE/02/neural-networks/exercises-practical.html" \
     exercises/02-neural-networks-practical.md
-pack_zip exercises/02-neural-networks-practical-files \
-    "$STAGE/02/neural-networks/exercises-practical-files.zip"
-pack_zip exercises/02-neural-networks-logreg-files \
-    "$STAGE/02/neural-networks/exercises-practical-logreg-files.zip"
+pack_zip "$STAGE/02/neural-networks/exercises-practical-files.zip" \
+    exercises/02-neural-networks-practical-files \
+    exercises/02-neural-networks-logreg-files
 
 echo "→ Lecture 3: Convolutional Neural Networks (Marp + Marimo demos + exercises)"
 "$UV" run marimo export html-wasm notebooks/03/convolution_demo.py \
@@ -121,8 +123,8 @@ echo "→ Lecture 3: Convolutional Neural Networks (Marp + Marimo demos + exerci
 "$MARP" --html --allow-local-files \
     --output "$STAGE/03/cnn/exercises-practical.html" \
     exercises/03-convolutional-neural-networks-practical.md
-pack_zip exercises/03-convolutional-neural-networks-practical-files \
-    "$STAGE/03/cnn/exercises-practical-files.zip"
+pack_zip "$STAGE/03/cnn/exercises-practical-files.zip" \
+    exercises/03-convolutional-neural-networks-practical-files
 
 build_scaffold_deck() {
     local dir="$1"

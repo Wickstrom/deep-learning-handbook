@@ -25,7 +25,6 @@ Slides and exercises for **FYS-3033 Deep Learning** at UiT The Arctic University
 [![Understanding exercises](https://img.shields.io/badge/-Understanding%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/02/neural-networks/exercises-understanding.html)
 [![Practical exercises](https://img.shields.io/badge/-Practical%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/02/neural-networks/exercises-practical.html)
 [![Download practical files](https://img.shields.io/badge/-Download%20practical%20files-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/02/neural-networks/exercises-practical-files.zip)
-[![Download logistic regression files](https://img.shields.io/badge/-Download%20logistic%20regression%20files-blue?style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/02/neural-networks/exercises-practical-logreg-files.zip)
 
 ### 3. Convolutional neural networks — 27 January
 
