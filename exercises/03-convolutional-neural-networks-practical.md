@@ -112,7 +112,7 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
   $$y_{i,j} = \sum_{k,m} w_{k,m}\, x^{\mathrm{pad}}_{i s + k,\; j s + m}$$
 
-  which is technically cross-correlation. Scalars are lowercase non-bold ($x_{i,j}$, $w_{k,m}$) and arrays are uppercase bold ($\mathbf{X}$, $\mathbf{W}$).
+  which is technically cross-correlation.
 
 <div class="callout">
 

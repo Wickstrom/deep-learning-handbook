@@ -97,7 +97,7 @@ A filter matrix $\mathbf{W} \in \mathbb{R}^{F_H \times F_W}$ slides over an inpu
 
 $$y_{i,j} = \sum_{k=0}^{F_H-1} \sum_{m=0}^{F_W-1} w_{k,m}\, x^{\mathrm{pad}}_{i s + k,\; j s + m}, \qquad i = 0,\dots,H_{\mathrm{out}}-1,\quad j = 0,\dots,W_{\mathrm{out}}-1$$
 
-where $\mathbf{X}^{\mathrm{pad}}$ is $\mathbf{X}$ surrounded by $p$ zeros. The notation is: scalars are lowercase non-bold ($x_{i,j}$, $w_{k,m}$, $y_{i,j}$, $H$, $p$), vectors and matrices are uppercase bold ($\mathbf{X}$, $\mathbf{W}$, $\mathbf{Y}$), and random variables are uppercase non-bold ($X$, $Y$). Deep-learning libraries call this *convolution*; mathematically it is cross-correlation. For multi-channel input, each filter has one $F_H \times F_W$ slice per input channel and the results are summed over channels.
+where $\mathbf{X}^{\mathrm{pad}}$ is $\mathbf{X}$ surrounded by $p$ zeros. Deep-learning libraries call this *convolution*; mathematically it is cross-correlation. For multi-channel input, each filter has one $F_H \times F_W$ slice per input channel and the results are summed over channels.
 
 ---
 

@@ -99,7 +99,7 @@ $$z_j^{(l)}(i) = \sum_{k=1}^{k_{l-1}} w_{jk}^{(l)} a_k^{(l-1)}(i) + b_j^{(l)}$$
 
 $$a_j^{(l)}(i) = f\!\left(z_j^{(l)}(i)\right)$$
 
-where $a_k^{(0)}(i)=x_k(i)$ is the input and $a_k^{(L)}(i)=\hat{y}_k(i)$ is the network output. The notation is: scalars are lowercase non-bold ($w_{jk}^{(l)}$, $a_k^{(l)}$, $z_j^{(l)}$), vectors and matrices are uppercase bold (for example the weight matrix $\mathbf{W}^{(l)}$ with entries $w_{jk}^{(l)}$), and random variables are uppercase non-bold ($X$, $Y$). The loss is $\mathcal{L}$. This notation is used in all problems below.
+where $a_k^{(0)}(i)=x_k(i)$ is the input and $a_k^{(L)}(i)=\hat{y}_k(i)$ is the network output.
 
 ---
 

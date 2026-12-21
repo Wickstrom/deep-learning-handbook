@@ -97,8 +97,6 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 $$\hat{y}_i = \frac{\exp\!\left(z_i^{(L)}\right)}{\sum_{j=1}^{C} \exp\!\left(z_j^{(L)}\right)}, \qquad i = 1, \dots, C$$
 
-The notation is: scalars are lowercase non-bold ($z_i^{(L)}$, $\hat{y}_i$), vectors and matrices are uppercase bold ($\mathbf{Z}^{(L)}$, $\mathbf{Y}$, $\hat{\mathbf{Y}}$), and random variables are uppercase non-bold ($X$, $Y$).
-
 **Task:**
 
 1. Show that $\hat{y}_i > 0$ for all $i$ and that $\sum_{i=1}^{C} \hat{y}_i = 1$.
