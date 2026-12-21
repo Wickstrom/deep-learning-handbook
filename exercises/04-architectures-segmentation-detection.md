@@ -1,4 +1,18 @@
-# Lecture 4 — Architectures, Segmentation and Detection
+---
+marp: true
+theme: default
+paginate: true
+size: 16:9
+---
+
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+# Exercises
+
+**Lecture 4 — Architectures, Segmentation and Detection**
+
+FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Scaffold — exercises to be developed.*
 
@@ -9,6 +23,8 @@
 - **Semantic segmentation:** compare patch-based and fully convolutional approaches; explain upsampling, transposed convolution, skip connections, FCN, SegNet and U-Net.
 - **Object detection:** explain classification and box-regression heads, sliding windows, region proposals, two-stage vs one-stage detectors, anchors and speed/accuracy trade-offs.
 - **Open-vocabulary models:** explain zero-shot classification with CLIP and the idea of open-set detection and segmentation.
+
+---
 
 ## Practical exercises
 

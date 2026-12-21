@@ -1,4 +1,18 @@
-# Lecture 5 — Visualization and Uncertainty
+---
+marp: true
+theme: default
+paginate: true
+size: 16:9
+---
+
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+# Exercises
+
+**Lecture 5 — Visualization and Uncertainty**
+
+FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Scaffold — exercises to be developed.*
 
@@ -10,6 +24,8 @@
 - **Uncertainty:** explain why softmax outputs are often poorly calibrated and list sources of uncertainty.
 - **Bayesian deep learning:** explain the Bayesian neural network objective, variational inference and KL divergence.
 - **Approximate inference:** compare Monte Carlo dropout with deep ensembles and explain how disagreement gives uncertainty.
+
+---
 
 ## Practical exercises
 

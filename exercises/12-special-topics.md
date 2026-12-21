@@ -1,4 +1,18 @@
-# Lecture 12 — Special Topics
+---
+marp: true
+theme: default
+paginate: true
+size: 16:9
+---
+
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+# Exercises
+
+**Lecture 12 — Special Topics**
+
+FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Scaffold — exercises to be developed.*
 
@@ -11,6 +25,8 @@
 - **Large vision-language models:** describe a vision encoder plus projection plus language model architecture.
 - **Contrastive learning:** explain CLIP-style contrastive training, NT-Xent loss and zero-shot classification.
 - **Modality gap and bias:** explain the cone effect, object bias and information imbalance in contrastive vision-language models.
+
+---
 
 ## Practical exercises
 

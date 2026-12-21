@@ -40,7 +40,19 @@ mkdir -p \
     "$STAGE/01/intro/assets" \
     "$STAGE/02/neural-networks/assets" \
     "$STAGE/02/neural-networks/demos" \
-    "$STAGE/03/cnn/demos"
+    "$STAGE/03/cnn/demos" \
+    "$STAGE/04/architectures" \
+    "$STAGE/05/visualization" \
+    "$STAGE/06/rnn" \
+    "$STAGE/07/rnn-gated" \
+    "$STAGE/08/attention" \
+    "$STAGE/09/autoencoders" \
+    "$STAGE/10/vae" \
+    "$STAGE/11/gans" \
+    "$STAGE/12/special-topics" \
+    "$STAGE/13/initialization" \
+    "$STAGE/14/transfer-learning" \
+    "$STAGE/15/repetition"
 
 pack_zip() {
     "$UV" run python - "$1" "$2" <<'PY'
@@ -111,6 +123,55 @@ echo "→ Lecture 3: Convolutional Neural Networks (Marp + Marimo demos + exerci
 pack_zip exercises/03-convolutional-neural-networks-practical-files \
     "$STAGE/03/cnn/exercises-practical-files.zip"
 
+build_scaffold_deck() {
+    local dir="$1"
+    local label="$2"
+    local slides="$3"
+    local exercises="$4"
+    echo "→ $label (Marp)"
+    "$MARP" --html --allow-local-files \
+        --output "$STAGE/$dir/index.html" "$slides"
+    "$MARP" --html --allow-local-files \
+        --output "$STAGE/$dir/exercises.html" "$exercises"
+}
+
+build_scaffold_deck 04/architectures "Lecture 4: Architectures, Segmentation and Detection" \
+    slides/04-architectures-segmentation-detection.md \
+    exercises/04-architectures-segmentation-detection.md
+build_scaffold_deck 05/visualization "Lecture 5: Visualization and Uncertainty" \
+    slides/05-visualization-and-uncertainty.md \
+    exercises/05-visualization-and-uncertainty.md
+build_scaffold_deck 06/rnn "Lecture 6: Introduction to Recurrent Neural Networks" \
+    slides/06-recurrent-neural-networks-intro.md \
+    exercises/06-recurrent-neural-networks-intro.md
+build_scaffold_deck 07/rnn-gated "Lecture 7: RNNs, GRUs and LSTMs" \
+    slides/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory.md \
+    exercises/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory.md
+build_scaffold_deck 08/attention "Lecture 8: Attention and Application Vision" \
+    slides/08-attention-and-application-vision.md \
+    exercises/08-attention-and-application-vision.md
+build_scaffold_deck 09/autoencoders "Lecture 9: Autoencoders" \
+    slides/09-autoencoders.md \
+    exercises/09-autoencoders.md
+build_scaffold_deck 10/vae "Lecture 10: Variational Autoencoders" \
+    slides/10-variational-autoencoders.md \
+    exercises/10-variational-autoencoders.md
+build_scaffold_deck 11/gans "Lecture 11: Generative Adversarial Networks" \
+    slides/11-generative-adversarial-networks.md \
+    exercises/11-generative-adversarial-networks.md
+build_scaffold_deck 12/special-topics "Lecture 12: Special Topics" \
+    slides/12-special-topics.md \
+    exercises/12-special-topics.md
+build_scaffold_deck 13/initialization "Lecture 13: Initialization, Dropout, Batch Normalization and Data Augmentation" \
+    slides/13-initialization-dropout-batch-normalization-data-augmentation.md \
+    exercises/13-initialization-dropout-batch-normalization-data-augmentation.md
+build_scaffold_deck 14/transfer-learning "Lecture 14: Transfer Learning and Loss Surface" \
+    slides/14-transfer-learning-and-loss-surface.md \
+    exercises/14-transfer-learning-and-loss-surface.md
+build_scaffold_deck 15/repetition "Lecture 15: Repetition" \
+    slides/15-repetition.md \
+    exercises/15-repetition.md
+
 cp index.html "$STAGE/index.html"
 find "$STAGE" -name 'CLAUDE.md' -delete
 
@@ -135,6 +196,30 @@ decks = [
     root / "03/cnn/index.html",
     root / "03/cnn/exercises-understanding.html",
     root / "03/cnn/exercises-practical.html",
+    root / "04/architectures/index.html",
+    root / "04/architectures/exercises.html",
+    root / "05/visualization/index.html",
+    root / "05/visualization/exercises.html",
+    root / "06/rnn/index.html",
+    root / "06/rnn/exercises.html",
+    root / "07/rnn-gated/index.html",
+    root / "07/rnn-gated/exercises.html",
+    root / "08/attention/index.html",
+    root / "08/attention/exercises.html",
+    root / "09/autoencoders/index.html",
+    root / "09/autoencoders/exercises.html",
+    root / "10/vae/index.html",
+    root / "10/vae/exercises.html",
+    root / "11/gans/index.html",
+    root / "11/gans/exercises.html",
+    root / "12/special-topics/index.html",
+    root / "12/special-topics/exercises.html",
+    root / "13/initialization/index.html",
+    root / "13/initialization/exercises.html",
+    root / "14/transfer-learning/index.html",
+    root / "14/transfer-learning/exercises.html",
+    root / "15/repetition/index.html",
+    root / "15/repetition/exercises.html",
 ]
 sources = sorted((repo / "slides").glob("*.md"))
 sources += sorted((repo / "exercises").glob("*.md"))

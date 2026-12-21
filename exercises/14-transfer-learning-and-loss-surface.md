@@ -1,4 +1,18 @@
-# Lecture 14 — Transfer Learning and Loss Surface
+---
+marp: true
+theme: default
+paginate: true
+size: 16:9
+---
+
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+# Exercises
+
+**Lecture 14 — Transfer Learning and Loss Surface**
+
+FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Scaffold — exercises to be developed.*
 
@@ -11,6 +25,8 @@
 - **Loss landscape factors:** explain the effects of skip connections, layer width, batch size and optimizer on the loss landscape.
 - **Generalization:** explain expected risk, overfitting, VC dimension/shattering and why classical generalization bounds fail for deep networks.
 - **Optimization recap:** compare SGD, momentum and adaptive optimizers such as Adam, and explain learning-rate schedules.
+
+---
 
 ## Practical exercises
 

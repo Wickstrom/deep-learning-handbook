@@ -1,4 +1,18 @@
-# Lecture 11 — Generative Adversarial Networks
+---
+marp: true
+theme: default
+paginate: true
+size: 16:9
+---
+
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+# Exercises
+
+**Lecture 11 — Generative Adversarial Networks**
+
+FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Scaffold — exercises to be developed.*
 
@@ -10,6 +24,8 @@
 - **Improved training:** explain Wasserstein GAN and the earth mover distance, plus DCGAN and progressive growing.
 - **Evaluation:** discuss qualitative inspection, latent interpolation and the difficulty of evaluating GANs.
 - **Applications:** explain the idea behind SRGAN and adversarial super-resolution.
+
+---
 
 ## Practical exercises
 

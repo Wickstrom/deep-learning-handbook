@@ -1,4 +1,18 @@
-# Lecture 9 — Autoencoders
+---
+marp: true
+theme: default
+paginate: true
+size: 16:9
+---
+
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+# Exercises
+
+**Lecture 9 — Autoencoders**
+
+FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Scaffold — exercises to be developed.*
 
@@ -9,6 +23,8 @@
 - **Overcomplete autoencoders:** explain why an autoencoder can learn the identity mapping and how tied weights or regularization limit capacity.
 - **Regularized variants:** compare sparse, denoising, contractive and masked autoencoders.
 - **Applications:** explain layerwise pretraining, latent interpolation, convolutional and recurrent autoencoders, and context encoders for inpainting.
+
+---
 
 ## Practical exercises
 

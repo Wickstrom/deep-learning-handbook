@@ -1,4 +1,18 @@
-# Lecture 15 — Repetition
+---
+marp: true
+theme: default
+paginate: true
+size: 16:9
+---
+
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+# Exercises
+
+**Lecture 15 — Repetition**
+
+FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Scaffold — exercises to be developed.*
 
@@ -11,6 +25,8 @@
 - **Generative models:** review autoencoders, VAEs, GANs, diffusion models and vision-language models.
 - **Loss surface and generalization:** review the main ideas about optimization, loss landscapes and generalization.
 - **Mixed review topics:** self-supervised learning for transfer, dropout as Bayesian inference, clustering with autoencoders and backpropagation for explainability.
+
+---
 
 ## Practical exercises
 

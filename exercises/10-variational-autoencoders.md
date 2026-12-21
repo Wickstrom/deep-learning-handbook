@@ -1,4 +1,18 @@
-# Lecture 10 — Variational Autoencoders
+---
+marp: true
+theme: default
+paginate: true
+size: 16:9
+---
+
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+# Exercises
+
+**Lecture 10 — Variational Autoencoders**
+
+FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Scaffold — exercises to be developed.*
 
@@ -10,6 +24,8 @@
 - **KL divergences:** derive the KL divergence between two univariate Gaussians or Bernoulli distributions and relate it to the VAE loss.
 - **Reparameterization trick:** explain why it is needed and show that the reparameterized normal sample has the intended mean and variance.
 - **Variants:** explain conditional VAEs and how beta-VAE encourages disentanglement.
+
+---
 
 ## Practical exercises
 

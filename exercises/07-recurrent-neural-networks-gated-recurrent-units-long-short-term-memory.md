@@ -1,4 +1,18 @@
-# Lecture 7 — Recurrent Neural Networks, Gated Recurrent Units and Long Short-Term Memory
+---
+marp: true
+theme: default
+paginate: true
+size: 16:9
+---
+
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+# Exercises
+
+**Lecture 7 — Recurrent Neural Networks, Gated Recurrent Units and Long Short-Term Memory**
+
+FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Scaffold — exercises to be developed.*
 
@@ -10,6 +24,8 @@
 - **Attention for captioning:** explain how attention links image regions to generated words.
 - **Sequence-to-sequence:** explain the encoder-decoder architecture and the fixed-size bottleneck problem.
 - **Neural machine translation:** explain how attention lets the decoder revisit encoder states and learn alignments.
+
+---
 
 ## Practical exercises
 

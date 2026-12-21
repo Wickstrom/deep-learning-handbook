@@ -1,4 +1,18 @@
-# Lecture 6 — Introduction to Recurrent Neural Networks
+---
+marp: true
+theme: default
+paginate: true
+size: 16:9
+---
+
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+# Exercises
+
+**Lecture 6 — Introduction to Recurrent Neural Networks**
+
+FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Scaffold — exercises to be developed.*
 
@@ -10,6 +24,8 @@
 - **Applications:** describe RNN use in language modelling, machine translation, speech, captioning, visual question answering and time-series forecasting.
 - **Backpropagation through time:** derive gradients through the recurrence and explain truncated BPTT.
 - **Gradient problems:** explain vanishing and exploding gradients, gradient clipping, and the motivation for skip connections, stacked RNNs and bidirectional RNNs.
+
+---
 
 ## Practical exercises
 

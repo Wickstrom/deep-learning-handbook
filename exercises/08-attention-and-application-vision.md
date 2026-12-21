@@ -1,4 +1,18 @@
-# Lecture 8 — Attention and Application Vision
+---
+marp: true
+theme: default
+paginate: true
+size: 16:9
+---
+
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+# Exercises
+
+**Lecture 8 — Attention and Application Vision**
+
+FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 *Scaffold — exercises to be developed.*
 
@@ -10,6 +24,8 @@
 - **Vision Transformer:** explain patch embeddings, the class token, and why ViT has different inductive biases from a CNN.
 - **Vision transformer variants:** compare Swin-style local attention, emergent properties and ConvNeXt.
 - **Multimodal transformers:** explain how models such as Flamingo or Perceiver combine vision and language.
+
+---
 
 ## Practical exercises
 
