@@ -135,14 +135,16 @@ print(conv(X))
 
 ## Problem 2 — Object detection labels
 
-**Given:** an image of size $100\times100$ pixels that contains two objects, with the label set
+**Given:** an image of size $100\times100$ pixels that contains two objects. Typical labels from an object detection dataset are
 
-| Object | Class label | Bounding box $(x_{\min}, y_{\min}, x_{\max}, y_{\max})$ |
-|---|---|---|
-| 1 | $1$ (cat) | $(10, 15, 40, 60)$ |
-| 2 | $2$ (dog) | $(55, 20, 95, 80)$ |
+| Object | Label |
+|---|---|
+| 1 | $(1, 10, 15, 40, 60)$ |
+| 2 | $(2, 55, 20, 95, 80)$ |
+
+where the coordinates are pixel positions in the image.
 
 **Task:**
 
-1. Describe what the labels indicate: the class label and the four bounding-box coordinates.
-2. Explain what the two coordinate pairs $(x_{\min}, y_{\min})$ and $(x_{\max}, y_{\max})$ mark, and compute the width and height of each box.
+1. Explain what the five numbers in a label represent.
+2. Compute the width and height of the bounding box for each object.
