@@ -100,8 +100,42 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ---
 
-## Problem 2 — Dropout in Bayesian deep learning
+## Problem 2 — Saliency of a linear model
+
+**Given:** a linear model with two input features,
+
+$$\hat{y} = w_1 x_1 + w_2 x_2 + b, \qquad \mathbf{w} = (1, -2), \quad b = 1,$$
+
+and the input $\mathbf{x} = (2, 3)$.
+
+**Task:**
+
+1. Compute the partial derivatives $\partial \hat{y} / \partial x_1$ and $\partial \hat{y} / \partial x_2$ by hand.
+2. Write down the gradient $\nabla_{\mathbf{x}} \hat{y}$ at the given input. Does the gradient depend on $\mathbf{x}$?
+3. Use the gradient magnitudes to decide which feature is most important for the prediction. What does the sign of the gradient say about $x_2$?
+
+---
+
+## Problem 3 — Dropout in Bayesian deep learning
 
 **Given:** a neural network with Dropout layers.
 
 **Task:** Explain the role of Dropout in Bayesian deep learning.
+
+---
+
+## Problem 4 — Dropout scaling
+
+**Given:** a single neuron with inputs $\mathbf{x} = (2, 3, 3, 2)$, weights $\mathbf{w} = (1, 1, 1, 1)$ and no bias, so its output is
+
+$$z = \sum_{i=1}^{4} w_i x_i.$$
+
+Dropout has keep probability $p = 0.5$. In one training step, dropout zeroes out entries $x_2$ and $x_4$.
+
+**Task:**
+
+1. **Training, dropout on, no scaling:** set $x_2 = x_4 = 0$ and compute $z$.
+2. **Training, inverted dropout:** set $x_2 = x_4 = 0$, scale the kept entries by $1/p$, and compute $z$.
+3. **Evaluation, no dropout, no scaling:** compute $z$ with all inputs active.
+4. **Evaluation, classical dropout:** compute $z$ with all inputs active, multiplied by $p$.
+5. **Compare:** which training and evaluation outputs match? What factor separates the unscaled dropout output from the no-dropout evaluation output? Explain why scaling avoids a distribution shift between training and evaluation.
