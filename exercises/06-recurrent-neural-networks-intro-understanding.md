@@ -92,6 +92,38 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ---
 
-## To be filled in
+## Problem 1 — Backpropagation through time in a one-neuron RNN
 
-No understanding exercises yet.
+**Given:** a one-neuron recurrent network and one sample with inputs $x_1, \dots, x_5$ and target $y$. For each time step $t = 1, \dots, 5$:
+
+$$a_t = w_h h_{t-1} + w_x x_t + b, \qquad h_t = \tanh(a_t),$$
+
+with initial hidden state $h_0 = 0$. The prediction and loss are
+
+$$\hat{y} = w_y h_5, \qquad \mathcal{L} = \frac{1}{2}\left(\hat{y} - y\right)^2.$$
+
+**Task:**
+
+1. Using $\frac{d}{da}\tanh(a) = 1 - \tanh^2(a)$, show that the derivative of the hidden state with respect to the previous hidden state is
+
+   $$\frac{\partial h_t}{\partial h_{t-1}} = w_h\left(1 - h_t^2\right).$$
+
+2. Show that $\frac{\partial \mathcal{L}}{\partial h_5} = w_y\left(\hat{y} - y\right)$.
+
+---
+
+## Problem 1 — Gradients at time step 2
+
+**Given:** the one-neuron RNN above with a sequence of length 5.
+
+**Task:**
+
+1. Compute the gradient of the loss with respect to the hidden state at time step 2:
+
+   $$\frac{\partial \mathcal{L}}{\partial h_2}.$$
+
+2. The shared parameters receive a gradient contribution from every time step. Compute the contribution from time step 2 to
+
+   $$\frac{\partial \mathcal{L}}{\partial w_h}, \qquad \frac{\partial \mathcal{L}}{\partial w_x}, \qquad \frac{\partial \mathcal{L}}{\partial b}.$$
+
+3. Explain what problem may occur when the length of the sequence increases.
