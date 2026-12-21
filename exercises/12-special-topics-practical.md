@@ -92,32 +92,7 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ---
 
-## Practical 1 — Unimodal image and audio baselines
 
-You have a paired image-and-audio digit dataset with labels:
+## To be filled in
 
-- 17 560 image/audio training pairs.
-- 5 859 image/audio test pairs.
-- The image and audio samples are paired but stored in separate data files; take care not to shuffle them inconsistently.
-
-**Tasks:**
-
-1. Design and train a **image-only** digit classifier. Plot training loss and test accuracy, and plot 5 training and 5 test images. Discuss the performance.
-2. Design and train an **audio-only** digit classifier. Plot training loss and test accuracy, and plot 5 training and 5 test audio samples. Discuss the performance.
-3. Compare and discuss the two unimodal results.
-
----
-
-## Practical 2 — Multimodal classifier and representations
-
-1. Design and train a multimodal classifier that processes both the image and audio data.
-   - Plot training loss and test accuracy.
-   - Compare with the unimodal baselines from Practical 1.
-2. Repeat the multimodal experiment with a **different fusion strategy** and compare the results.
-3. Visualize the representations **before and after the fusion layer** using PCA or t-SNE. Discuss what the visualization shows about the learned multimodal representation.
-
-<div class="callout">
-
-The provided exercise bank does not cover diffusion models, CLIP zero-shot classification or the modality gap.
-
-</div>
+No practical exercises yet.

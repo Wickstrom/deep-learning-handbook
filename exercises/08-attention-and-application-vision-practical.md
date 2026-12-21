@@ -92,63 +92,7 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ---
 
-## Practical setup — News classification dataset
 
-- 120 000 labeled short news texts.
-- 4 classes: world, sports, business and technology.
-- 7600 unlabeled short news texts.
-- Create your own validation split from the labeled training data: 80% training and 20% validation.
-- Keep the validation split fixed for the experiments below.
+## To be filled in
 
----
-
-## Practical 1 — Transformer from scratch
-
-Train a Transformer classifier on the news texts from scratch.
-
-- Do not use pretrained weights, but you may use a prebuilt model implementation.
-- Train on the 80% training split and evaluate on the 20% validation split.
-- Plot the training loss and validation accuracy curves.
-- Discuss your results and how the model behaves during training.
-
----
-
-## Practical 2 — Pretrained BERT
-
-Fine-tune a pretrained BERT model from Hugging Face on the same news-classification task.
-
-- Use the same training and validation split as in Practical 1.
-- Plot the training loss and validation accuracy curves.
-- Compare the results with the Transformer trained from scratch in Practical 1.
-- What do you observe?
-
----
-
-## Practical 3 — Layers and computational efficiency
-
-1. Extract representations from the last, second-to-last, third-to-last and fourth-to-last layers of your Transformer model.
-2. Apply dimensionality reduction to each representation and plot a 2D visualization. What do you observe?
-3. Train a smaller version of the Transformer with fewer layers and compare with the original model:
-   - training and validation accuracy;
-   - computational efficiency (for example training time or inference speed);
-   - the trade-off between model size and performance.
-
----
-
-## Practical 4 — Uncertainty and unseen examples
-
-1. Briefly describe **one** of the following uncertainty methods:
-   - Monte Carlo Dropout
-   - Monte Carlo BatchNorm
-   - Ensembles
-   - Test-Time Augmentation
-2. Use the method you described to generate uncertainty estimates for your predictions.
-3. Propose a way to use these uncertainty estimates to select predictions that should be reviewed by a human expert.
-4. Show examples of inputs flagged for human review and discuss why the model is uncertain about them.
-5. Classify the provided unseen examples for the Kaggle submission and explain your solution.
-
-<div class="callout">
-
-The provided exercise bank does not include exercises on self-attention mechanics, positional encoding, vision transformers or multimodal transformers.
-
-</div>
+No practical exercises yet.

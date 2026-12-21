@@ -92,44 +92,7 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ---
 
-## Practical 1 — VGG-11 with Batch Normalization
 
-Train a VGG-11 classifier **from scratch** on the provided plane, ship and truck dataset.
+## To be filled in
 
-- Data: 1500 labeled colour images of size $96\times96$ for training; 2400 labeled images for validation.
-- Classes: plane, ship and truck.
-- The data is stored in NumPy `.npz` arrays: images in `training_data['a']` and labels in `training_data['b']`.
-- Use VGG-11 (column A of Table 1 in Simonyan and Zisserman) with Batch Normalization after the convolutional layers.
-- Do **not** use pretrained weights or a premade Torchvision VGG model.
-
-**Tasks:**
-
-1. Explain why this architecture is a good starting point for the dataset.
-2. Train the model on the training split and evaluate it on the validation split.
-3. Report training and validation accuracy and discuss the results.
-
----
-
-## Practical 2 — Dropout in VGG-11
-
-Include Dropout with rate $0.5$ after each of the two layers that contain 4096 filters in the VGG-11 model from Practical 1.
-
-- Train the modified model on the same data.
-- Compare training and validation performance with the model without Dropout.
-- Discuss the results and whether Dropout improves generalization.
-
----
-
-## Practical 3 — Dropout in FCN-32s
-
-Include Dropout with rate $0.5$ after each of the two layers that contain 4096 filters in the FCN-32s segmentation network from Lecture 4.
-
-- Train the modified network on the segmentation data.
-- Compare the segmentation results with the FCN-32s model without Dropout.
-- Discuss the effect of Dropout in the fully convolutional setting.
-
-<div class="callout">
-
-The provided exercise bank contains no exercise on data augmentation.
-
-</div>
+No practical exercises yet.

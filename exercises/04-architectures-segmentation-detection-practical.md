@@ -92,32 +92,7 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ---
 
-## Practical 1 — FCN-32s segmentation
 
-Implement the Fully Convolutional Network FCN-32s with **bilinear upsampling** on the provided segmentation data.
+## To be filled in
 
-- Base network: VGG-16, with the two fully connected layers converted to convolutional layers.
-- Add the upsampling layer to produce pixel-wise predictions at input resolution.
-- Describe your implementation.
-- Report **mean accuracy** and **mean IoU**, overall and per class.
-
-**Oxford-IIIT Pet variant:** use the segmentation targets (background, foreground, boundary). Merge boundary pixels into the background for binary segmentation. Report mean accuracy and mean IoU on the test set both for all pixels and for only pixels that were originally background or foreground. Discuss the results.
-
-**Discussion:** describe improvements to the architecture and argue why they will help.
-
----
-
-## Practical 2 — ResNet50 CT classifier
-
-Train a ResNet50 for 3-class CT classification **from scratch** (prebuilt architecture allowed; no pretrained weights).
-
-- Data: 1000 training images of size $1\times512\times512$; 156 validation images with pixel-wise labels; 154 unlabeled test images. Clip pixel values to $[-300, 200]$.
-- Classes: background (0), liver (1), tumor (2).
-- Labels: an image gets a class if any pixel has that class; tumor overrides liver.
-- Tasks: plot the training loss and overall and class-wise validation accuracy; report and discuss the results.
-
-<div class="callout">
-
-The provided exercise bank contains no exercise on object detection or open-vocabulary models.
-
-</div>
+No practical exercises yet.
