@@ -153,15 +153,15 @@ build_scaffold_deck 05/visualization "Lecture 5: Visualization and Uncertainty" 
     exercises/05-visualization-and-uncertainty-practical.md
 mkdir -p "$STAGE/06/rnn/assets/06"
 cp -R slides/assets/06/. "$STAGE/06/rnn/assets/06/"
-build_scaffold_deck 06/rnn "Lecture 6: Introduction to Recurrent Neural Networks" \
+build_scaffold_deck 06/rnn "Lecture 6: Recurrent Neural Networks, LSTM and GRU" \
     slides/06-recurrent-neural-networks-intro.md \
     exercises/06-recurrent-neural-networks-intro-understanding.md \
     exercises/06-recurrent-neural-networks-intro-practical.md
-build_scaffold_deck 07/rnn-gated "Lecture 7: RNNs, GRUs and LSTMs" \
+build_scaffold_deck 07/rnn-gated "Lecture 7: Attention and Transformers" \
     slides/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory.md \
     exercises/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory-understanding.md \
     exercises/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory-practical.md
-build_scaffold_deck 08/attention "Lecture 8: Attention and Application Vision" \
+build_scaffold_deck 08/attention "Lecture 8: Transformers and Beyond" \
     slides/08-attention-and-application-vision.md \
     exercises/08-attention-and-application-vision-understanding.md \
     exercises/08-attention-and-application-vision-practical.md

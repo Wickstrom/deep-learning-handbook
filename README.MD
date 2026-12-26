@@ -51,7 +51,7 @@ Slides and exercises for **FYS-3033 Deep Learning** at UiT The Arctic University
 [![Understanding exercises](https://img.shields.io/badge/-Understanding%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/05/visualization/exercises-understanding.html)
 [![Practical exercises](https://img.shields.io/badge/-Practical%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/05/visualization/exercises-practical.html)
 
-### 6. Introduction to recurrent neural networks — 5 February
+### 6. Recurrent neural networks, LSTM and GRU — 5 February
 
 *Lecturer: Kristoffer Wickstrøm*
 
@@ -61,7 +61,7 @@ Slides and exercises for **FYS-3033 Deep Learning** at UiT The Arctic University
 [![Understanding exercises](https://img.shields.io/badge/-Understanding%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/06/rnn/exercises-understanding.html)
 [![Practical exercises](https://img.shields.io/badge/-Practical%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/06/rnn/exercises-practical.html)
 
-### 7. Recurrent neural networks, gated recurrent units and long short-term memory — 10 February
+### 7. Attention and transformers — 10 February
 
 *Lecturer: Kristoffer Wickstrøm*
 
@@ -71,7 +71,7 @@ Slides and exercises for **FYS-3033 Deep Learning** at UiT The Arctic University
 [![Understanding exercises](https://img.shields.io/badge/-Understanding%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/07/rnn-gated/exercises-understanding.html)
 [![Practical exercises](https://img.shields.io/badge/-Practical%20exercises-green?logo=jupyter&style=flat&labelColor=gray)](https://wickstrom.github.io/deep-learning-handbook/07/rnn-gated/exercises-practical.html)
 
-### 8. Attention and application vision — 12 February
+### 8. Transformers and beyond — 12 February
 
 *Lecturer: Kristoffer Wickstrøm*
 

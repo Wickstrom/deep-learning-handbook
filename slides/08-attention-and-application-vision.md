@@ -133,7 +133,10 @@ style: |
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-# Attention and Application Vision
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+# Transformers and Beyond
 
 **FYS-3033 — Deep Learning**
 
@@ -147,102 +150,170 @@ Kristoffer Wickstrøm
 
 ## Lecture outline
 
-- The Transformer architecture
 - Self-attention and multi-head attention
-- Pretraining, instruction tuning and in-context learning
-- Vision Transformers, Swin and ConvNeXt
-- Multi-modal transformers
+- The Transformer block: encoder, decoder and positional encoding
+- Residual connections and layer normalization
+- Encoder-only, decoder-only and encoder–decoder models
+- Vision Transformer (ViT)
+- Swin, ConvNeXt and multi-modal transformers
 
 ---
 
-## From recurrent attention to Transformers
+## Self-attention: query, key and value
 
-Recurrent encoder–decoder models process sequences step by step, and attention lets the decoder look back at encoder states. The Transformer (Vaswani et al., 2017) takes the next step:
+In self-attention, every position attends to every position in the sequence:
 
-- Removes recurrence entirely and builds the sequence model from **self-attention**.
-- Processes all positions in parallel during training, making much better use of modern hardware.
-- Makes fewer assumptions about the data than CNNs or RNNs; the same architecture applies to text, images, audio and video.
-- Vertex sequence models with attention for machine translation became the foundation of modern language and vision-language models.
-
----
-
-## Self-attention and multi-head attention
-
-In self-attention, every position attends to every other position in the sequence:
-
-- Each token is projected into a **query**, a **key** and a **value** representation.
+- Each token is projected into a **query** $\mathbf{q}$, a **key** $\mathbf{k}$ and a **value** $\mathbf{v}$.
 - The query at one position is compared with the keys at all positions.
-- The resulting attention scores are normalised with a softmax and used to weight the values.
-- The output at each position is a weighted summary of information from the whole sequence.
+- Softmax weights over the keys combine the values into a weighted summary for that position.
 
-**Multi-head attention** runs several attention operations in parallel with different projections. Each head can specialize in a different relation, such as local context, long-range dependencies or syntactic structure. The heads are concatenated and projected back to the model dimension.
-
----
-
-## The Transformer architecture
-
-The original Transformer is an encoder–decoder model:
-
-- **Encoder stack:** each block has self-attention, a position-wise feed-forward network, residual connections and layer normalization.
-- **Decoder stack:** adds masked self-attention, so a position cannot look at future target tokens, plus cross-attention over the encoder states.
-- **Positional encoding:** since self-attention has no inherent order, positional information is injected into the token representations.
-- **Output head:** projects the final decoder states to a distribution over the vocabulary.
-
-Training is parallel across sequence positions, but autoregressive generation at inference is still sequential.
+> **Placeholder — figure:** tokens projected to queries, keys and values; one query attends to all keys and returns weighted values.
 
 ---
 
-## Pretraining and prompting
+## Scaled dot-product attention
 
-Transformers are usually pretrained on large unlabelled corpora before being adapted:
+Attention compares queries and keys with a dot product:
 
-- **Masked language modelling:** hide some tokens and train the model to predict them from context.
-- **Next-token prediction:** train on the next token in a sequence, the standard objective for generative language models.
-- **Next-sentence prediction** and other auxiliary objectives were used in early pretraining.
-- **Instruction tuning:** fine-tune a pretrained model on examples of instructions paired with desired responses.
-- **In-context learning:** put a few examples and a task description in the prompt and let the model infer the task without weight updates.
+$$\mathrm{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \mathrm{softmax}\left(\frac{\mathbf{Q}\mathbf{K}^{\top}}{\sqrt{d_k}}\right)\mathbf{V}$$
 
-Interpretations of in-context learning include ordinary few-shot learning and the view that the model implicitly evaluates the loss over different token positions as context grows.
+- Scaling by $\sqrt{d_k}$ keeps the logits stable as the head dimension grows.
+- Softmax normalises each query's scores into weights over all keys.
+- **Masking** sets forbidden scores to $-\infty$ before softmax, for example padding or future tokens.
+
+---
+
+## Multi-head attention
+
+- Several attention heads run in parallel with different learned projections.
+- Each head can specialise in a different relation, such as local context, long-range dependencies or syntax.
+- Head outputs are concatenated and projected back to the model dimension:
+
+$$\mathrm{MultiHead}(\mathbf{X}) = [\mathrm{head}_1, \dots, \mathrm{head}_H]\mathbf{W}_O$$
+
+> **Placeholder — figure:** input split into multiple heads, attended in parallel, concatenated and projected.
+
+---
+
+## Positional encoding
+
+Self-attention is permutation-invariant: it has no built-in sense of order.
+
+- Positional encodings are added to token embeddings before the first block.
+- Sinusoidal encodings use fixed frequencies; learned embeddings are another option.
+- They let the model distinguish positions and relative distances.
+
+> **Placeholder — figure:** token embeddings plus positional encoding; example sinusoidal patterns.
+
+---
+
+## The Transformer encoder block
+
+Each encoder layer combines:
+
+- **Multi-head self-attention** over all tokens in the sequence.
+- A **position-wise feed-forward network** applied to each token independently.
+- **Residual connections and layer normalization** around each sublayer:
+
+$$\mathbf{z} = \mathrm{LN}(\mathbf{x} + \mathrm{Attention}(\mathbf{x})), \quad \mathbf{y} = \mathrm{LN}(\mathbf{z} + \mathrm{FFN}(\mathbf{z}))$$
+
+> **Placeholder — figure:** Transformer encoder block with attention, feed-forward network, residual connections and normalization.
+
+---
+
+## Decoder, causal masking and cross-attention
+
+- Decoder blocks add **masked self-attention**: a position cannot attend to future tokens.
+- **Cross-attention** lets each decoder position attend to all encoder states.
+- This encoder–decoder design matches sequence-to-sequence tasks such as translation.
+- Decoder-only models keep masked self-attention and drop the encoder.
+
+> **Placeholder — figure:** encoder–decoder Transformer with masked self-attention and cross-attention.
+
+---
+
+## Residual connections and layer normalization
+
+- Residual connections add each sublayer's input to its output, easing gradient flow in deep stacks.
+- Layer normalization stabilises activations across the feature dimension for each token.
+- Pre-norm blocks normalise before the sublayer; post-norm blocks normalise after it.
+
+> **Placeholder — figure:** residual branch and layer-normalization placement (pre-norm vs post-norm).
+
+---
+
+## Encoder-only, decoder-only and encoder–decoder
+
+Three Transformer families serve different tasks:
+
+- **Encoder-only** (for example BERT): bidirectional attention; good for classification, embeddings and retrieval.
+- **Decoder-only** (for example GPT): causal attention; good for generation and in-context learning.
+- **Encoder–decoder** (the original Transformer, T5): the encoder reads the source and the decoder generates the target.
+
+> **Placeholder — figure or table:** compare the three families and their attention masks.
+
+---
+
+## Training and pretraining (brief)
+
+- **Masked language modelling** predicts hidden tokens from context (encoder-style).
+- **Next-token prediction** predicts the next token (decoder-style).
+- Large-scale pretraining, instruction tuning and in-context learning turn Transformers into general assistants.
+
+> **Placeholder — expand later; keep brief for now.**
 
 ---
 
 ## Vision Transformer (ViT)
 
-A standard Transformer expects a sequence of tokens, so an image must be converted into tokens:
+A standard Transformer expects a token sequence, so an image must be converted into tokens:
 
-- Split the image into fixed-size patches, for example 16 by 16 pixels.
+- Split the image into fixed-size patches, for example $16 \times 16$ pixels.
 - Flatten each patch and project it linearly to a patch embedding.
 - Add positional embeddings and a special classification token.
-- Feed the token sequence through a Transformer encoder.
-- Use the classification token's final representation for the image-level prediction.
+- Feed the token sequence through a Transformer encoder; use the classification token's final representation for the image-level prediction.
 
-Because self-attention is global from the first layer, ViT can model long-range relationships directly. However, it has weaker built-in vision priors than a CNN and is data-hungry: it outperforms strong CNNs when pretrained on very large datasets, but on small data CNNs often win.
+> **Placeholder — figure:** image → patches → linear projection with positions and classification token → Transformer encoder → class.
 
 ---
 
-## Inductive bias, Swin and ConvNeXt
+## ViT: inductive bias and data regimes
 
-- **CNN inductive biases:** local receptive fields, weight sharing, pooling and stride bring translation equivariance and allow convergence with less data.
-- **ViT inductive biases:** global attention and fewer assumptions; strong scaling properties but weak performance in low-data regimes.
-- **Transfer learning benefit** increases when the dataset is small and when the model has less inductive bias. Feature reuse differs across domains, which matters in medical imaging.
-- **Swin Transformer:** computes attention within local shifted windows, then merges patches hierarchically to build multi-scale features.
-- **ConvNeXt:** starts from a ResNet-50 and modernizes its design toward Swin, showing that modernized CNNs remain competitive on classification, segmentation and detection.
+- Self-attention is global from the first layer, so ViT models long-range relationships directly.
+- ViT has weaker built-in vision priors than a CNN and is data-hungry.
+- On very large pretraining datasets ViT outperforms strong CNNs; on small datasets CNNs often win.
+- **Placeholder — optional:** compare training recipes, augmentation and data scale.
 
-**Emergent properties:** self-supervised ViT features can show semantic segmentation and object-focused attention without being trained for those tasks.
+---
+
+## Swin and ConvNeXt
+
+- **Swin Transformer:** attention within local shifted windows, then hierarchical patch merging to build multi-scale features.
+- **ConvNeXt:** modernises ResNet-50 toward the Swin design and shows that modernised CNNs remain competitive.
+- CNN priors (locality, weight sharing, pooling, stride) help in low-data regimes; global attention scales better with data.
+- Transfer-learning benefit grows when data are small and the model has less inductive bias.
+
+> **Placeholder — figure:** Swin shifted-window hierarchy and the ConvNeXt block.
+
+---
+
+## Self-supervised ViT and emergent properties
+
+- Self-supervised ViT features can show semantic segmentation and object-focused attention without task-specific training.
+- Feature reuse differs across domains, which matters in medical imaging.
+
+> **Placeholder — expand:** self-supervised objectives (for example MAE and DINO) and emergent properties.
 
 ---
 
 ## Multi-modal transformers
 
-Multi-modal models combine vision and language — and sometimes audio or video — in one architecture:
+- **Modality-specific encoders** process images, text, audio or video.
+- **Fusion** aligns modalities with linear projections, cross-attention or gated modules.
+- **Examples:** Flamingo connects a vision encoder to a language model with cross-attention; Perceiver uses a latent array and iterative cross-attention; large vision-language models combine a vision encoder, a projection and a language model.
+- The trade-off is between modality-specific priors and joint computation that shares capacity across modalities.
 
-- **Modality-specific encoders:** a vision encoder processes images and a text encoder processes language.
-- **Fusion:** a linear projection, cross-attention layer or more complex module aligns and combines the representations.
-- **Flamingo:** connects a vision encoder to a language model with cross-attention and gated fusion, enabling few-shot visual-language tasks.
-- **Perceiver:** uses a small latent array and iterative cross-attention to handle many modalities and inputs without modality-specific assumptions.
-- **Large vision-language models:** a vision encoder, a linear projection and a large language model can follow visual instructions and answer questions about images.
-
-The trade-off is between modality-specific design — strong priors, efficient encoders — and joint models that share computation and generalise across modalities.
+> **Placeholder — figure:** modality encoders, fusion module and language model.
 
 ---
 
@@ -250,11 +321,11 @@ The trade-off is between modality-specific design — strong priors, efficient e
 
 **Key takeaways**
 
-- Transformers replace recurrence with self-attention, enabling parallel sequence processing and strong scaling.
-- Multi-head attention, positional encoding, residual connections and layer normalization make deep Transformers trainable.
-- Pretraining, instruction tuning and prompting let one model adapt to many tasks.
-- ViTs turn images into patch tokens; Swin adds local attention and hierarchy; ConvNeXt modernizes CNNs along similar lines.
-- Multi-modal Transformers connect vision and language through encoders and fusion, leading to large visual-language assistants.
+- Self-attention compares queries and keys, then combines values; multi-head attention learns several relations in parallel.
+- A Transformer block combines attention, feed-forward layers, residual connections and layer normalization; positional encodings supply order.
+- Encoder-only, decoder-only and encoder–decoder variants serve different tasks.
+- ViT turns images into patch tokens; Swin adds locality and hierarchy; ConvNeXt modernises CNNs.
+- Multi-modal Transformers connect vision and language through encoders and fusion.
 
 **Next:** Lecture 9 — Autoencoders.
 

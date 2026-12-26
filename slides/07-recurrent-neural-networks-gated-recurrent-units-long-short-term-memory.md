@@ -133,7 +133,10 @@ style: |
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-# Recurrent Neural Networks, Gated Recurrent Units and Long Short-Term Memory
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+# Attention and Transformers
 
 **FYS-3033 — Deep Learning**
 
@@ -147,115 +150,12 @@ Kristoffer Wickstrøm
 
 ## Lecture outline
 
-- From vanishing gradients to gating
-- Long short-term memory (LSTM)
-- Gated recurrent units (GRU)
-- Attention and soft vs hard attention
-- Sequence-to-sequence models and neural machine translation
-
----
-
-## Why gates?
-
-A plain recurrent network has to update its hidden state at every step. When a dependency spans many time steps, the gradient signal either vanishes or explodes.
-
-Consider the sentence:
-
-> “I am from Hamburg. I moved to Norway 14 years ago. My native language is German.”
-
-To predict the final word, the model must remember information from the beginning while processing and updating many intervening words. A useful memory system needs to:
-
-- **keep** old information when it is still relevant;
-- **forget** information that is no longer needed;
-- **add** new information at the right moment;
-- **expose** only the part of memory needed for the current output.
-
-Gates provide learned, data-dependent control over these operations.
-
----
-
-## Long short-term memory (LSTM)
-
-The LSTM (Hochreiter & Schmidhuber, 1997) separates memory from output:
-
-- The **cell state** is a dedicated memory path that runs through time.
-- The **hidden state** is the cell's output at the current step, exposed to the next layer or prediction head.
-- Three gates, each computed with a sigmoid, control information flow:
-  - the **forget gate** decides how much of the old cell state to keep;
-  - the **input/update gate** decides how much of a new candidate to add;
-  - the **output gate** decides how much of the cell state to expose.
-- A tanh candidate proposes new content for the cell state.
-
-The cell-state update is additive, which creates a more direct path for gradients through time than repeated multiplication alone.
-
----
-
-## Inside the LSTM gates
-
-| Gate | Role | Learned behaviour |
-|---|---|---|
-| Forget | Controls old cell content | Close to 0: erase old content; close to 1: keep it |
-| Input / update | Controls new candidate | Close to 0: no update; close to 1: write candidate |
-| Output | Controls exposed state | Close to 0: hide state; close to 1: expose cell state |
-
-- Gate values are continuous sigmoids, not binary switches. They are rarely exactly 0 or 1.
-- The candidate is produced by a tanh layer from the current input and previous hidden state.
-- The forget gate lets the network reset memory; the input gate lets it store new information; the output gate decouples what is stored from what is currently useful.
-
----
-
-## LSTM costs and extensions
-
-LSTM advantages come at a price:
-
-- More parameters than a plain RNN because there are separate weight sets for each gate and the candidate.
-- More memory and computation per time step, especially with many units and long sequences.
-- Training can still be slow, and gates do not guarantee perfect long-term memory.
-- The original LSTM has no explicit mechanism to revise storage decisions and mixes memory components in ways that limit parallel computation.
-
-**xLSTM** (Beck et al., 2024) addresses these limitations with exponential gating, new memory structures and a parallelizable formulation that removes memory mixing.
-
----
-
-## Gated recurrent units (GRU)
-
-The GRU (Cho et al., 2014) is a simpler gated recurrent architecture:
-
-- **Reset gate:** controls how much of the previous hidden state enters the candidate computation.
-- **Update gate:** combines the roles of the LSTM's forget and input gates, interpolating between keeping the old state and adopting a new candidate.
-- The hidden state is updated directly; there is no separate cell state.
-- Fewer gates mean fewer parameters and less computation than an LSTM.
-
-For the same input and hidden size, a GRU typically uses about three quarters of the LSTM's gate-related parameters. LSTM and GRU performance is task- and data-dependent; neither is universally better. Newer gated architectures continue to explore this design space.
-
----
-
-## Attention: storing and retrieving information
-
-Attention is a general mechanism for retrieving relevant information from a set of stored features.
-
-- A model stores a collection of feature vectors, or keys and values.
-- A query, usually derived from the current hidden state, is compared with the stored features.
-- The similarities are turned into attention weights with a softmax.
-- The output is a weighted average of the stored values, so the model focuses on the most relevant parts.
-
-**Soft attention** uses the softmax weights directly and is differentiable.
-
-**Hard attention** samples one or a few features according to the weights. It is cheaper to inspect but stochastic and non-differentiable; training needs reinforcement or a relaxation.
-
----
-
-## Attention for image captioning
-
-Attention was applied to caption generation in *Show, Attend and Tell* (Xu et al., 2015):
-
-- A CNN encodes an image into a grid of feature maps: each spatial location has a feature vector.
-- The RNN decoder maintains a hidden state and generates one word at a time.
-- At each step, the previous decoder state acts as a query that scores every image location.
-- The attention weights are normalised, and a weighted sum of image features becomes the context vector for the next word.
-- The decoder can therefore focus on the region relevant for the current word — for example, a person, an animal or an object.
-
-Visualizing the attention weights shows which image regions the model uses at each step.
+- Sequence-to-sequence models and the bottleneck
+- Attention in neural machine translation
+- Attention as storing and retrieving information
+- Attention for image captioning
+- Soft vs hard attention
+- From recurrent attention to Transformers
 
 ---
 
@@ -264,10 +164,11 @@ Visualizing the attention weights shows which image regions the model uses at ea
 A sequence-to-sequence model uses an encoder–decoder architecture:
 
 - The **encoder** reads the source sequence and compresses it into a final hidden state.
-- The **decoder** starts from that state and generates the target sequence one token at a time.
-- This works across sequence lengths and modalities and became the basis for neural machine translation.
+- The **decoder** starts from that state and generates the target one token at a time.
 
-**The bottleneck problem:** the encoder must fit the entire source meaning into one fixed-size vector. This limits capacity, leaves the encoder with weak gradients and lets the decoder mostly ignore early encoder states. Long sentences suffer most.
+**The bottleneck problem:** the encoder must fit the entire source meaning into one fixed-size vector. This limits capacity, weakens encoder gradients, and hurts long sentences most.
+
+> **Placeholder — figure:** encoder–decoder architecture highlighting the single bottleneck state.
 
 ---
 
@@ -275,13 +176,65 @@ A sequence-to-sequence model uses an encoder–decoder architecture:
 
 Attention removes the single-vector bottleneck:
 
-- The encoder keeps a state for every source position instead of only the final state.
-- At each decoder step, the decoder scores all encoder states and computes attention weights.
-- A weighted combination of encoder states becomes the context vector for that decoder step.
-- The decoder can look back at the source whenever it needs to, and the attention weights reveal soft alignments between source and target words.
-- Alignment is learned from translation data without explicit word-alignment supervision.
+- The encoder keeps a state for every source position.
+- At each decoder step, the decoder scores all encoder states and forms a weighted context vector.
+- The decoder can look back at the source whenever needed.
+- Attention weights reveal soft alignments between source and target words, learned without word-alignment supervision.
 
-This encoder–decoder-plus-attention design directly motivated the Transformer architecture in Lecture 8.
+> **Placeholder — figure:** attention alignment between source and target tokens.
+
+---
+
+## Attention: storing and retrieving information
+
+Attention is a general mechanism for retrieving relevant information:
+
+- A model stores feature vectors, or **keys** and **values**.
+- A **query** is compared with the keys; similarities become attention weights through a softmax.
+- The output is a weighted average of the values, focusing on the most relevant parts.
+
+> **Placeholder — figure:** a query scores keys and returns a weighted sum of values.
+
+---
+
+## Soft vs hard attention
+
+- **Soft attention** uses the softmax weights directly; it is differentiable and trained end-to-end.
+- **Hard attention** samples one or a few locations. It is cheaper to inspect but stochastic and non-differentiable.
+- Hard attention needs reinforcement or a continuous relaxation for training.
+
+---
+
+## Attention for image captioning
+
+*Show, Attend and Tell* (Xu et al., 2015) applied attention to caption generation:
+
+- A CNN encodes an image into a grid of feature vectors.
+- At each decoder step, the previous hidden state acts as a query over image locations.
+- A weighted sum of image features gives a context vector for the next word, focusing on the relevant region.
+
+Visualizing attention weights shows where the model looks for each word.
+
+> **Placeholder — figure:** image captioning with attention over image regions.
+
+---
+
+## Attention scoring
+
+> **Placeholder — content:** additive (Bahdanau) and multiplicative (dot-product) attention scores, masking and scaling.
+>
+> **Placeholder — figure:** attention weights as a soft alignment matrix.
+
+---
+
+## From recurrent attention to Transformers
+
+Recurrent encoder–decoder models process tokens step by step, and attention lets the decoder look back at encoder states. The Transformer (Vaswani et al., 2017) takes the next step:
+
+- Removes recurrence and builds the sequence model from **self-attention**.
+- Processes all positions in parallel during training, using modern hardware well.
+- Makes fewer assumptions about the data; the same architecture applies to text, images, audio and video.
+- Encoder–decoder sequence models with attention for machine translation became the foundation of modern language and vision-language models.
 
 ---
 
@@ -289,12 +242,12 @@ This encoder–decoder-plus-attention design directly motivated the Transformer 
 
 **Key takeaways**
 
-- Gating lets recurrent networks learn what to keep, forget, write and expose.
-- LSTM separates cell state and hidden state with forget, input and output gates; GRU merges the gates and removes the separate cell state.
-- Attention retrieves relevant features by computing softmax weights over stored representations; soft attention is differentiable, hard attention is stochastic.
-- Sequence-to-sequence models compress the source into a bottleneck; attention lets the decoder look back at every encoder state and learn soft alignments.
-- These ideas are the bridge from RNNs to Transformers and modern machine translation.
+- Sequence-to-sequence models compress the source into a bottleneck.
+- Attention lets the decoder score every encoder state and build a context vector; alignment is learned.
+- The same query–key–value view applies to image captioning and other modalities.
+- Soft attention is differentiable; hard attention is stochastic.
+- The Transformer removes recurrence and relies on attention.
 
-**Next:** Lecture 8 — Attention and application vision: Transformers.
+**Next:** Lecture 8 — Transformers and Beyond: how Transformers work.
 
-**Reading:** *Dive into Deep Learning* — [Modern Recurrent Neural Networks](https://d2l.ai/chapter_recurrent-modern/index.html) and [Attention Mechanisms and Transformers](https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html).
+**Reading:** *Dive into Deep Learning* — [Attention Mechanisms and Transformers](https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html); Bahdanau et al. (2015); Xu et al. (2015); Vaswani et al. (2017).
