@@ -152,7 +152,7 @@ Kristoffer Wickstrøm
 - Training: teacher forcing and generation
 - Applications of recurrent networks
 - Forward pass, loss and backpropagation through time
-- Gradient problems, truncated BPTT and architectural remedies
+- Gradient problems, clipping, truncated BPTT and remedies
 
 ---
 
@@ -197,7 +197,7 @@ Both CNNs and RNNs exploit structure by sharing parameters, but along different 
 
 - At each step, feed the true previous target token as input.
 - Predict the next target token and compute the loss at that step.
-- The network learns from every position in parallel over examples, and gradients are better behaved.
+- The network learns from every position, and gradients are better behaved.
 
 <figure>
 <img src="assets/06/teacher_forcing.svg" alt="Three unrolled recurrent cells predicting cat, sat and on from the true inputs the, cat and sat" style="width:74%;height:auto;">
@@ -214,7 +214,7 @@ Both CNNs and RNNs exploit structure by sharing parameters, but along different 
 
 <figure>
 <img src="assets/06/generation.svg" alt="A recurrent cell generates the token the, which becomes the input for the next step, followed by cat and sat" style="width:96%;height:auto;">
-<p class="caption">At test time the true target is not available, creating a training–generation mismatch. Each generated token becomes the next input.</p>
+<p class="caption">At test time the true target is not available, creating a training–generation mismatch.</p>
 </figure>
 
 ---
@@ -237,8 +237,8 @@ The same recurrent machinery is used across modalities. In translation, an encod
 ## Forward pass and loss over time
 
 - States update sequentially: each step consumes an input and the previous hidden state.
-- A prediction and loss are computed where a target exists; the total loss sums the per-step losses.
-- Use squared error for forecasting or cross-entropy over next tokens for language modelling; cache states and inputs for backpropagation.
+- A prediction and loss are computed where a target exists; the total loss is the sum or average of per-step losses.
+- Forecasting uses squared error over a window of past values; language modelling uses cross-entropy over next tokens. Cache states and inputs for backpropagation.
 
 <figure>
 <img src="assets/06/forward_loss.svg" alt="Three unrolled recurrent cells with predictions and per-step losses whose sum is the total loss" style="width:68%;height:auto;">
@@ -252,7 +252,7 @@ The same recurrent machinery is used across modalities. In translation, an encod
 Backpropagation through time (BPTT) is ordinary backpropagation applied to the unrolled recurrent graph.
 
 - Run the forward pass and cache the hidden states at every step.
-- Starting from the loss, propagate gradients backward through the unrolled graph.
+- Start from the loss at the final or current step and backpropagate through the graph.
 - At each step, split the gradient between the previous hidden state and the shared parameters.
 - Gradients from all steps accumulate in the shared weights; cost grows linearly with sequence length, but the gradient path is long.
 
