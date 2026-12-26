@@ -171,13 +171,14 @@ A feedforward network expects a fixed-size input and treats all input coordinate
 
 ## The recurrent neural network cell
 
-A recurrent neural network reuses the same cell at every time step:
-
 - At time *t*, the cell receives the current input and the hidden state from the previous step.
 - It combines them with shared weight matrices and a nonlinear activation, usually tanh.
 - The resulting hidden state is passed to the next time step and can also drive an output or prediction.
 
-The network can be **unrolled** over time: the same cell and parameters are drawn repeatedly, one copy per step. This makes the computation look like a deep feedforward chain, but with weights tied across the chain. The hidden state is the only path by which information from earlier steps reaches later steps.
+<figure>
+<img src="assets/06/rnn_unrolled.svg" alt="A recurrent cell on the left and the same cell unrolled across three time steps on the right" style="width:94%;height:auto;">
+<p class="caption">Unrolling copies the same cell and weights across time; the hidden state is the only path from earlier steps to later steps.</p>
+</figure>
 
 ---
 

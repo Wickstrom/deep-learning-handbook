@@ -151,6 +151,8 @@ build_scaffold_deck 05/visualization "Lecture 5: Visualization and Uncertainty" 
     slides/05-visualization-and-uncertainty.md \
     exercises/05-visualization-and-uncertainty-understanding.md \
     exercises/05-visualization-and-uncertainty-practical.md
+mkdir -p "$STAGE/06/rnn/assets/06"
+cp -R slides/assets/06/. "$STAGE/06/rnn/assets/06/"
 build_scaffold_deck 06/rnn "Lecture 6: Introduction to Recurrent Neural Networks" \
     slides/06-recurrent-neural-networks-intro.md \
     exercises/06-recurrent-neural-networks-intro-understanding.md \
