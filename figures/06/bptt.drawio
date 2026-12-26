@@ -127,9 +127,6 @@
         <mxCell id="h-1" value="&lt;b&gt;h&lt;/b&gt;&lt;sub&gt;&lt;i&gt;t&lt;/i&gt;&lt;/sub&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=16;fontColor=#64748b;fontStyle=0;" vertex="1" parent="1">
           <mxGeometry x="652" y="116" width="60" height="24" as="geometry"/>
         </mxCell>
-        <mxCell id="bottom-note" value="Gradients from every step accumulate in the shared weights" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=15;fontColor=#b91c1c;fontStyle=0;" vertex="1" parent="1">
-          <mxGeometry x="210" y="318" width="620" height="26" as="geometry"/>
-        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

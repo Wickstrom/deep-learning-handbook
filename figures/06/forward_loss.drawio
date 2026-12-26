@@ -100,9 +100,6 @@
         <mxCell id="h-1" value="&lt;b&gt;h&lt;/b&gt;&lt;sub&gt;&lt;i&gt;t&lt;/i&gt;&lt;/sub&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=16;fontColor=#2563eb;fontStyle=0;" vertex="1" parent="1">
           <mxGeometry x="655" y="140" width="60" height="24" as="geometry"/>
         </mxCell>
-        <mxCell id="bottom-note" value="Total loss = sum of the per-step losses" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=15;fontColor=#64748b;fontStyle=2;" vertex="1" parent="1">
-          <mxGeometry x="310" y="322" width="420" height="22" as="geometry"/>
-        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

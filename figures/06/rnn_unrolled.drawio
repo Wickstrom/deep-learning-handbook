@@ -4,12 +4,6 @@
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <mxCell id="lbl-folded" value="Folded" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=15;fontColor=#64748b;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="24" y="14" width="100" height="24" as="geometry"/>
-        </mxCell>
-        <mxCell id="lbl-unrolled" value="Unrolled over time" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=15;fontColor=#64748b;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="374" y="14" width="180" height="24" as="geometry"/>
-        </mxCell>
         <mxCell id="divider" value="" style="line;strokeWidth=1.5;html=1;strokeColor=#e2e8f0;" vertex="1" parent="1">
           <mxGeometry x="350" y="16" width="0" height="326" as="geometry"/>
         </mxCell>
@@ -124,9 +118,6 @@
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="890" y="86" as="targetPoint"/>
           </mxGeometry>
-        </mxCell>
-        <mxCell id="lbl-shared" value="Same cell and shared weights at every step" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=14;fontColor=#64748b;fontStyle=2;" vertex="1" parent="1">
-          <mxGeometry x="430" y="324" width="490" height="24" as="geometry"/>
         </mxCell>
       </root>
     </mxGraphModel>

@@ -157,6 +157,8 @@ build_scaffold_deck 06/rnn "Lecture 6: Recurrent Neural Networks, LSTM and GRU" 
     slides/06-recurrent-neural-networks-intro.md \
     exercises/06-recurrent-neural-networks-intro-understanding.md \
     exercises/06-recurrent-neural-networks-intro-practical.md
+mkdir -p "$STAGE/07/rnn-gated/assets/07"
+cp -R slides/assets/07/. "$STAGE/07/rnn-gated/assets/07/"
 build_scaffold_deck 07/rnn-gated "Lecture 7: Attention and Transformers" \
     slides/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory.md \
     exercises/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory-understanding.md \

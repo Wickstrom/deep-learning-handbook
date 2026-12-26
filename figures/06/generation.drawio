@@ -70,9 +70,6 @@
         <mxCell id="more" value="⋯" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=24;fontColor=#64748b;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="1040" y="158" width="32" height="28" as="geometry"/>
         </mxCell>
-        <mxCell id="bottom-note" value="Each generated token becomes the next input" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=15;fontColor=#64748b;fontStyle=2;" vertex="1" parent="1">
-          <mxGeometry x="330" y="268" width="420" height="24" as="geometry"/>
-        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

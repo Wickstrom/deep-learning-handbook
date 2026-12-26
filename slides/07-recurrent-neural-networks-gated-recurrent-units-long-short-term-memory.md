@@ -169,7 +169,9 @@ A sequence-to-sequence model uses an encoder–decoder architecture:
 
 **The bottleneck problem:** the encoder must fit the entire source meaning into one fixed-size vector. This limits capacity, weakens encoder gradients, and hurts long sentences most.
 
-> **Placeholder — figure:** encoder–decoder architecture highlighting the single bottleneck state.
+<figure>
+<img src="assets/07/seq2seq_bottleneck.svg" alt="Encoder RNN reads the source tokens and compresses them into a single bottleneck state; decoder RNN generates the target tokens from it" style="width:92%;height:auto;">
+</figure>
 
 ---
 
@@ -182,7 +184,9 @@ Attention removes the single-vector bottleneck:
 - The decoder can look back at the source whenever needed.
 - Attention weights reveal soft alignments between source and target words, learned without word-alignment supervision.
 
-> **Placeholder — figure:** attention alignment between source and target tokens.
+<figure>
+<img src="assets/07/attention_alignment.svg" alt="Encoder states for the source tokens with attention weights 0.05, 0.15 and 0.80 feeding a context vector into the decoder" style="width:64%;height:auto;">
+</figure>
 
 ---
 
