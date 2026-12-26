@@ -29,3 +29,10 @@ For example, `figures/06/rnn_unrolled.drawio` exports to
 Export with the light theme and a white background so the figure matches the
 slides. Keep scalar, vector and matrix labels consistent with the course
 notation.
+
+## Credits
+
+When a figure is adapted from a published source, keep the credit in the slide
+caption or nearby text. For example, `06/rnn_unrolled.drawio` is adapted from
+Olah (2015), *Understanding LSTM Networks*:
+<https://colah.github.io/posts/2015-08-Understanding-LSTMs/>.

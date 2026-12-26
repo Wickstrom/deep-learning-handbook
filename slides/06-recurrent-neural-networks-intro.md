@@ -177,7 +177,7 @@ A feedforward network expects a fixed-size input and treats all input coordinate
 
 <figure>
 <img src="assets/06/rnn_unrolled.svg" alt="A recurrent cell on the left and the same cell unrolled across three time steps on the right" style="width:94%;height:auto;">
-<p class="caption">Unrolling copies the same cell and weights across time; the hidden state is the only path from earlier steps to later steps.</p>
+<p class="caption">Unrolling copies the same cell and weights across time; the hidden state is the only path from earlier steps to later steps. Adapted from <a href="https://colah.github.io/posts/2015-08-Understanding-LSTMs/">Olah (2015)</a>.</p>
 </figure>
 
 ---
