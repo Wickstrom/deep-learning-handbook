@@ -84,7 +84,7 @@ style: |
 
 # Practical exercises
 
-**Recurrent Neural Networks, GRUs and LSTMs**
+**Attention and Transformers**
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 

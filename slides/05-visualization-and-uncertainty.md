@@ -303,6 +303,6 @@ Uncertainty estimates are useful for triage: flag uncertain predictions for huma
 - Softmax confidence is not reliable uncertainty.
 - Bayesian approximations, Monte Carlo dropout, ensembles and test-time augmentation provide practical uncertainty estimates.
 
-**Next:** Lecture 6 — Introduction to recurrent neural networks.
+**Next:** Lecture 6 — Recurrent Neural Networks, LSTM and GRU.
 
 **Reading:** *Dive into Deep Learning* — [Optimization](https://d2l.ai/chapter_optimization/index.html) for the training background; papers by Simonyan et al. (2013), Springenberg et al. (2015), Gal & Ghahramani (2016) and Lakshminarayanan et al. (2017).

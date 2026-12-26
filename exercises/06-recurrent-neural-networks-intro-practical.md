@@ -84,7 +84,7 @@ style: |
 
 # Practical exercises
 
-**Introduction to Recurrent Neural Networks**
+**Recurrent Neural Networks, LSTM and GRU**
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 

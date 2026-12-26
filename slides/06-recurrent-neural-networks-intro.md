@@ -326,6 +326,16 @@ The GRU (Cho et al., 2014) simplifies the LSTM:
 
 ---
 
+## LSTM costs and extensions
+
+- LSTM has more parameters, memory and compute per step than a plain RNN.
+- Training can still be slow, and gates do not guarantee perfect long-term memory.
+- The original LSTM mixes memory components, which limits parallel computation; **xLSTM** (Beck et al., 2024) adds exponential gating and a parallelizable memory design.
+
+> **Placeholder — content:** expand on gated variants and modern architectures.
+
+---
+
 ## Summary and next lecture
 
 **Key takeaways**

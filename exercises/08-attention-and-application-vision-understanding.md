@@ -84,7 +84,7 @@ style: |
 
 # Understanding exercises
 
-**Attention and Application Vision**
+**Transformers and Beyond**
 
 FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 

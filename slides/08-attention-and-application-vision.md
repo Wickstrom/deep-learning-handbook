@@ -151,17 +151,17 @@ Kristoffer Wickstrøm
 ## Lecture outline
 
 - Self-attention and multi-head attention
-- The Transformer block: encoder, decoder and positional encoding
-- Residual connections and layer normalization
+- Transformer block, positional encoding and residuals
 - Encoder-only, decoder-only and encoder–decoder models
-- Vision Transformer (ViT)
+- Training and pretraining (brief)
+- Vision Transformer (ViT) and self-supervised ViT
 - Swin, ConvNeXt and multi-modal transformers
 
 ---
 
 ## Self-attention: query, key and value
 
-In self-attention, every position attends to every position in the sequence:
+As in Lecture 7, attention compares queries with keys and returns weighted values. In self-attention, every position attends to every position in the sequence:
 
 - Each token is projected into a **query** $\mathbf{q}$, a **key** $\mathbf{k}$ and a **value** $\mathbf{v}$.
 - The query at one position is compared with the keys at all positions.
@@ -189,7 +189,7 @@ $$\mathrm{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \mathrm{softmax}\left
 - Each head can specialise in a different relation, such as local context, long-range dependencies or syntax.
 - Head outputs are concatenated and projected back to the model dimension:
 
-$$\mathrm{MultiHead}(\mathbf{X}) = [\mathrm{head}_1, \dots, \mathrm{head}_H]\mathbf{W}_O$$
+$$\mathrm{MultiHead}(\mathbf{X}) = [\mathrm{head}_1, \dots, \mathrm{head}_m]\mathbf{W}_O$$
 
 > **Placeholder — figure:** input split into multiple heads, attended in parallel, concatenated and projected.
 
@@ -260,7 +260,7 @@ Three Transformer families serve different tasks:
 - **Next-token prediction** predicts the next token (decoder-style).
 - Large-scale pretraining, instruction tuning and in-context learning turn Transformers into general assistants.
 
-> **Placeholder — expand later; keep brief for now.**
+> **Placeholder — content:** expand later.
 
 ---
 
@@ -282,7 +282,8 @@ A standard Transformer expects a token sequence, so an image must be converted i
 - Self-attention is global from the first layer, so ViT models long-range relationships directly.
 - ViT has weaker built-in vision priors than a CNN and is data-hungry.
 - On very large pretraining datasets ViT outperforms strong CNNs; on small datasets CNNs often win.
-- **Placeholder — optional:** compare training recipes, augmentation and data scale.
+
+> **Placeholder — content:** compare training recipes, augmentation and data scale.
 
 ---
 
@@ -302,7 +303,7 @@ A standard Transformer expects a token sequence, so an image must be converted i
 - Self-supervised ViT features can show semantic segmentation and object-focused attention without task-specific training.
 - Feature reuse differs across domains, which matters in medical imaging.
 
-> **Placeholder — expand:** self-supervised objectives (for example MAE and DINO) and emergent properties.
+> **Placeholder — content:** self-supervised objectives (for example MAE and DINO) and emergent properties.
 
 ---
 

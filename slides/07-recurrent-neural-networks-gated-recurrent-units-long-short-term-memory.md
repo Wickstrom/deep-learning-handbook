@@ -152,9 +152,10 @@ Kristoffer Wickstrøm
 
 - Sequence-to-sequence models and the bottleneck
 - Attention in neural machine translation
-- Attention as storing and retrieving information
-- Attention for image captioning
+- Storing and retrieving information
 - Soft vs hard attention
+- Attention for image captioning
+- Attention scoring
 - From recurrent attention to Transformers
 
 ---
@@ -200,7 +201,7 @@ Attention is a general mechanism for retrieving relevant information:
 ## Soft vs hard attention
 
 - **Soft attention** uses the softmax weights directly; it is differentiable and trained end-to-end.
-- **Hard attention** samples one or a few locations. It is cheaper to inspect but stochastic and non-differentiable.
+- **Hard attention** samples one or a few locations. It is cheaper to compute but stochastic and non-differentiable.
 - Hard attention needs reinforcement or a continuous relaxation for training.
 
 ---
@@ -221,8 +222,12 @@ Visualizing attention weights shows where the model looks for each word.
 
 ## Attention scoring
 
-> **Placeholder — content:** additive (Bahdanau) and multiplicative (dot-product) attention scores, masking and scaling.
->
+Attention scores compare a query with each key:
+
+- **Additive** (Bahdanau) scoring uses a learned compatibility function.
+- **Multiplicative** (dot-product) scoring uses the inner product; scaling stabilises it.
+- **Masking** sets forbidden keys to $-\infty$ before softmax.
+
 > **Placeholder — figure:** attention weights as a soft alignment matrix.
 
 ---
