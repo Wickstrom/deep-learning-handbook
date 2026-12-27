@@ -228,6 +228,10 @@ Attention is a general lookup mechanism:
 - **Hard attention** samples locations; cheaper but stochastic and non-differentiable.
 - Hard attention needs reinforcement or a continuous relaxation.
 
+<figure>
+<img src="assets/07/soft_hard_attention.svg" alt="Soft attention mixes all five locations with softmax weights and is differentiable; hard attention samples one location and is stochastic" style="width:72%;height:auto;">
+</figure>
+
 ---
 
 ## Attention for image captioning
@@ -268,6 +272,10 @@ The Transformer<sup class="cite"><a href="https://arxiv.org/abs/1706.03762">3</a
 - Builds the sequence model from **self-attention**.
 - Processes all positions in parallel during training.
 - Applies to text, images, audio and video.
+
+<figure>
+<img src="assets/07/recurrence_vs_self_attention.svg" alt="Recurrence processes hidden states one step at a time; self-attention connects all tokens to a shared attention layer in parallel" style="width:74%;height:auto;">
+</figure>
 
 <div class="refs"><a href="https://arxiv.org/abs/1706.03762">[3]</a> Vaswani et al. (2017). Attention Is All You Need.</div>
 

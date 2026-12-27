@@ -1,0 +1,85 @@
+<mxfile host="app.diagrams.net" version="33.0.9">
+  <diagram id="soft-hard-attention" name="Soft vs hard attention">
+    <mxGraphModel dx="820" dy="340" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="800" pageHeight="300" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="divider" value="" style="endArrow=none;html=1;strokeColor=#e2e8f0;strokeWidth=1.5;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="24" as="sourcePoint"/><mxPoint x="400" y="272" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="soft-title" value="Soft attention" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=19;fontColor=#2563eb;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="18" width="320" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="soft-sub" value="uses all locations" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=13;fontColor=#64748b;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="50" width="320" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="soft-cell-0" value="0.05" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#93c5fd;strokeWidth=1.4;fontFamily=Helvetica;fontSize=11;fontColor=#64748b;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="79" y="86" width="42" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="soft-cell-1" value="0.25" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#60a5fa;strokeColor=#2563eb;strokeWidth=1.4;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="129" y="86" width="42" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="soft-cell-2" value="0.45" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#2563eb;strokeColor=#2563eb;strokeWidth=1.4;fontFamily=Helvetica;fontSize=11;fontColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="179" y="86" width="42" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="soft-cell-3" value="0.20" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#93c5fd;strokeColor=#3b82f6;strokeWidth=1.4;fontFamily=Helvetica;fontSize=11;fontColor=#0f172a;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="229" y="86" width="42" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="soft-cell-4" value="0.05" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#93c5fd;strokeWidth=1.4;fontFamily=Helvetica;fontSize=11;fontColor=#64748b;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="279" y="86" width="42" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="soft-context" value="&lt;b&gt;c&lt;/b&gt;" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;strokeWidth=2.0;fontFamily=Helvetica;fontSize=17;fontColor=#b45309;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="165" y="186" width="70" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="soft-e-0" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#bfdbfe;strokeWidth=0.8;endArrow=blockThin;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.12;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="soft-cell-0" target="soft-context">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="soft-e-1" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#60a5fa;strokeWidth=1.8;endArrow=blockThin;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.28;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="soft-cell-1" target="soft-context">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="soft-e-2" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#2563eb;strokeWidth=3.2;endArrow=blockThin;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="soft-cell-2" target="soft-context">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="soft-e-3" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#60a5fa;strokeWidth=1.5;endArrow=blockThin;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.72;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="soft-cell-3" target="soft-context">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="soft-e-4" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#bfdbfe;strokeWidth=0.8;endArrow=blockThin;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.88;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="soft-cell-4" target="soft-context">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="soft-note" value="weighted average · differentiable" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=13;fontColor=#64748b;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="246" width="320" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="hard-title" value="Hard attention" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=19;fontColor=#b45309;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="18" width="320" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="hard-sub" value="samples one location" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=13;fontColor=#64748b;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="440" y="50" width="320" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="hard-cell-0" value="0.05" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=1.4;fontFamily=Helvetica;fontSize=11;fontColor=#94a3b8;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="479" y="86" width="42" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="hard-cell-1" value="0.25" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=1.4;fontFamily=Helvetica;fontSize=11;fontColor=#94a3b8;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="529" y="86" width="42" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="hard-cell-2" value="0.45" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#d97706;strokeColor=#b45309;strokeWidth=1.4;fontFamily=Helvetica;fontSize=11;fontColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="579" y="86" width="42" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="hard-cell-3" value="0.20" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=1.4;fontFamily=Helvetica;fontSize=11;fontColor=#94a3b8;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="629" y="86" width="42" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="hard-cell-4" value="0.05" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=1.4;fontFamily=Helvetica;fontSize=11;fontColor=#94a3b8;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="679" y="86" width="42" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="hard-context" value="&lt;b&gt;c&lt;/b&gt;" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;strokeWidth=2.0;fontFamily=Helvetica;fontSize=17;fontColor=#b45309;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="565" y="186" width="70" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="hard-e" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#d97706;strokeWidth=3.2;endArrow=blockThin;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="hard-cell-2" target="hard-context">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="hard-note" value="single location · stochastic" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=13;fontColor=#64748b;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="440" y="246" width="320" height="22" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
