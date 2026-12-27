@@ -81,6 +81,26 @@ style: |
     color: #94a3b8;
     font-size: 14px;
   }
+  .refs {
+    position: absolute;
+    left: 54px;
+    bottom: 14px;
+    max-width: 1040px;
+    font-size: 14px;
+    line-height: 1.3;
+    color: #64748b;
+  }
+  .refs a { color: #2563eb; }
+  sup.cite {
+    font-size: 0.62em;
+    vertical-align: super;
+    line-height: 0;
+  }
+  sup.cite a {
+    color: #2563eb;
+    font-weight: 700;
+    text-decoration: none;
+  }
   figure { margin: 0; text-align: center; }
   figure img { max-width: 100%; height: auto; }
   .caption {
@@ -174,7 +194,7 @@ An encoder–decoder sequence model:
 
 ## Attention in neural machine translation
 
-Attention removes the single-vector bottleneck:
+Attention<sup class="cite"><a href="https://arxiv.org/abs/1409.0473">1</a></sup> removes the single-vector bottleneck:
 
 - The encoder keeps a state for every source position.
 - At each decoder step, the decoder scores all encoder states and forms a weighted context vector.
@@ -183,6 +203,8 @@ Attention removes the single-vector bottleneck:
 <figure>
 <img src="assets/07/attention_alignment.svg" alt="Encoder states for the source tokens with attention weights 0.05, 0.15 and 0.80 feeding a context vector into the decoder" style="width:64%;height:auto;">
 </figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/1409.0473">[1]</a> Bahdanau, Cho &amp; Bengio (2015). Neural Machine Translation by Jointly Learning to Align and Translate.</div>
 
 ---
 
@@ -210,7 +232,7 @@ Attention is a general lookup mechanism:
 
 ## Attention for image captioning
 
-*Show, Attend and Tell* (Xu et al., 2015):
+*Show, Attend and Tell*<sup class="cite"><a href="https://arxiv.org/abs/1502.03044">2</a></sup>:
 
 - A CNN encodes the image into a grid of feature vectors.
 - The previous hidden state queries the image locations.
@@ -220,12 +242,14 @@ Attention is a general lookup mechanism:
 <img src="assets/07/captioning_attention.svg" alt="A three by three image feature grid with attention weights, feeding a context vector into a decoder RNN that predicts the word cat" style="width:78%;height:auto;">
 </figure>
 
+<div class="refs"><a href="https://arxiv.org/abs/1502.03044">[2]</a> Xu et al. (2015). Show, Attend and Tell: Neural Image Caption Generation with Visual Attention.</div>
+
 ---
 
 ## Attention scoring
 
-- **Additive** (Bahdanau): learned compatibility function.
-- **Multiplicative** (dot-product): inner product; scaling stabilises it.
+- **Additive**<sup class="cite"><a href="https://arxiv.org/abs/1409.0473">1</a></sup>: learned compatibility function.
+- **Multiplicative** (dot-product): inner product; scaling stabilises it.<sup class="cite"><a href="https://arxiv.org/abs/1706.03762">3</a></sup>
 - **Masking** sets forbidden keys to $-\infty$ before softmax.
 - Attention weights form an alignment matrix; each row sums to 1.
 
@@ -233,15 +257,19 @@ Attention is a general lookup mechanism:
 <img src="assets/07/alignment_matrix.svg" alt="Attention weight matrix between the source tokens the cat sat on the mat and the target tokens katten satt på matten" style="width:68%;height:auto;">
 </figure>
 
+<div class="refs"><a href="https://arxiv.org/abs/1409.0473">[1]</a> Bahdanau, Cho &amp; Bengio (2015). Neural Machine Translation by Jointly Learning to Align and Translate.<br><a href="https://arxiv.org/abs/1706.03762">[3]</a> Vaswani et al. (2017). Attention Is All You Need.</div>
+
 ---
 
 ## From recurrent attention to Transformers
 
-The Transformer (Vaswani et al., 2017) replaces recurrence with attention:
+The Transformer<sup class="cite"><a href="https://arxiv.org/abs/1706.03762">3</a></sup> replaces recurrence with attention:
 
 - Builds the sequence model from **self-attention**.
 - Processes all positions in parallel during training.
 - Applies to text, images, audio and video.
+
+<div class="refs"><a href="https://arxiv.org/abs/1706.03762">[3]</a> Vaswani et al. (2017). Attention Is All You Need.</div>
 
 ---
 
@@ -256,4 +284,4 @@ The Transformer (Vaswani et al., 2017) replaces recurrence with attention:
 
 **Next:** Lecture 8 — Transformers and Beyond: how Transformers work.
 
-**Reading:** *Dive into Deep Learning* — [Attention Mechanisms and Transformers](https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html); Bahdanau et al. (2015); Xu et al. (2015); Vaswani et al. (2017).
+<div class="refs">Reading: <a href="https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html">Dive into Deep Learning — Attention Mechanisms and Transformers</a>.</div>
