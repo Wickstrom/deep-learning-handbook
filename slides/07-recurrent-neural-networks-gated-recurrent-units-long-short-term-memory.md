@@ -133,9 +133,6 @@ style: |
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-<!-- _class: lead -->
-<!-- _paginate: false -->
-
 # Attention and Transformers
 
 **FYS-3033 — Deep Learning**
@@ -162,12 +159,12 @@ Kristoffer Wickstrøm
 
 ## Sequence-to-sequence models and the bottleneck
 
-A sequence-to-sequence model uses an encoder–decoder architecture:
+An encoder–decoder sequence model:
 
-- The **encoder** reads the source sequence and compresses it into a final hidden state.
-- The **decoder** starts from that state and generates the target one token at a time.
+- The **encoder** compresses the source into one final hidden state.
+- The **decoder** generates the target from that state, one token at a time.
 
-**The bottleneck problem:** the encoder must fit the entire source meaning into one fixed-size vector. This limits capacity, weakens encoder gradients, and hurts long sentences most.
+**Bottleneck:** the whole source must fit in one fixed-size vector; long sentences suffer.
 
 <figure>
 <img src="assets/07/seq2seq_bottleneck.svg" alt="Encoder RNN reads the source tokens and compresses them into a single bottleneck state; decoder RNN generates the target tokens from it" style="width:92%;height:auto;">
@@ -181,8 +178,7 @@ Attention removes the single-vector bottleneck:
 
 - The encoder keeps a state for every source position.
 - At each decoder step, the decoder scores all encoder states and forms a weighted context vector.
-- The decoder can look back at the source whenever needed.
-- Attention weights reveal soft alignments between source and target words, learned without word-alignment supervision.
+- Attention weights give soft alignments, learned without word-alignment supervision.
 
 <figure>
 <img src="assets/07/attention_alignment.svg" alt="Encoder states for the source tokens with attention weights 0.05, 0.15 and 0.80 feeding a context vector into the decoder" style="width:64%;height:auto;">
@@ -192,58 +188,60 @@ Attention removes the single-vector bottleneck:
 
 ## Attention: storing and retrieving information
 
-Attention is a general mechanism for retrieving relevant information:
+Attention is a general lookup mechanism:
 
-- A model stores feature vectors, or **keys** and **values**.
-- A **query** is compared with the keys; similarities become attention weights through a softmax.
-- The output is a weighted average of the values, focusing on the most relevant parts.
+- **Keys** and **values** store feature vectors.
+- A **query** scores the keys; softmax gives attention weights.
+- The output is a weighted average of the values.
 
-> **Placeholder — figure:** a query scores keys and returns a weighted sum of values.
+<figure>
+<img src="assets/07/qkv_retrieval.svg" alt="Query key and value retrieval: a query scores three keys, softmax gives three attention weights, and the weighted values combine into the output" style="width:46%;height:auto;">
+</figure>
 
 ---
 
 ## Soft vs hard attention
 
-- **Soft attention** uses the softmax weights directly; it is differentiable and trained end-to-end.
-- **Hard attention** samples one or a few locations. It is cheaper to compute but stochastic and non-differentiable.
-- Hard attention needs reinforcement or a continuous relaxation for training.
+- **Soft attention** uses the softmax weights; differentiable and trained end-to-end.
+- **Hard attention** samples locations; cheaper but stochastic and non-differentiable.
+- Hard attention needs reinforcement or a continuous relaxation.
 
 ---
 
 ## Attention for image captioning
 
-*Show, Attend and Tell* (Xu et al., 2015) applied attention to caption generation:
+*Show, Attend and Tell* (Xu et al., 2015):
 
-- A CNN encodes an image into a grid of feature vectors.
-- At each decoder step, the previous hidden state acts as a query over image locations.
-- A weighted sum of image features gives a context vector for the next word, focusing on the relevant region.
+- A CNN encodes the image into a grid of feature vectors.
+- The previous hidden state queries the image locations.
+- A weighted sum gives a context vector for the next word.
 
-Visualizing attention weights shows where the model looks for each word.
-
-> **Placeholder — figure:** image captioning with attention over image regions.
+<figure>
+<img src="assets/07/captioning_attention.svg" alt="A three by three image feature grid with attention weights, feeding a context vector into a decoder RNN that predicts the word cat" style="width:78%;height:auto;">
+</figure>
 
 ---
 
 ## Attention scoring
 
-Attention scores compare a query with each key:
-
-- **Additive** (Bahdanau) scoring uses a learned compatibility function.
-- **Multiplicative** (dot-product) scoring uses the inner product; scaling stabilises it.
+- **Additive** (Bahdanau): learned compatibility function.
+- **Multiplicative** (dot-product): inner product; scaling stabilises it.
 - **Masking** sets forbidden keys to $-\infty$ before softmax.
+- Attention weights form an alignment matrix; each row sums to 1.
 
-> **Placeholder — figure:** attention weights as a soft alignment matrix.
+<figure>
+<img src="assets/07/alignment_matrix.svg" alt="Attention weight matrix between the source tokens the cat sat on the mat and the target tokens katten satt på matten" style="width:68%;height:auto;">
+</figure>
 
 ---
 
 ## From recurrent attention to Transformers
 
-Recurrent encoder–decoder models process tokens step by step, and attention lets the decoder look back at encoder states. The Transformer (Vaswani et al., 2017) takes the next step:
+The Transformer (Vaswani et al., 2017) replaces recurrence with attention:
 
-- Removes recurrence and builds the sequence model from **self-attention**.
-- Processes all positions in parallel during training, using modern hardware well.
-- Makes fewer assumptions about the data; the same architecture applies to text, images, audio and video.
-- Encoder–decoder sequence models with attention for machine translation became the foundation of modern language and vision-language models.
+- Builds the sequence model from **self-attention**.
+- Processes all positions in parallel during training.
+- Applies to text, images, audio and video.
 
 ---
 
@@ -252,10 +250,9 @@ Recurrent encoder–decoder models process tokens step by step, and attention le
 **Key takeaways**
 
 - Sequence-to-sequence models compress the source into a bottleneck.
-- Attention lets the decoder score every encoder state and build a context vector; alignment is learned.
-- The same query–key–value view applies to image captioning and other modalities.
-- Soft attention is differentiable; hard attention is stochastic.
-- The Transformer removes recurrence and relies on attention.
+- Attention builds a context vector from encoder states; alignment is learned.
+- The query–key–value view applies across modalities.
+- The Transformer replaces recurrence with self-attention.
 
 **Next:** Lecture 8 — Transformers and Beyond: how Transformers work.
 
