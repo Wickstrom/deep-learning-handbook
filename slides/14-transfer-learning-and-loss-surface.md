@@ -88,6 +88,26 @@ style: |
     color: #64748b;
     margin-top: 6px;
   }
+  .refs {
+    position: absolute;
+    left: 54px;
+    bottom: 14px;
+    max-width: 1040px;
+    font-size: 14px;
+    line-height: 1.3;
+    color: #64748b;
+  }
+  .refs a { color: #2563eb; }
+  sup.cite {
+    font-size: 0.62em;
+    vertical-align: super;
+    line-height: 0;
+  }
+  sup.cite a {
+    color: #2563eb;
+    font-weight: 700;
+    text-decoration: none;
+  }
   .cols {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
@@ -201,10 +221,12 @@ Input shifting and scaling make optimization easier:
 
 **Adaptive methods** adjust the learning rate per parameter:
 
-- **Adagrad:** accumulates squared gradients per dimension and reduces the rate for frequently changing parameters. It can suffer from “dying dimensions” as the accumulated denominator grows without bound.
+- **Adagrad**<sup class="cite"><a href="https://jmlr.org/papers/v12/duchi11a.html">2</a></sup>: accumulates squared gradients per dimension and reduces the rate for frequently changing parameters. It can suffer from “dying dimensions” as the accumulated denominator grows without bound.
 - **RMSprop:** replaces the full accumulation with a running average of recent squared gradients.
-- **Adadelta:** removes the learning rate using accumulated update information with consistent units.
-- **Adam:** combines momentum with adaptive scaling using exponential moving averages of gradients and squared gradients, with bias correction. It is a common default choice.
+- **Adadelta**<sup class="cite"><a href="https://arxiv.org/abs/1212.5701">3</a></sup>: removes the learning rate using accumulated update information with consistent units.
+- **Adam**<sup class="cite"><a href="https://arxiv.org/abs/1412.6980">1</a></sup>: combines momentum with adaptive scaling using exponential moving averages of gradients and squared gradients, with bias correction. It is a common default choice.
+
+<div class="refs"><a href="https://arxiv.org/abs/1412.6980">[1]</a> Kingma &amp; Ba (2015). Adam: A Method for Stochastic Optimization.<br><a href="https://jmlr.org/papers/v12/duchi11a.html">[2]</a> Duchi, Hazan &amp; Singer (2011). Adaptive Subgradient Methods for Online Learning and Stochastic Optimization.<br><a href="https://arxiv.org/abs/1212.5701">[3]</a> Zeiler (2012). ADADELTA: An Adaptive Learning Rate Method.</div>
 
 ---
 
@@ -214,7 +236,7 @@ Second-order methods use curvature information, such as the Hessian:
 
 - The Hessian describes local curvature and could give better step directions.
 - Computing and inverting it is impractical for networks with millions of parameters.
-- Hessian-free approximations exist, but they add complexity and cost.
+- Hessian-free approximations<sup class="cite"><a href="https://www.cs.toronto.edu/~jmartens/docs/Deep_HessianFree.pdf">14</a></sup> exist, but they add complexity and cost.
 
 In practice:
 
@@ -222,6 +244,8 @@ In practice:
 - SGD with momentum can generalize slightly differently and remains popular in computer vision.
 - Adaptive methods can converge faster early but may not always generalize better.
 - Compare optimizers on a validation split with the same data, architecture and evaluation protocol.
+
+<div class="refs"><a href="https://www.cs.toronto.edu/~jmartens/docs/Deep_HessianFree.pdf">[14]</a> Martens (2010). Deep Learning via Hessian-free Optimization.</div>
 
 ---
 
@@ -243,10 +267,12 @@ Pretraining is especially useful when labels are scarce but unlabelled data or r
 
 Examples from the exercises and course projects:
 
-- **CT classification:** compare ResNet50 trained from scratch with a ResNet50 fine-tuned from pretrained DINO weights. Pretraining usually improves convergence and validation accuracy, especially with limited labelled medical images.
-- **News classification:** compare a Transformer trained from scratch with a pretrained BERT model. Pretrained language representations reduce the data needed for good accuracy.
-- **Domain adaptation SVHN to MNIST:** an SVHN-trained classifier drops on MNIST because the domains differ. ADDA trains a target encoder with an adversarial discriminator that aligns target features with source features, initialized from the source encoder.
-- **Self-supervised pretraining:** SimCLR, SimSiam and DeepCluster learn features without labels and can be transferred to downstream tasks. They differ in how they construct positives and prevent collapse.
+- **CT classification:** compare ResNet50<sup class="cite"><a href="https://arxiv.org/abs/1512.03385">4</a></sup> trained from scratch with a ResNet50 fine-tuned from pretrained DINO<sup class="cite"><a href="https://arxiv.org/abs/2104.14294">6</a></sup> weights. Pretraining usually improves convergence and validation accuracy, especially with limited labelled medical images.
+- **News classification:** compare a Transformer trained from scratch with a pretrained BERT<sup class="cite"><a href="https://arxiv.org/abs/1810.04805">5</a></sup> model. Pretrained language representations reduce the data needed for good accuracy.
+- **Domain adaptation SVHN to MNIST:** an SVHN-trained classifier drops on MNIST because the domains differ. ADDA<sup class="cite"><a href="https://arxiv.org/abs/1702.05464">7</a></sup> trains a target encoder with an adversarial discriminator that aligns target features with source features, initialized from the source encoder.
+- **Self-supervised pretraining:** SimCLR<sup class="cite"><a href="https://arxiv.org/abs/2002.05709">8</a></sup>, SimSiam<sup class="cite"><a href="https://arxiv.org/abs/2011.10566">9</a></sup> and DeepCluster<sup class="cite"><a href="https://arxiv.org/abs/1805.00942">10</a></sup> learn features without labels and can be transferred to downstream tasks. They differ in how they construct positives and prevent collapse.
+
+<div class="refs"><a href="https://arxiv.org/abs/1512.03385">[4]</a> He et al. (2016). Deep Residual Learning for Image Recognition. &middot; <a href="https://arxiv.org/abs/1810.04805">[5]</a> Devlin et al. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. &middot; <a href="https://arxiv.org/abs/2104.14294">[6]</a> Caron et al. (2021). Emerging Properties in Self-Supervised Vision Transformers. &middot; <a href="https://arxiv.org/abs/1702.05464">[7]</a> Tzeng et al. (2017). Adversarial Discriminative Domain Adaptation. &middot; <a href="https://arxiv.org/abs/2002.05709">[8]</a> Chen et al. (2020). A Simple Framework for Contrastive Learning of Visual Representations. &middot; <a href="https://arxiv.org/abs/2011.10566">[9]</a> Chen &amp; He (2021). Exploring Simple Siamese Representation Learning. &middot; <a href="https://arxiv.org/abs/1805.00942">[10]</a> Caron et al. (2018). Deep Clustering for Unsupervised Learning of Visual Features.</div>
 
 ---
 
@@ -259,9 +285,11 @@ Intuition from high-dimensional landscapes:
 - In low dimensions, local minima look dangerous; in very high dimensions, most critical points are saddle points or flat valleys.
 - Many local minima are close in loss value to the global minimum, so reaching a good one is sufficient.
 - Over-parameterization creates many paths and smooths the landscape.
-- Visualizations show that skip connections smooth the loss surface and make optimization easier.
+- Visualizations<sup class="cite"><a href="https://arxiv.org/abs/1712.09913">11</a></sup> show that skip connections smooth the loss surface and make optimization easier.
 - Wider layers and appropriate batch sizes also affect sharpness and trainability.
 - The optimizer itself can carry an implicit bias toward particular solutions.
+
+<div class="refs"><a href="https://arxiv.org/abs/1712.09913">[11]</a> Li et al. (2018). Visualizing the Loss Landscape of Neural Nets.</div>
 
 The question of why gradient descent generalizes is still an active research area, not a solved theorem.
 
@@ -280,9 +308,11 @@ Classical generalization theory:
 - **VC dimension** measures the capacity of a hypothesis class by the largest set of points it can shatter.
 - Classical bounds combine training error, hypothesis complexity and the size of the training set.
 - Shattering: a hypothesis class shatters a set of points if it can realize every possible labelling of those points. Linear classifiers in two dimensions have VC dimension 3.
-- These bounds are loose for deep networks: networks can fit random labels, yet generalize well on real data.
+- These bounds are loose for deep networks: networks can fit random labels<sup class="cite"><a href="https://arxiv.org/abs/1611.03530">12</a></sup>, yet generalize well on real data.
 
-Tighter validation-based bounds and implicit-bias analyses try to explain this gap; understanding deep generalization remains open.
+Tighter validation-based bounds and implicit-bias analyses<sup class="cite"><a href="https://arxiv.org/abs/1710.05468">13</a></sup> try to explain this gap; understanding deep generalization remains open.
+
+<div class="refs"><a href="https://arxiv.org/abs/1611.03530">[12]</a> Zhang et al. (2017). Understanding Deep Learning Requires Rethinking Generalization.<br><a href="https://arxiv.org/abs/1710.05468">[13]</a> Kawaguchi, Kaelbling &amp; Bengio (2022). Generalization in Deep Learning.</div>
 
 ---
 
@@ -297,4 +327,4 @@ Tighter validation-based bounds and implicit-bias analyses try to explain this g
 
 **Next:** Lecture 15 — Repetition and exam preparation.
 
-**Reading:** *Dive into Deep Learning* — [Optimization](https://d2l.ai/chapter_optimization/index.html); Zhang et al. (2017), “Understanding deep learning requires rethinking generalization”; Li et al. (2018), “Visualizing the loss landscape of neural nets”; Kawaguchi et al. (2022), “Generalization in deep learning”.
+<div class="refs">Reading: <a href="https://d2l.ai/chapter_optimization/index.html">Dive into Deep Learning — Optimization</a>; <a href="https://arxiv.org/abs/1712.09913">Li et al. (2018)</a>; <a href="https://arxiv.org/abs/1611.03530">Zhang et al. (2017)</a>; <a href="https://arxiv.org/abs/1710.05468">Kawaguchi et al. (2022)</a>.</div>

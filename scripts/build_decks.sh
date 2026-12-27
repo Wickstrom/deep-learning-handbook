@@ -163,6 +163,8 @@ build_scaffold_deck 07/rnn-gated "Lecture 7: Attention and Transformers" \
     slides/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory.md \
     exercises/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory-understanding.md \
     exercises/07-recurrent-neural-networks-gated-recurrent-units-long-short-term-memory-practical.md
+mkdir -p "$STAGE/08/attention/assets/08"
+cp -R slides/assets/08/. "$STAGE/08/attention/assets/08/"
 build_scaffold_deck 08/attention "Lecture 8: Transformers and Beyond" \
     slides/08-attention-and-application-vision.md \
     exercises/08-attention-and-application-vision-understanding.md \

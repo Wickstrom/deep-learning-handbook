@@ -88,6 +88,26 @@ style: |
     color: #64748b;
     margin-top: 6px;
   }
+  .refs {
+    position: absolute;
+    left: 54px;
+    bottom: 14px;
+    max-width: 1040px;
+    font-size: 14px;
+    line-height: 1.3;
+    color: #64748b;
+  }
+  .refs a { color: #2563eb; }
+  sup.cite {
+    font-size: 0.62em;
+    vertical-align: super;
+    line-height: 0;
+  }
+  sup.cite a {
+    color: #2563eb;
+    font-weight: 700;
+    text-decoration: none;
+  }
   .cols {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
@@ -172,13 +192,14 @@ Examples: language modelling, translation, speech recognition, captioning, forec
 ## The recurrent neural network cell
 
 - Combine input $\mathbf{x}_t$ and previous state $\mathbf{h}_{t-1}$.
-- Shared weights and tanh produce $\mathbf{h}_t$.
-- Unrolling repeats the cell over time.
+- Shared weights and tanh produce $\mathbf{h}_t$.<sup class="cite"><a href="https://doi.org/10.1207/s15516709cog1402_1">1</a></sup>
+- Unrolling repeats the cell over time.<sup class="cite"><a href="https://colah.github.io/posts/2015-08-Understanding-LSTMs/">2</a></sup>
 
 <figure>
 <img src="assets/06/rnn_unrolled.svg" alt="A recurrent cell on the left and the same cell unrolled across three time steps on the right" style="width:90%;height:auto;">
-<p class="caption"><a href="https://doi.org/10.1207/s15516709cog1402_1">Elman (1990)</a>. Adapted from <a href="https://colah.github.io/posts/2015-08-Understanding-LSTMs/">Olah (2015)</a>.</p>
 </figure>
+
+<div class="refs"><a href="https://doi.org/10.1207/s15516709cog1402_1">[1]</a> Elman (1990). Finding Structure in Time.<br><a href="https://colah.github.io/posts/2015-08-Understanding-LSTMs/">[2]</a> Olah (2015). Understanding LSTM Networks (figure adapted).</div>
 
 ---
 
@@ -280,7 +301,7 @@ To predict the last word, a model needs learned control to:
 
 ## Long short-term memory (LSTM)
 
-LSTM (Hochreiter & Schmidhuber, 1997):
+LSTM<sup class="cite"><a href="https://doi.org/10.1162/neco.1997.9.8.1735">3</a></sup>:
 
 - **Cell state** $\mathbf{c}_t$: long-term memory.
 - **Hidden state** $\mathbf{h}_t$: current output.
@@ -288,6 +309,8 @@ LSTM (Hochreiter & Schmidhuber, 1997):
 - Additive updates ease gradient flow.
 
 > **Placeholder — figure:** LSTM cell.
+
+<div class="refs"><a href="https://doi.org/10.1162/neco.1997.9.8.1735">[3]</a> Hochreiter & Schmidhuber (1997). Long Short-Term Memory.</div>
 
 ---
 
@@ -302,7 +325,7 @@ LSTM (Hochreiter & Schmidhuber, 1997):
 
 ## Gated recurrent units (GRU)
 
-GRU (Cho et al., 2014):
+GRU<sup class="cite"><a href="https://arxiv.org/abs/1406.1078">4</a></sup>:
 
 - **Reset gate:** previous-state contribution.
 - **Update gate:** blends old state and candidate.
@@ -311,15 +334,19 @@ GRU (Cho et al., 2014):
 
 > **Placeholder — figure:** GRU cell.
 
+<div class="refs"><a href="https://arxiv.org/abs/1406.1078">[4]</a> Cho et al. (2014). Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation.</div>
+
 ---
 
 ## LSTM costs and extensions
 
 - More parameters, memory and compute than a plain RNN.
 - Gates do not guarantee long-term memory.
-- **xLSTM** (Beck et al., 2024): exponential gating and parallel memory.
+- **xLSTM**<sup class="cite"><a href="https://arxiv.org/abs/2405.04517">5</a></sup>: exponential gating and parallel memory.
 
 > **Placeholder — content:** gated variants.
+
+<div class="refs"><a href="https://arxiv.org/abs/2405.04517">[5]</a> Beck et al. (2024). xLSTM: Extended Long Short-Term Memory.</div>
 
 ---
 
@@ -333,4 +360,4 @@ GRU (Cho et al., 2014):
 
 **Next:** Lecture 7 — Attention and Transformers.
 
-**Reading:** *Dive into Deep Learning* — [Recurrent Neural Networks](https://d2l.ai/chapter_recurrent-neural-networks/index.html) and [Modern Recurrent Neural Networks](https://d2l.ai/chapter_recurrent-modern/index.html); [Elman (1990)](https://doi.org/10.1207/s15516709cog1402_1); [Olah (2015)](https://colah.github.io/posts/2015-08-Understanding-LSTMs/).
+<div class="refs">Reading: <a href="https://d2l.ai/chapter_recurrent-neural-networks/index.html">Dive into Deep Learning — Recurrent Neural Networks</a>; <a href="https://d2l.ai/chapter_recurrent-modern/index.html">Modern Recurrent Neural Networks</a>.</div>
