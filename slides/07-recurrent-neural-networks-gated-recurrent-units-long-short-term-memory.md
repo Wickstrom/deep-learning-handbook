@@ -174,21 +174,37 @@ Kristoffer Wickstrøm
 - Attention for image captioning
 - Attention scoring
 - From recurrent attention to Transformers
+- New material — placeholder
 
 ---
 
-## Sequence-to-sequence models and the bottleneck
+## Sequence-to-sequence models
 
-An encoder–decoder sequence model:
+- Train an **encoder–decoder** model.<sup class="cite"><a href="https://arxiv.org/abs/1409.3215">4</a></sup>
+- The **encoder** reads the source sequence and produces a hidden state.
+- The **decoder** takes that state and generates the target sequence, one token at a time.
+- Works for translation, summarisation, dialogue and other mapping tasks.
 
-- The **encoder** compresses the source into one final hidden state.
-- The **decoder** generates the target from that state, one token at a time.
+<div class="refs"><a href="https://arxiv.org/abs/1409.3215">[4]</a> Sutskever, Vinyals &amp; Le (2014). Sequence to Sequence Learning with Neural Networks.</div>
 
-**Bottleneck:** the whole source must fit in one fixed-size vector; long sentences suffer.
+---
+
+## The bottleneck problem
+
+- The encoder compresses the entire source into one final fixed-size hidden state.
+- The decoder must reconstruct the target from that single vector.
 
 <figure>
-<img src="assets/07/seq2seq_bottleneck.svg" alt="Encoder RNN reads the source tokens and compresses them into a single bottleneck state; decoder RNN generates the target tokens from it" style="width:92%;height:auto;">
+<img src="assets/07/seq2seq_bottleneck.svg" alt="Encoder RNN reads the source tokens and compresses them into a single bottleneck state; decoder RNN generates the target tokens from it" style="width:88%;height:auto;">
 </figure>
+
+<div class="callout warn">
+<b>Problems:</b> limited capacity, gradient-starved encoder and a decoder that mostly ignores the encoder state for long sentences.
+</div>
+
+> "You can't cram the meaning of a whole sentence into a single fixed-size vector." — Ray Mooney (2014)
+
+<div class="refs"><a href="https://arxiv.org/abs/1409.3215">[4]</a> Sutskever, Vinyals &amp; Le (2014). Sequence to Sequence Learning with Neural Networks.</div>
 
 ---
 
@@ -196,40 +212,60 @@ An encoder–decoder sequence model:
 
 Attention<sup class="cite"><a href="https://arxiv.org/abs/1409.0473">1</a></sup> removes the single-vector bottleneck:
 
-- The encoder keeps a state for every source position.
-- At each decoder step, the decoder scores all encoder states and forms a weighted context vector.
+- The encoder keeps a state for **every** source position.
+- At each decoder step, the decoder scores all encoder states and forms a weighted **context vector**.
 - Attention weights give soft alignments, learned without word-alignment supervision.
 
 <figure>
-<img src="assets/07/attention_alignment.svg" alt="Encoder states for the source tokens with attention weights 0.05, 0.15 and 0.80 feeding a context vector into the decoder" style="width:64%;height:auto;">
+<img src="assets/07/attention_alignment.svg" alt="Encoder states for the source tokens with attention weights 0.05, 0.15 and 0.80 feeding a context vector into the decoder" style="width:62%;height:auto;">
 </figure>
 
 <div class="refs"><a href="https://arxiv.org/abs/1409.0473">[1]</a> Bahdanau, Cho &amp; Bengio (2015). Neural Machine Translation by Jointly Learning to Align and Translate.</div>
 
 ---
 
+## Attention equations for NMT
+
+- Encoder annotations $\mathbf{h}_j$ for source positions $j=1,\dots,T_x$.
+- Alignment score from the previous decoder state $\mathbf{s}_{i-1}$:
+
+$$e_{ij} = a(\mathbf{s}_{i-1}, \mathbf{h}_j), \qquad \alpha_{ij} = \frac{\exp(e_{ij})}{\sum_k \exp(e_{ik})}$$
+
+- Context vector and decoder update:
+
+$$\mathbf{c}_i = \sum_j \alpha_{ij}\mathbf{h}_j, \qquad \mathbf{s}_i = f(\mathbf{s}_{i-1}, \mathbf{y}_{i-1}, \mathbf{c}_i)$$
+
+- The decoder predicts the next word from $\mathbf{s}_i$, $\mathbf{y}_{i-1}$ and $\mathbf{c}_i$.
+
+<div class="refs"><a href="https://arxiv.org/abs/1409.0473">[1]</a> Bahdanau, Cho &amp; Bengio (2015). Neural Machine Translation by Jointly Learning to Align and Translate.<br><a href="https://distill.pub/2016/augmented-rnns/">[5]</a> Olah &amp; Carter (2016). Attention and Augmented Recurrent Neural Networks.</div>
+
+---
+
 ## Attention: storing and retrieving information
 
-Attention is a general lookup mechanism:
+Attention is a general lookup mechanism over stored features:
 
-- **Keys** and **values** store feature vectors.
-- A **query** scores the keys; softmax gives attention weights.
-- The output is a weighted average of the values.
+- **Store** $N$ feature vectors of length $D$ (an $N \times D$ memory).
+- A **query** scores every stored vector; softmax turns scores into weights.
+- The output is a **weighted average** of the stored features.
+- In seq2seq the stored features are encoder states; a query is the decoder state.
 
 <figure>
-<img src="assets/07/qkv_retrieval.svg" alt="Query key and value retrieval: a query scores three keys, softmax gives three attention weights, and the weighted values combine into the output" style="width:46%;height:auto;">
+<img src="assets/07/qkv_retrieval.svg" alt="Query key and value retrieval: a query scores three keys, softmax gives three attention weights, and the weighted values combine into the output" style="width:44%;height:auto;">
 </figure>
+
+<div class="refs"><a href="https://distill.pub/2016/augmented-rnns/">[5]</a> Olah &amp; Carter (2016). Attention and Augmented Recurrent Neural Networks.</div>
 
 ---
 
 ## Soft vs hard attention
 
-- **Soft attention** uses the softmax weights; differentiable and trained end-to-end.
-- **Hard attention** samples locations; cheaper but stochastic and non-differentiable.
-- Hard attention needs reinforcement or a continuous relaxation.
+- **Soft attention** uses the softmax weights over all locations: differentiable and trained end-to-end.
+- **Hard attention** samples a single location from the attention distribution: cheaper, but stochastic and non-differentiable.
+- Hard attention needs reinforcement (for example REINFORCE) or a continuous relaxation.
 
 <figure>
-<img src="assets/07/soft_hard_attention.svg" alt="Soft attention mixes all five locations with softmax weights and is differentiable; hard attention samples one location and is stochastic" style="width:72%;height:auto;">
+<img src="assets/07/soft_hard_attention.svg" alt="Soft attention mixes all five locations with softmax weights and is differentiable; hard attention samples one location and is stochastic" style="width:74%;height:auto;">
 </figure>
 
 ---
@@ -243,8 +279,22 @@ Attention is a general lookup mechanism:
 - A weighted sum gives a context vector for the next word.
 
 <figure>
-<img src="assets/07/captioning_attention.svg" alt="A three by three image feature grid with attention weights, feeding a context vector into a decoder RNN that predicts the word cat" style="width:78%;height:auto;">
+<img src="assets/07/captioning_attention.svg" alt="A three by three image feature grid with attention weights, feeding a context vector into a decoder RNN that predicts the word cat" style="width:74%;height:auto;">
 </figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/1502.03044">[2]</a> Xu et al. (2015). Show, Attend and Tell: Neural Image Caption Generation with Visual Attention.</div>
+
+---
+
+## Captioning attention: from pixels to words
+
+- A CNN produces $14 \times 14$ feature maps; flattening gives $196$ vectors $\mathbf{a}_i \in \mathbb{R}^D$ (one per image location).
+- At step $t$, the attention mechanism scores each location with the previous decoder state $\mathbf{h}_{t-1}$, for example via a learned MLP.
+- Softmax over the 196 locations gives weights $\alpha_{t,i}$; the weighted features form a context vector $\mathbf{d}_t$:
+
+$$\alpha_{t,i} = \frac{\exp(e_{t,i})}{\sum_{j=1}^{196}\exp(e_{t,j})}, \qquad \mathbf{d}_t = \sum_{i=1}^{196}\alpha_{t,i}\mathbf{a}_i$$
+
+- The decoder LSTM takes the previous word embedding and $\mathbf{d}_t$ to predict the next word; its initial state can be initialised from the image features.
 
 <div class="refs"><a href="https://arxiv.org/abs/1502.03044">[2]</a> Xu et al. (2015). Show, Attend and Tell: Neural Image Caption Generation with Visual Attention.</div>
 
@@ -252,16 +302,31 @@ Attention is a general lookup mechanism:
 
 ## Attention scoring
 
-- **Additive**<sup class="cite"><a href="https://arxiv.org/abs/1409.0473">1</a></sup>: learned compatibility function.
-- **Multiplicative** (dot-product): inner product; scaling stabilises it.<sup class="cite"><a href="https://arxiv.org/abs/1706.03762">3</a></sup>
+- **Additive** (Bahdanau): learned compatibility function.<sup class="cite"><a href="https://arxiv.org/abs/1409.0473">1</a></sup>
+
+$$e(\mathbf{s}, \mathbf{h}) = \mathbf{v}^{\top}\tanh(\mathbf{W}_s\mathbf{s} + \mathbf{W}_h\mathbf{h})$$
+
+- **Multiplicative / dot-product**: an inner product; Luong et al. compare general and dot-product scoring.<sup class="cite"><a href="https://arxiv.org/abs/1508.04025">6</a></sup>
+
+$$e(\mathbf{s}, \mathbf{h}) = \mathbf{s}^{\top}\mathbf{W}\mathbf{h}, \qquad e(\mathbf{s}, \mathbf{h}) = \frac{\mathbf{s}^{\top}\mathbf{h}}{\sqrt{d_k}}$$
+
 - **Masking** sets forbidden keys to $-\infty$ before softmax.
 - Attention weights form an alignment matrix; each row sums to 1.
 
+<div class="refs"><a href="https://arxiv.org/abs/1409.0473">[1]</a> Bahdanau, Cho &amp; Bengio (2015). Neural Machine Translation by Jointly Learning to Align and Translate.<br><a href="https://arxiv.org/abs/1508.04025">[6]</a> Luong, Pham &amp; Manning (2015). Effective Approaches to Attention-based Neural Machine Translation.</div>
+
+---
+
+## Attention weights as an alignment matrix
+
+- Rows correspond to target tokens; columns correspond to source tokens.
+- A sharp diagonal indicates a mostly monotone word alignment.
+
 <figure>
-<img src="assets/07/alignment_matrix.svg" alt="Attention weight matrix between the source tokens the cat sat on the mat and the target tokens katten satt på matten" style="width:68%;height:auto;">
+<img src="assets/07/alignment_matrix.svg" alt="Attention weight matrix between the source tokens the cat sat on the mat and the target tokens katten satt på matten" style="width:64%;height:auto;">
 </figure>
 
-<div class="refs"><a href="https://arxiv.org/abs/1409.0473">[1]</a> Bahdanau, Cho &amp; Bengio (2015). Neural Machine Translation by Jointly Learning to Align and Translate.<br><a href="https://arxiv.org/abs/1706.03762">[3]</a> Vaswani et al. (2017). Attention Is All You Need.</div>
+<div class="refs"><a href="https://arxiv.org/abs/1409.0473">[1]</a> Bahdanau, Cho &amp; Bengio (2015). Neural Machine Translation by Jointly Learning to Align and Translate.<br><a href="https://arxiv.org/abs/1502.03044">[2]</a> Xu et al. (2015). Show, Attend and Tell: Neural Image Caption Generation with Visual Attention.</div>
 
 ---
 
@@ -274,10 +339,22 @@ The Transformer<sup class="cite"><a href="https://arxiv.org/abs/1706.03762">3</a
 - Applies to text, images, audio and video.
 
 <figure>
-<img src="assets/07/recurrence_vs_self_attention.svg" alt="Recurrence processes hidden states one step at a time; self-attention connects all tokens to a shared attention layer in parallel" style="width:74%;height:auto;">
+<img src="assets/07/recurrence_vs_self_attention.svg" alt="Recurrence processes hidden states one step at a time; self-attention connects all tokens to a shared attention layer in parallel" style="width:72%;height:auto;">
 </figure>
 
 <div class="refs"><a href="https://arxiv.org/abs/1706.03762">[3]</a> Vaswani et al. (2017). Attention Is All You Need.</div>
+
+---
+
+## New material — placeholder
+
+> **Placeholder — content:** add new Lecture 7 material here.
+
+Suggested areas to slot in when ready:
+
+- Additional attention variants or recent developments.
+- Extra examples or exercises.
+- Worked derivations for attention and alignment.
 
 ---
 
@@ -288,8 +365,9 @@ The Transformer<sup class="cite"><a href="https://arxiv.org/abs/1706.03762">3</a
 - Sequence-to-sequence models compress the source into a bottleneck.
 - Attention builds a context vector from encoder states; alignment is learned.
 - The query–key–value view applies across modalities.
+- Soft attention is differentiable; hard attention samples locations.
 - The Transformer replaces recurrence with self-attention.
 
-**Next:** Lecture 8 — Transformers and Beyond: how Transformers work.
+**Next:** Lecture 8 — Transformers and Beyond.
 
 <div class="refs">Reading: <a href="https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html">Dive into Deep Learning — Attention Mechanisms and Transformers</a>.</div>

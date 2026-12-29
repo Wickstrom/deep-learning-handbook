@@ -153,9 +153,6 @@ style: |
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-<!-- _class: lead -->
-<!-- _paginate: false -->
-
 # Transformers and Beyond
 
 **FYS-3033 — Deep Learning**
@@ -170,12 +167,45 @@ Kristoffer Wickstrøm
 
 ## Lecture outline
 
-- Self-attention and multi-head attention
-- Transformer block, positional encoding and residuals
-- Encoder-only, decoder-only and encoder–decoder models
-- Training and pretraining (brief)
-- Vision Transformer (ViT) and self-supervised ViT
-- Swin, ConvNeXt and multi-modal transformers
+- Transformer timeline and architecture
+- Self-attention, scaled dot-product and multi-head attention
+- Positional encoding, encoder/decoder blocks, residuals and layer norm
+- Encoder-only, decoder-only and encoder–decoder families
+- Pretraining, instruction tuning and in-context learning
+- Vision Transformer (ViT), inductive bias and data regimes
+- Swin, ConvNeXt and self-supervised ViT
+- Multi-modal transformers
+- New material — placeholder
+
+---
+
+## Transformers: a timeline
+
+- Deep learning models make fewer assumptions about the data.
+- Hand-crafted features gave way to feature learning; modality-specific models gave way to modality-agnostic models.
+
+<figure>
+<img src="assets/08/transformer_timeline.svg" alt="Timeline from AlexNet 2012 to Transformer 2017 to Vision Transformer 2020, with shifts from hand-crafted to learned features and from modality-specific to modality-agnostic models" style="width:90%;height:auto;">
+</figure>
+
+- The Transformer was introduced for NLP in 2017<sup class="cite"><a href="https://arxiv.org/abs/1706.03762">1</a></sup> and now applies to text, images, speech, video and more.
+- AlexNet<sup class="cite"><a href="https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html">18</a></sup> marked the start of large-scale feature learning in vision.
+
+<div class="refs"><a href="https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html">[18]</a> Krizhevsky, Sutskever &amp; Hinton (2012). ImageNet Classification with Deep Convolutional Neural Networks.<br><a href="https://arxiv.org/abs/1706.03762">[1]</a> Vaswani et al. (2017). Attention Is All You Need.</div>
+
+---
+
+## The Transformer architecture
+
+- An **encoder** stack maps the source tokens to contextual representations.
+- A **decoder** stack generates the target tokens.
+- Each stack repeats $N$ identical blocks and uses positional encodings.
+
+<figure>
+<img src="assets/08/transformer_architecture.svg" alt="Transformer architecture with encoder and decoder stacks, input and output embeddings plus positional encoding, masked self-attention, cross-attention, feed-forward networks and linear softmax output" style="width:74%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/1706.03762">[1]</a> Vaswani et al. (2017). Attention Is All You Need.</div>
 
 ---
 
@@ -188,7 +218,7 @@ As in Lecture 7, attention<sup class="cite"><a href="https://arxiv.org/abs/1706.
 - Softmax weights over the keys combine the values into a weighted summary for that position.
 
 <figure>
-<img src="assets/08/self_attention_qkv.svg" alt="Each token projects to a query, key and value; the query for cat attends to all keys and combines their values into an output" style="width:80%;height:auto;">
+<img src="assets/08/self_attention_qkv.svg" alt="Each token projects to a query, key and value; the query for cat attends to all keys and combines their values into an output" style="width:74%;height:auto;">
 </figure>
 
 <div class="refs"><a href="https://arxiv.org/abs/1706.03762">[1]</a> Vaswani et al. (2017). Attention Is All You Need.</div>
@@ -197,13 +227,16 @@ As in Lecture 7, attention<sup class="cite"><a href="https://arxiv.org/abs/1706.
 
 ## Scaled dot-product attention
 
-Attention compares queries and keys with a dot product<sup class="cite"><a href="https://arxiv.org/abs/1706.03762">1</a></sup>:
-
 $$\mathrm{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \mathrm{softmax}\left(\frac{\mathbf{Q}\mathbf{K}^{\top}}{\sqrt{d_k}}\right)\mathbf{V}$$
 
+- Each query row scores all keys in one matrix multiplication.
 - Scaling by $\sqrt{d_k}$ keeps the logits stable as the head dimension grows.
 - Softmax normalises each query's scores into weights over all keys.
 - **Masking** sets forbidden scores to $-\infty$ before softmax, for example padding or future tokens.
+
+<figure>
+<img src="assets/08/scaled_dot_product_attention.svg" alt="Q times K transpose, divided by square root of d_k, optional mask, softmax, and multiplication by V to produce the output" style="width:72%;height:auto;">
+</figure>
 
 <div class="refs"><a href="https://arxiv.org/abs/1706.03762">[1]</a> Vaswani et al. (2017). Attention Is All You Need.</div>
 
@@ -218,7 +251,7 @@ $$\mathrm{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \mathrm{softmax}\left
 $$\mathrm{MultiHead}(\mathbf{X}) = [\mathrm{head}_1, \dots, \mathrm{head}_m]\mathbf{W}_O$$
 
 <figure>
-<img src="assets/08/multi_head_attention.svg" alt="Input X is split into three parallel attention heads, concatenated and projected through W_O" style="width:78%;height:auto;">
+<img src="assets/08/multi_head_attention.svg" alt="Input X is split into three parallel attention heads, concatenated and projected through W_O" style="width:74%;height:auto;">
 </figure>
 
 <div class="refs"><a href="https://arxiv.org/abs/1706.03762">[1]</a> Vaswani et al. (2017). Attention Is All You Need.</div>
@@ -234,7 +267,7 @@ Self-attention is permutation-invariant: it has no built-in sense of order.
 - They let the model distinguish positions and relative distances.
 
 <figure>
-<img src="assets/08/positional_encoding.svg" alt="Token embeddings plus positional encodings enter the Transformer encoder; a grid shows sinusoidal patterns at different frequencies and positions" style="width:78%;height:auto;">
+<img src="assets/08/positional_encoding.svg" alt="Token embeddings plus positional encodings enter the Transformer encoder; a grid shows sinusoidal patterns at different frequencies and positions" style="width:72%;height:auto;">
 </figure>
 
 <div class="refs"><a href="https://arxiv.org/abs/1706.03762">[1]</a> Vaswani et al. (2017). Attention Is All You Need.</div>
@@ -252,7 +285,7 @@ Each encoder layer combines:
 $$\mathbf{z} = \mathrm{LN}(\mathbf{x} + \mathrm{Attention}(\mathbf{x})), \quad \mathbf{y} = \mathrm{LN}(\mathbf{z} + \mathrm{FFN}(\mathbf{z}))$$
 
 <figure>
-<img src="assets/08/transformer_encoder_block.svg" alt="Transformer encoder layer: input x passes through multi-head self-attention, Add and Norm, feed-forward network and Add and Norm, with residual bypass connections around attention and feed-forward" style="width:88%;height:auto;">
+<img src="assets/08/transformer_encoder_block.svg" alt="Transformer encoder layer: input x passes through multi-head self-attention, Add and Norm, feed-forward network and Add and Norm, with residual bypass connections around attention and feed-forward" style="width:82%;height:auto;">
 </figure>
 
 <div class="refs"><a href="https://arxiv.org/abs/1706.03762">[1]</a> Vaswani et al. (2017). Attention Is All You Need.<br><a href="https://arxiv.org/abs/1607.06450">[2]</a> Ba, Kiros &amp; Hinton (2016). Layer Normalization.<br><a href="https://arxiv.org/abs/1512.03385">[3]</a> He et al. (2016). Deep Residual Learning for Image Recognition.</div>
@@ -267,7 +300,7 @@ $$\mathbf{z} = \mathrm{LN}(\mathbf{x} + \mathrm{Attention}(\mathbf{x})), \quad \
 - Decoder-only models keep masked self-attention and drop the encoder.
 
 <figure>
-<img src="assets/08/encoder_decoder_masking.svg" alt="Encoder uses bidirectional self-attention; decoder uses masked self-attention and cross-attention to encoder states" style="width:64%;height:auto;">
+<img src="assets/08/encoder_decoder_masking.svg" alt="Encoder uses bidirectional self-attention; decoder uses masked self-attention and cross-attention to encoder states" style="width:62%;height:auto;">
 </figure>
 
 <div class="refs"><a href="https://arxiv.org/abs/1706.03762">[1]</a> Vaswani et al. (2017). Attention Is All You Need.</div>
@@ -281,7 +314,7 @@ $$\mathbf{z} = \mathrm{LN}(\mathbf{x} + \mathrm{Attention}(\mathbf{x})), \quad \
 - Pre-norm blocks normalise before the sublayer; post-norm blocks normalise after it.<sup class="cite"><a href="https://arxiv.org/abs/2002.04745">4</a></sup>
 
 <figure>
-<img src="assets/08/pre_post_norm.svg" alt="Pre-norm normalises before each sublayer; post-norm normalises after adding the residual" style="width:80%;height:auto;">
+<img src="assets/08/pre_post_norm.svg" alt="Pre-norm normalises before each sublayer; post-norm normalises after adding the residual" style="width:76%;height:auto;">
 </figure>
 
 <div class="refs"><a href="https://arxiv.org/abs/1607.06450">[2]</a> Ba, Kiros &amp; Hinton (2016). Layer Normalization.<br><a href="https://arxiv.org/abs/1512.03385">[3]</a> He et al. (2016). Deep Residual Learning for Image Recognition.<br><a href="https://arxiv.org/abs/2002.04745">[4]</a> Xiong et al. (2020). On Layer Normalization in the Transformer Architecture.</div>
@@ -297,64 +330,152 @@ Three Transformer families serve different tasks:
 - **Encoder–decoder** (the original Transformer<sup class="cite"><a href="https://arxiv.org/abs/1706.03762">1</a></sup>, T5<sup class="cite"><a href="https://arxiv.org/abs/1910.10683">7</a></sup>): the encoder reads the source and the decoder generates the target.
 
 <figure>
-<img src="assets/08/attention_families.svg" alt="Encoder-only BERT uses bidirectional attention; decoder-only GPT uses causal attention; encoder-decoder T5 uses an encoder plus masked decoder" style="width:66%;height:auto;">
+<img src="assets/08/attention_families.svg" alt="Encoder-only BERT uses bidirectional attention; decoder-only GPT uses causal attention; encoder-decoder T5 uses an encoder plus masked decoder" style="width:64%;height:auto;">
 </figure>
 
 <div class="refs"><a href="https://arxiv.org/abs/1706.03762">[1]</a> Vaswani et al. (2017). Attention Is All You Need.<br><a href="https://arxiv.org/abs/1810.04805">[5]</a> Devlin et al. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding.<br><a href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf">[6]</a> Radford et al. (2018). Improving Language Understanding by Generative Pre-Training.<br><a href="https://arxiv.org/abs/1910.10683">[7]</a> Raffel et al. (2020). Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer.</div>
 
 ---
 
-## Training and pretraining (brief)
+## Pretraining objectives
 
-- **Masked language modelling**<sup class="cite"><a href="https://arxiv.org/abs/1810.04805">5</a></sup> predicts hidden tokens from context (encoder-style).
-- **Next-token prediction**<sup class="cite"><a href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf">6</a></sup> predicts the next token (decoder-style).
-- Large-scale pretraining, instruction tuning<sup class="cite"><a href="https://arxiv.org/abs/2203.02155">8</a></sup> and in-context learning<sup class="cite"><a href="https://arxiv.org/abs/2005.14165">9</a></sup> turn Transformers into general assistants.
+Transformers are pretrained on large unlabelled corpora before adaptation:
 
-> **Placeholder — content:** expand later.
+- **Masked language modelling**<sup class="cite"><a href="https://arxiv.org/abs/1810.04805">5</a></sup>: predict masked tokens from both sides, e.g. *"Time flies when you're [MASK] fun."*
+- **Next-token prediction**<sup class="cite"><a href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf">6</a></sup>: predict the next token from left context only.
+- **Next-sentence prediction** (original BERT): is sentence B the real continuation or a random alternative?
 
-<div class="refs"><a href="https://arxiv.org/abs/1810.04805">[5]</a> Devlin et al. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding.<br><a href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf">[6]</a> Radford et al. (2018). Improving Language Understanding by Generative Pre-Training.<br><a href="https://arxiv.org/abs/2203.02155">[8]</a> Ouyang et al. (2022). Training Language Models to Follow Instructions with Human Feedback.<br><a href="https://arxiv.org/abs/2005.14165">[9]</a> Brown et al. (2020). Language Models are Few-Shot Learners.</div>
+<figure>
+<img src="assets/08/pretraining_objectives.svg" alt="Three panels: masked language modelling with encoder, next-token prediction with causal decoder, and next-sentence prediction" style="width:70%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/1810.04805">[5]</a> Devlin et al. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding.<br><a href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf">[6]</a> Radford et al. (2018). Improving Language Understanding by Generative Pre-Training.</div>
 
 ---
 
-## Vision Transformer (ViT)
+## Instruction tuning
 
-A standard Transformer expects a token sequence, so an image must be converted into tokens<sup class="cite"><a href="https://arxiv.org/abs/2010.11929">10</a></sup>:
+- Pretrained language models predict text; **instruction tuning** teaches them to follow a prompt.
+- Training examples pair an **instruction** (plus optional input) with a desired **response**.
+- Fine-tuning on these pairs aligns the model's output format and behaviour with user intent.<sup class="cite"><a href="https://arxiv.org/abs/2203.02155">8</a></sup>
+- Multimodal foundation models apply the same instruction–response recipe across modalities.<sup class="cite"><a href="https://arxiv.org/abs/2309.10020">21</a></sup>
+
+<div class="callout">
+<b>Prompt template:</b> instruction + optional input → model → response.
+</div>
+
+<div class="refs"><a href="https://arxiv.org/abs/2203.02155">[8]</a> Ouyang et al. (2022). Training Language Models to Follow Instructions with Human Feedback.<br><a href="https://arxiv.org/abs/2309.10020">[21]</a> Li et al. (2023). Multimodal Foundation Models: From Specialists to General-Purpose Assistants.</div>
+
+---
+
+## In-context learning
+
+- Provide a **few-shot prompt** with examples at inference time; the model completes the pattern.
+- No weight updates are needed: the model is frozen and the context carries the task.
+
+<figure>
+<img src="assets/08/instruction_in_context.svg" alt="Left: instruction tuning fine-tunes a pretrained model on instruction-response pairs. Right: in-context learning conditions a frozen language model on a few-shot prompt" style="width:64%;height:auto;">
+</figure>
+
+- **Interpretation 1:** in-context learning behaves like few-shot learning.<sup class="cite"><a href="https://arxiv.org/abs/2005.14165">9</a></sup>
+- **Interpretation 2:** the model's loss at different token indices depends on the context; **induction heads** may implement this copying/pattern completion.<sup class="cite"><a href="https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html">19</a></sup>
+
+<div class="refs"><a href="https://arxiv.org/abs/2005.14165">[9]</a> Brown et al. (2020). Language Models are Few-Shot Learners.<br><a href="https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html">[19]</a> Olsson et al. (2022). In-context Learning and Induction Heads.<br><a href="https://arxiv.org/abs/2309.10020">[21]</a> Li et al. (2023). Multimodal Foundation Models: From Specialists to General-Purpose Assistants.</div>
+
+---
+
+## What about image data? Vision Transformer
+
+- For the past decade CNNs dominated computer vision; self-attention is the natural alternative for modelling relationships.
+- A Transformer needs a **sequence of tokens**.
+- Using one pixel as one token is too expensive.
+- **Solution:** split the image into patches; each patch becomes one token.
+
+---
+
+## Vision Transformer: token = patch
 
 - Split the image into fixed-size patches, for example $16 \times 16$ pixels.
 - Flatten each patch and project it linearly to a patch embedding.
-- Add positional embeddings and a special classification token.
-- Feed the token sequence through a Transformer encoder; use the classification token's final representation for the image-level prediction.
+- Prepend a learnable **[CLS]** token and add positional embeddings.
+- Feed the sequence through a Transformer encoder; use the [CLS] output with an MLP head for classification.
 
 <figure>
-<img src="assets/08/vit_pipeline.svg" alt="An image is split into patches, flattened with a classification token, linearly projected with position embeddings, passed through a Transformer encoder and classified" style="width:90%;height:auto;">
+<img src="assets/08/vit_pipeline.svg" alt="An image is split into patches, flattened with a classification token, linearly projected with position embeddings, passed through a Transformer encoder, and classified with an MLP head" style="width:90%;height:auto;">
 </figure>
 
 <div class="refs"><a href="https://arxiv.org/abs/2010.11929">[10]</a> Dosovitskiy et al. (2020). An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale.</div>
 
 ---
 
-## ViT: inductive bias and data regimes
+## ViT results and data scale
 
-- Self-attention is global from the first layer, so ViT models long-range relationships directly.
-- ViT<sup class="cite"><a href="https://arxiv.org/abs/2010.11929">10</a></sup> has weaker built-in vision priors than a CNN and is data-hungry.
-- On very large pretraining datasets ViT outperforms strong CNNs; on small datasets CNNs often win.
+- When trained supervised on a very large dataset (about **300M images**, JFT-300M), ViT beats strong CNN baselines.<sup class="cite"><a href="https://arxiv.org/abs/2010.11929">10</a></sup>
+- Pre-training on large datasets matters: with less data, CNNs remain competitive.
+- Transfer to downstream tasks is strong once pre-trained at scale.
 
-> **Placeholder — content:** compare training recipes, augmentation and data scale.
+<div class="callout good">
+ViT shows that a pure attention model can match or exceed convolutional networks in vision, provided it is trained on enough data.
+</div>
 
 <div class="refs"><a href="https://arxiv.org/abs/2010.11929">[10]</a> Dosovitskiy et al. (2020). An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale.</div>
+
+---
+
+## Inductive biases
+
+- **CNN:** local receptive field, weight sharing, pooling/stride → invariance to small translations; strong vision priors.
+- **RNN:** sequential state; processes one step at a time.
+- **Transformer:** global attention from the first layer; fewer vision priors, more data-hungry, good scaling properties.
+
+<figure>
+<img src="assets/08/inductive_bias.svg" alt="Comparison of CNN local receptive field and weight sharing, RNN sequential state and Transformer global attention between all tokens" style="width:88%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/2010.11929">[10]</a> Dosovitskiy et al. (2020). An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale.</div>
+
+---
+
+## Vision Transformers in different domains
+
+- **Little data:** inductive bias is beneficial.
+- The benefit of transfer learning increases with:
+  - smaller dataset size,
+  - models with less inductive bias.
+
+<figure>
+<img src="assets/08/transfer_vs_data.svg" alt="Schematic curves of CNN performance saturating with data while ViT crosses and wins in the large-data regime" style="width:72%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/2203.01825">[20]</a> Matsoukas et al. (2022). What Makes Transfer Learning Work For Medical Images: Feature Reuse &amp; Other Factors.</div>
 
 ---
 
 ## Swin and ConvNeXt
 
-- **Swin Transformer**<sup class="cite"><a href="https://arxiv.org/abs/2103.14030">11</a></sup>: attention within local shifted windows, then hierarchical patch merging to build multi-scale features.
-- **ConvNeXt**<sup class="cite"><a href="https://arxiv.org/abs/2201.03545">12</a></sup>: modernises ResNet-50 toward the Swin design and shows that modernised CNNs remain competitive.
-- CNN priors (locality, weight sharing, pooling, stride) help in low-data regimes; global attention scales better with data.
-- Transfer-learning benefit grows when data are small and the model has less inductive bias.
+- **Swin Transformer**<sup class="cite"><a href="https://arxiv.org/abs/2103.14030">11</a></sup>: attention within local shifted windows, then hierarchical patch merging for multi-scale features.
+- **ConvNeXt**<sup class="cite"><a href="https://arxiv.org/abs/2201.03545">12</a></sup>: modernises ResNet-50 toward the Swin-T design; depthwise $7\times 7$ convolution, LayerNorm, GELU and inverted bottleneck.
+- ConvNeXt outperforms Swin-T on ImageNet classification, MS-COCO detection and ADE20K segmentation.
 
 <figure>
-<img src="assets/08/swin_convnext.svg" alt="Swin Transformer uses local windows, shifted windows and hierarchical merging; ConvNeXt block uses depthwise 7 by 7 convolution, LayerNorm, 1 by 1 convolutions and GELU with a residual" style="width:88%;height:auto;">
+<img src="assets/08/swin_convnext.svg" alt="Swin Transformer uses local windows, shifted windows and hierarchical merging; ConvNeXt block uses depthwise 7 by 7 convolution, LayerNorm, 1 by 1 convolutions and GELU with a residual" style="width:86%;height:auto;">
 </figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/2103.14030">[11]</a> Liu et al. (2021). Swin Transformer: Hierarchical Vision Transformer using Shifted Windows.<br><a href="https://arxiv.org/abs/2201.03545">[12]</a> Liu et al. (2022). A ConvNet for the 2020s.</div>
+
+---
+
+## Transformers vs CNNs
+
+| Transformers | CNNs |
+|---|---|
+| Model long-range dependencies from the first layer | Limited receptive field |
+| Good scaling properties | Inherent inductive biases → convergence with less data |
+| Data-hungry | Pooling/stride bring invariance to small translations |
+
+<div class="callout">
+The design space is not zero-sum: ConvNeXt imports Transformer-style choices into CNNs, while Swin imports convolutional locality and hierarchy into Transformers.
+</div>
 
 <div class="refs"><a href="https://arxiv.org/abs/2103.14030">[11]</a> Liu et al. (2021). Swin Transformer: Hierarchical Vision Transformer using Shifted Windows.<br><a href="https://arxiv.org/abs/2201.03545">[12]</a> Liu et al. (2022). A ConvNet for the 2020s.</div>
 
@@ -362,27 +483,55 @@ A standard Transformer expects a token sequence, so an image must be converted i
 
 ## Self-supervised ViT and emergent properties
 
-- Self-supervised ViT<sup class="cite"><a href="https://arxiv.org/abs/2104.14294">14</a></sup> features can show semantic segmentation and object-focused attention without task-specific training.
-- Feature reuse differs across domains, which matters in medical imaging.
+- **MAE**<sup class="cite"><a href="https://arxiv.org/abs/2111.06377">13</a></sup>: mask most image patches and reconstruct them; no labels required.
+- **DINO**<sup class="cite"><a href="https://arxiv.org/abs/2104.14294">14</a></sup>: self-distillation between two augmented views; attention maps focus on objects.
+- Emergent properties: models can suddenly perform tasks they were not trained for, such as semantic segmentation and object-focused attention.<sup class="cite"><a href="https://arxiv.org/abs/2104.14294">14</a></sup>
 
-> **Placeholder — content:** self-supervised objectives (for example MAE<sup class="cite"><a href="https://arxiv.org/abs/2111.06377">13</a></sup> and DINO<sup class="cite"><a href="https://arxiv.org/abs/2104.14294">14</a></sup>) and emergent properties.
+<figure>
+<img src="assets/08/self_supervised_vit.svg" alt="Left: masked autoencoding hides patches and reconstructs them. Right: DINO matches two augmented views and produces attention maps" style="width:88%;height:auto;">
+</figure>
 
 <div class="refs"><a href="https://arxiv.org/abs/2111.06377">[13]</a> He et al. (2022). Masked Autoencoders Are Scalable Vision Learners.<br><a href="https://arxiv.org/abs/2104.14294">[14]</a> Caron et al. (2021). Emerging Properties in Self-Supervised Vision Transformers.</div>
 
 ---
 
-## Multi-modal transformers
+## Multi-modal foundation models
 
 - **Modality-specific encoders** process images, text, audio or video.
 - **Fusion** aligns modalities with linear projections, cross-attention or gated modules.
-- **Examples:** Flamingo<sup class="cite"><a href="https://arxiv.org/abs/2204.14198">15</a></sup> connects a vision encoder to a language model with cross-attention; Perceiver<sup class="cite"><a href="https://arxiv.org/abs/2103.03206">16</a></sup> uses a latent array and iterative cross-attention; large vision-language models<sup class="cite"><a href="https://arxiv.org/abs/2304.08485">17</a></sup> combine a vision encoder, a projection and a language model.
-- The trade-off is between modality-specific priors and joint computation that shares capacity across modalities.
+- The same Transformer backbone can serve multiple modalities and support general-purpose assistants.<sup class="cite"><a href="https://arxiv.org/abs/2309.10020">21</a></sup>
 
 <figure>
-<img src="assets/08/multimodal_transformer.svg" alt="Image, text and audio encoders feed a fusion module, which feeds a language model that produces text output" style="width:80%;height:auto;">
+<img src="assets/08/multimodal_transformer.svg" alt="Image, text and audio encoders feed a fusion module, which feeds a language model that produces text output" style="width:74%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/2309.10020">[21]</a> Li et al. (2023). Multimodal Foundation Models: From Specialists to General-Purpose Assistants.</div>
+
+---
+
+## Examples: Flamingo, Perceiver and vision-language models
+
+- **Flamingo**<sup class="cite"><a href="https://arxiv.org/abs/2204.14198">15</a></sup>: vision encoder + Perceiver Resampler; gated cross-attention inserts vision features into a frozen language model for few-shot tasks.
+- **Perceiver**<sup class="cite"><a href="https://arxiv.org/abs/2103.03206">16</a></sup>: a latent array attends iteratively to inputs, handling images, text and audio with a small latent bottleneck.
+- **Vision-language model**<sup class="cite"><a href="https://arxiv.org/abs/2304.08485">17</a></sup>: a vision encoder and projection map image tokens into a language model's embedding space.
+
+<figure>
+<img src="assets/08/multimodal_examples.svg" alt="Three panels showing Flamingo with vision encoder, Perceiver Resampler and frozen language model; Perceiver latent array with iterative cross-attention; and a vision-language model with projection and language model" style="width:60%;height:auto;">
 </figure>
 
 <div class="refs"><a href="https://arxiv.org/abs/2204.14198">[15]</a> Alayrac et al. (2022). Flamingo: a Visual Language Model for Few-Shot Learning.<br><a href="https://arxiv.org/abs/2103.03206">[16]</a> Jaegle et al. (2021). Perceiver: General Perception with Iterative Attention.<br><a href="https://arxiv.org/abs/2304.08485">[17]</a> Liu et al. (2023). Visual Instruction Tuning.</div>
+
+---
+
+## New material — placeholder
+
+> **Placeholder — content:** add new Lecture 8 material here.
+
+Suggested areas to slot in when ready:
+
+- Generative multi-modal models and additional vision-language systems.
+- Recent Transformer variants, scaling results or efficient attention.
+- Extra worked examples and exercises.
 
 ---
 
@@ -394,7 +543,7 @@ A standard Transformer expects a token sequence, so an image must be converted i
 - A Transformer block combines attention, feed-forward layers, residual connections and layer normalization; positional encodings supply order.
 - Encoder-only, decoder-only and encoder–decoder variants serve different tasks.
 - ViT turns images into patch tokens; Swin adds locality and hierarchy; ConvNeXt modernises CNNs.
-- Multi-modal Transformers connect vision and language through encoders and fusion.
+- Self-supervised ViT (MAE, DINO) learns representations without labels; multi-modal Transformers connect vision, language and audio.
 
 **Next:** Lecture 9 — Autoencoders.
 

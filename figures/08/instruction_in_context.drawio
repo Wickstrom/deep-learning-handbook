@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" version="33.0.9">
   <diagram id="instruction-in-context" name="Instruction tuning and in-context learning">
-    <mxGraphModel dx="1060" dy="400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="390" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="1060" dy="400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="420" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
@@ -20,7 +20,7 @@
         <mxCell id="lbl14" value="no weight updates" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=12;fontColor=#64748b;fontStyle=0;" vertex="1" parent="1"><mxGeometry x="620" y="262" width="280" height="22" as="geometry"/></mxCell>
         <mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=1.8;endArrow=blockThin;endFill=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="760" y="280" as="sourcePoint"/><mxPoint x="760" y="300" as="targetPoint"/></mxGeometry></mxCell>
         <mxCell id="box16" value="Output: completes the pattern" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontFamily=Helvetica;fontSize=14;fontColor=#0f172a;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="590" y="302" width="340" height="42" as="geometry"/></mxCell>
-        <mxCell id="lbl17" value="Why it works: few-shot learning or loss as a function of context (induction heads)." style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=11;fontColor=#64748b;fontStyle=0;" vertex="1" parent="1"><mxGeometry x="530" y="366" width="460" height="22" as="geometry"/></mxCell>
+        <mxCell id="lbl17" value="Why it works: few-shot learning or loss as a function of context (induction heads)." style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=12;fontColor=#64748b;fontStyle=0;" vertex="1" parent="1"><mxGeometry x="20" y="380" width="980" height="26" as="geometry"/></mxCell>
       </root>
     </mxGraphModel>
   </diagram>
