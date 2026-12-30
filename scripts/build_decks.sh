@@ -189,6 +189,8 @@ build_scaffold_deck 13/initialization "Lecture 13: Initialization, Dropout, Batc
     slides/13-initialization-dropout-batch-normalization-data-augmentation.md \
     exercises/13-initialization-dropout-batch-normalization-data-augmentation-understanding.md \
     exercises/13-initialization-dropout-batch-normalization-data-augmentation-practical.md
+mkdir -p "$STAGE/14/transfer-learning/assets/14"
+cp -R slides/assets/14/. "$STAGE/14/transfer-learning/assets/14/"
 build_scaffold_deck 14/transfer-learning "Lecture 14: Transfer Learning and Loss Surface" \
     slides/14-transfer-learning-and-loss-surface.md \
     exercises/14-transfer-learning-and-loss-surface-understanding.md \

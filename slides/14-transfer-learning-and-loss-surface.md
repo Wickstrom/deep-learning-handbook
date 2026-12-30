@@ -167,99 +167,193 @@ Kristoffer Wickstrøm
 
 ## Lecture outline
 
-- Optimization background: learning rates, preprocessing and optimizers
+- Optimization: learning rates, preprocessing and adaptive optimizers
 - Transfer learning and domain adaptation
-- Self-supervised pretraining
+- Self-supervised and vision-language pretraining
 - Loss surfaces of deep networks
 - Generalization: bounds, overfitting and implicit bias
 
 ---
 
-## Optimization: learning rate and schedules
+## Gradient descent and the learning rate
 
-The learning rate controls step size in gradient-based optimization:
+- Update along the negative gradient: $\theta \leftarrow \theta - \gamma \nabla_\theta J(\theta)$.
+- The learning rate $\gamma$ sets the step size: too large overshoots or diverges, too small is slow.
+- Steepest descent is not necessarily aimed at the minimum; curvature bends the path.
+- Anneal the learning rate over training instead of keeping it fixed.<sup class="cite"><a href="https://link.springer.com/chapter/10.1007/3-540-49430-8_2">15</a></sup>
 
-- Too large: loss oscillates or diverges.
-- Too small: training is slow and may get stuck on flat regions.
-- A good schedule often starts larger and decays over training.
+<figure>
+<img src="assets/14/gradient_descent.svg" alt="Three panels comparing gradient descent with too large, well chosen and too small learning rates" style="width:90%;height:auto;">
+</figure>
 
-Common decay strategies:
-
-- **Step decay:** reduce the learning rate by a factor every few epochs.
-- **Exponential decay:** multiply the rate by a decaying exponential over time.
-- **Multiplicative decay:** divide by a factor that grows linearly with time.
-- **Warmup** is often used in modern transformer training to avoid early instability.
-
-Always inspect training and validation loss curves; the best schedule depends on batch size, architecture and optimizer.
+<div class="refs"><a href="https://link.springer.com/chapter/10.1007/3-540-49430-8_2">[15]</a> LeCun et al. (1998). Efficient BackProp.</div>
 
 ---
 
-## Preprocessing and stochastic gradient descent
+## Learning-rate schedules
 
-Input shifting and scaling make optimization easier:
+- **Step decay:** reduce $\gamma$ by a factor (often half) every few epochs.
+- **Exponential decay:** $\gamma_t = \gamma_0 e^{-kt}$, with $\gamma_0$ and $k$ as hyperparameters.
+- **Multiplicative decay:** $\gamma_t = \gamma_0 / (1 + kt)$.
+- Warmup is often used in modern transformer training; inspect training and validation curves.
 
-- Shift inputs to have zero mean over the dataset.
-- Scale inputs to unit variance.
-- Decorrelate inputs, for example with PCA.
-- Apply the same preprocessing consistently to training, validation and test data.
+<figure>
+<img src="assets/14/learning_rate_schedules.svg" alt="Step decay drops the learning rate in steps, exponential decay falls smoothly, and multiplicative decay falls more slowly over epochs" style="width:78%;height:auto;">
+</figure>
 
-**Stochastic gradient descent**:
-
-- Datasets contain redundant examples, so the full gradient is expensive and unnecessary.
-- Mini-batch SGD estimates the gradient from a small random subset.
-- Batch gradient descent uses the full dataset; online SGD updates from one example at a time.
-- Stochasticity can help escape shallow regions and makes each update cheap.
+<div class="refs"><a href="https://link.springer.com/chapter/10.1007/3-540-49430-8_2">[15]</a> LeCun et al. (1998). Efficient BackProp.</div>
 
 ---
 
-## Momentum and adaptive optimizers
+## Preprocessing inputs
 
-**SGD with momentum** accumulates a velocity term:
+- **Shift** inputs to zero mean over the dataset.
+- **Scale** inputs to unit variance.
+- **Decorrelate** inputs, for example with PCA or whitening.
+- Apply the same training-set statistics to validation and test data.
 
-- Smooths noisy gradients and accelerates movement along consistent directions.
-- **Nesterov momentum** looks ahead at the gradient at the extrapolated position, reducing overshoot.
+<figure>
+<img src="assets/14/preprocessing.svg" alt="Scatter plots showing raw shifted and stretched inputs, zero-mean unit-variance inputs, and decorrelated inputs" style="width:90%;height:auto;">
+</figure>
 
-**Adaptive methods** adjust the learning rate per parameter:
-
-- **Adagrad**<sup class="cite"><a href="https://jmlr.org/papers/v12/duchi11a.html">2</a></sup>: accumulates squared gradients per dimension and reduces the rate for frequently changing parameters. It can suffer from “dying dimensions” as the accumulated denominator grows without bound.
-- **RMSprop:** replaces the full accumulation with a running average of recent squared gradients.
-- **Adadelta**<sup class="cite"><a href="https://arxiv.org/abs/1212.5701">3</a></sup>: removes the learning rate using accumulated update information with consistent units.
-- **Adam**<sup class="cite"><a href="https://arxiv.org/abs/1412.6980">1</a></sup>: combines momentum with adaptive scaling using exponential moving averages of gradients and squared gradients, with bias correction. It is a common default choice.
-
-<div class="refs"><a href="https://arxiv.org/abs/1412.6980">[1]</a> Kingma &amp; Ba (2015). Adam: A Method for Stochastic Optimization.<br><a href="https://jmlr.org/papers/v12/duchi11a.html">[2]</a> Duchi, Hazan &amp; Singer (2011). Adaptive Subgradient Methods for Online Learning and Stochastic Optimization.<br><a href="https://arxiv.org/abs/1212.5701">[3]</a> Zeiler (2012). ADADELTA: An Adaptive Learning Rate Method.</div>
+<div class="refs"><a href="https://link.springer.com/chapter/10.1007/3-540-49430-8_2">[15]</a> LeCun et al. (1998). Efficient BackProp.</div>
 
 ---
 
-## Second-order methods and optimizer choice
+## Stochastic gradient descent
 
-Second-order methods use curvature information, such as the Hessian:
+- Datasets are redundant: many examples produce similar gradients.
+- **Mini-batch SGD** estimates the gradient from a small random subset at each step.
+- **Batch** gradient descent uses all data per step; **online** SGD uses one example at a time.
+- Stochasticity makes updates cheap and can help escape shallow regions.
 
-- The Hessian describes local curvature and could give better step directions.
-- Computing and inverting it is impractical for networks with millions of parameters.
-- Hessian-free approximations<sup class="cite"><a href="https://www.cs.toronto.edu/~jmartens/docs/Deep_HessianFree.pdf">14</a></sup> exist, but they add complexity and cost.
+<figure>
+<img src="assets/14/sgd_vs_batch.svg" alt="Batch gradient descent takes smooth expensive steps to the minimum, while mini-batch SGD takes noisy cheap steps" style="width:86%;height:auto;">
+</figure>
 
-In practice:
+<div class="refs"><a href="https://link.springer.com/chapter/10.1007/3-540-49430-8_2">[15]</a> LeCun et al. (1998). Efficient BackProp.</div>
 
-- Adam is a strong default, especially for transformers and quickly getting a model training.
-- SGD with momentum can generalize slightly differently and remains popular in computer vision.
-- Adaptive methods can converge faster early but may not always generalize better.
-- Compare optimizers on a validation split with the same data, architecture and evaluation protocol.
+---
+
+## Second-order methods and curvature
+
+- The **Hessian** $H_f(\theta)$ describes local curvature.
+- Newton step: $\theta \leftarrow \theta - [H_f(\theta)]^{-1}\nabla f(\theta)$.
+- Computing and inverting the Hessian is impractical for millions of parameters.
+- **Hessian-free** approximations exist but add complexity and cost.<sup class="cite"><a href="https://www.cs.toronto.edu/~jmartens/docs/Deep_HessianFree.pdf">14</a></sup>
+
+<figure>
+<img src="assets/14/second_order_curvature.svg" alt="A gradient step crosses the steep walls of an elongated valley while a Newton step moves toward the minimum using curvature" style="width:82%;height:auto;">
+</figure>
 
 <div class="refs"><a href="https://www.cs.toronto.edu/~jmartens/docs/Deep_HessianFree.pdf">[14]</a> Martens (2010). Deep Learning via Hessian-free Optimization.</div>
 
 ---
 
+## Momentum and Nesterov acceleration
+
+- **Momentum** accumulates a velocity: $v_t = \mu v_{t-1} + g_t$, then steps along $v_t$.<sup class="cite"><a href="https://proceedings.mlr.press/v28/sutskever13.html">17</a></sup>
+- Smooths noisy mini-batch gradients and accelerates movement along consistent directions.
+- **Nesterov momentum** evaluates the gradient at a look-ahead point, reducing overshoot.
+
+<figure>
+<img src="assets/14/momentum.svg" alt="Plain SGD zig-zags across a valley while momentum and Nesterov follow a smoother path with velocity and look-ahead arrows" style="width:86%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://proceedings.mlr.press/v28/sutskever13.html">[17]</a> Sutskever et al. (2013). On the Importance of Initialization and Momentum in Deep Learning.</div>
+
+---
+
+## Adaptive learning rates
+
+- **Adagrad** adapts the rate per dimension by accumulating squared gradients; it can suffer from dying dimensions.<sup class="cite"><a href="https://jmlr.org/papers/v12/duchi11a.html">2</a></sup>
+- **RMSprop** uses a running average of recent squared gradients instead of all history.<sup class="cite"><a href="https://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf">16</a></sup>
+- **Adadelta** tracks gradients and updates to remove the learning rate, matching the units of $\theta$.<sup class="cite"><a href="https://arxiv.org/abs/1212.5701">3</a></sup>
+
+<figure>
+<img src="assets/14/adaptive_optimizers.svg" alt="Cards comparing Adagrad, RMSprop and Adadelta with update rules, memory behaviour and trade-offs" style="width:92%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://jmlr.org/papers/v12/duchi11a.html">[2]</a> Duchi, Hazan &amp; Singer (2011). Adaptive Subgradient Methods for Online Learning and Stochastic Optimization. &middot; <a href="https://arxiv.org/abs/1212.5701">[3]</a> Zeiler (2012). ADADELTA: An Adaptive Learning Rate Method. &middot; <a href="https://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf">[16]</a> Tieleman &amp; Hinton (2012). RMSprop.</div>
+
+---
+
+<!-- _class: compact -->
+
+## Adam: adaptive moment estimation
+
+- Keeps exponential moving averages of the gradient $m_t$ and squared gradient $v_t$.<sup class="cite"><a href="https://arxiv.org/abs/1412.6980">1</a></sup>
+- Bias correction: $\hat m_t = m_t / (1-\beta_1^t)$ and $\hat v_t = v_t / (1-\beta_2^t)$.
+- Update: $\theta_{t+1} = \theta_t - \eta \, \hat m_t / (\sqrt{\hat v_t} + \epsilon)$.
+- Combines momentum with per-parameter scaling; a common default optimizer.
+
+<figure>
+<img src="assets/14/adam_flow.svg" alt="Adam flow from gradient to first and second moments, bias correction and the final parameter update" style="width:86%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/1412.6980">[1]</a> Kingma &amp; Ba (2015). Adam: A Method for Stochastic Optimization.</div>
+
+---
+
+<!-- _class: compact -->
+
+## Comparing optimizer dynamics
+
+- SGD zig-zags slowly across ill-conditioned valleys; momentum smooths progress.<sup class="cite"><a href="https://proceedings.mlr.press/v28/sutskever13.html">17</a></sup>
+- Adaptive methods rescale updates per direction; trajectories depend on the problem geometry.
+- Compare optimizers on a validation split with the same data, architecture and evaluation protocol.
+- Several optimizers are used in practice; adaptive rates are beneficial and Adam is a common default.<sup class="cite"><a href="https://arxiv.org/abs/1412.6980">1</a></sup>
+
+<figure>
+<img src="assets/14/optimizer_paths.svg" alt="Schematic optimizer trajectories for SGD, momentum, Adagrad and Adam on the same loss contours" style="width:84%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/1412.6980">[1]</a> Kingma &amp; Ba (2015). Adam: A Method for Stochastic Optimization. &middot; <a href="https://proceedings.mlr.press/v28/sutskever13.html">[17]</a> Sutskever et al. (2013). On the Importance of Initialization and Momentum in Deep Learning.</div>
+
+---
+
 ## Transfer learning basics
 
-Transfer learning reuses representations learned on a large source dataset for a new target task:
+- Reuse representations learned on a large **source** task for a new **target** task.
+- **Medium target dataset:** initialise from pretrained weights and fine-tune.<sup class="cite"><a href="https://arxiv.org/abs/1411.1792">20</a></sup>
+- **Small target dataset:** freeze the feature extractor and train a new classifier head.
+- Early layers learn generic features that transfer well; later layers are more task-specific.
 
-- **Medium target dataset:** initialize a pretrained network and fine-tune its weights on the target data.
-- **Small target dataset:** freeze the pretrained feature extractor and train a new classifier head on top.
-- **Intermediate:** unfreeze only later layers, or use smaller learning rates for pretrained layers.
-- **Layer choice:** early layers learn generic features (edges, textures) that transfer well; later layers are more task-specific and may need fine-tuning.
-- **Domain shift:** when the target distribution differs from the source, performance can drop; domain adaptation methods try to align representations.
+<figure>
+<img src="assets/14/transfer_learning.svg" alt="A large labelled source dataset trains a network whose weights are transferred to an adapted network for a smaller target dataset" style="width:88%;height:auto;">
+</figure>
 
-Pretraining is especially useful when labels are scarce but unlabelled data or related labelled data is available.
+<div class="refs"><a href="https://arxiv.org/abs/1411.1792">[20]</a> Yosinski et al. (2014). How Transferable Are Features in Deep Neural Networks?</div>
+
+---
+
+## Fine-tuning versus feature extraction
+
+- Full **fine-tuning** updates all pretrained layers, often with a smaller learning rate.
+- **Feature extraction** freezes the encoder and trains only the new head.
+- Intermediate options: unfreeze only later layers or use layer-wise learning rates.
+- The benefit of pretraining is largest when the target dataset is small.
+
+<figure>
+<img src="assets/14/finetune_vs_freeze.svg" alt="Top row shows a pretrained network fine-tuned with a new head; bottom row shows a frozen encoder with only a new classifier head trained" style="width:88%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/1411.1792">[20]</a> Yosinski et al. (2014). How Transferable Are Features in Deep Neural Networks?</div>
+
+---
+
+## Domain shift and domain adaptation
+
+- A source-trained classifier degrades when the target distribution differs from the source.<sup class="cite"><a href="https://arxiv.org/abs/1702.05464">7</a></sup>
+- **ADDA** initialises a target encoder from the source encoder and aligns features adversarially.
+- A discriminator distinguishes source from target features; the target encoder learns to fool it.
+- The source encoder and classifier remain fixed, preserving source semantics.
+
+<figure>
+<img src="assets/14/domain_adaptation.svg" alt="Left shows a source decision boundary failing on shifted target data; right shows ADDA with a frozen source encoder, target encoder and adversarial discriminator" style="width:88%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/1702.05464">[7]</a> Tzeng et al. (2017). Adversarial Discriminative Domain Adaptation.</div>
 
 ---
 
@@ -276,43 +370,231 @@ Examples from the exercises and course projects:
 
 ---
 
-## Loss surfaces
+## Self-supervised pretraining
 
-Deep networks are highly non-convex, with many local minima and saddle points. Why does gradient descent still find good solutions?
+- Labels are expensive; unlabelled images, text and audio are abundant.
+- Define a **pretext task** and generate supervisions from the data itself.
+- Contrast, reconstruct or cluster to learn transferable representations.<sup class="cite"><a href="https://arxiv.org/abs/2002.05709">8</a></sup>
+- Adapt with a linear probe on frozen features or fine-tune the whole encoder.<sup class="cite"><a href="https://arxiv.org/abs/2104.14294">6</a></sup>
 
-Intuition from high-dimensional landscapes:
+<figure>
+<img src="assets/14/ssl_pretraining.svg" alt="Unlabelled data goes through a pretext task to train an encoder, which is then adapted with a linear probe or fine-tuning using a few labels" style="width:86%;height:auto;">
+</figure>
 
-- In low dimensions, local minima look dangerous; in very high dimensions, most critical points are saddle points or flat valleys.
-- Many local minima are close in loss value to the global minimum, so reaching a good one is sufficient.
-- Over-parameterization creates many paths and smooths the landscape.
-- Visualizations<sup class="cite"><a href="https://arxiv.org/abs/1712.09913">11</a></sup> show that skip connections smooth the loss surface and make optimization easier.
-- Wider layers and appropriate batch sizes also affect sharpness and trainability.
-- The optimizer itself can carry an implicit bias toward particular solutions.
-
-<div class="refs"><a href="https://arxiv.org/abs/1712.09913">[11]</a> Li et al. (2018). Visualizing the Loss Landscape of Neural Nets.</div>
-
-The question of why gradient descent generalizes is still an active research area, not a solved theorem.
+<div class="refs"><a href="https://arxiv.org/abs/2002.05709">[8]</a> Chen et al. (2020). A Simple Framework for Contrastive Learning of Visual Representations. &middot; <a href="https://arxiv.org/abs/2104.14294">[6]</a> Caron et al. (2021). Emerging Properties in Self-Supervised Vision Transformers.</div>
 
 ---
 
-## Generalization
+## Contrastive representation learning
 
-The goal is to minimize **expected risk** on unseen data, not just training error:
+- An anchor and its augmented views form **positives**; other examples in the batch are **negatives**.
+- Pull positives together and push negatives apart on the embedding sphere.
+- **InfoNCE / NT-Xent** contrasts cosine similarities with a temperature.<sup class="cite"><a href="https://arxiv.org/abs/1807.03748">23</a></sup><sup class="cite"><a href="https://arxiv.org/abs/2002.05709">8</a></sup>
+- The objective trades off **alignment** (similar positives) and **uniformity** (spread embeddings).<sup class="cite"><a href="https://arxiv.org/abs/2005.10242">22</a></sup>
 
+<figure>
+<img src="assets/14/contrastive_learning.svg" alt="Left shows an anchor with two augmented positive views and other images as negatives; right shows a batch similarity matrix with a positive diagonal" style="width:84%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/2002.05709">[8]</a> Chen et al. (2020). A Simple Framework for Contrastive Learning of Visual Representations. &middot; <a href="https://arxiv.org/abs/2005.10242">[22]</a> Wang &amp; Isola (2020). Understanding Contrastive Representation Learning through Alignment and Uniformity on the Hypersphere. &middot; <a href="https://arxiv.org/abs/1807.03748">[23]</a> van den Oord, Li &amp; Vinyals (2018). Representation Learning with Contrastive Predictive Coding.</div>
+
+---
+
+## SimCLR, SimSiam and DeepCluster
+
+- **SimCLR:** two augmentations of an image are positives; other batch images are negatives; projection head and NT-Xent loss.<sup class="cite"><a href="https://arxiv.org/abs/2002.05709">8</a></sup>
+- **SimSiam:** shared encoder and predictor with a stop-gradient on one branch, no negatives needed.<sup class="cite"><a href="https://arxiv.org/abs/2011.10566">9</a></sup>
+- **DeepCluster:** k-means on features creates pseudo-labels; train, re-cluster and iterate.<sup class="cite"><a href="https://arxiv.org/abs/1805.00942">10</a></sup>
+
+<figure>
+<img src="assets/14/ssl_methods.svg" alt="Cards illustrating SimCLR, SimSiam and DeepCluster pipelines and their key mechanisms" style="width:88%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/2002.05709">[8]</a> Chen et al. (2020). A Simple Framework for Contrastive Learning of Visual Representations. &middot; <a href="https://arxiv.org/abs/2011.10566">[9]</a> Chen &amp; He (2021). Exploring Simple Siamese Representation Learning. &middot; <a href="https://arxiv.org/abs/1805.00942">[10]</a> Caron et al. (2018). Deep Clustering for Unsupervised Learning of Visual Features.</div>
+
+---
+
+## CLIP: language supervision at scale
+
+- Contrastive pretraining on hundreds of millions of image-text pairs collected from the web.<sup class="cite"><a href="https://arxiv.org/abs/2103.00020">21</a></sup>
+- Image and text encoders map into a shared embedding space; an $N \times N$ cosine-similarity matrix couples a batch.
+- Diagonal pairs are positives; off-diagonal pairs are negatives.
+- **Zero-shot classification:** encode class prompts such as "a photo of a {class}" and pick the closest.
+
+<figure>
+<img src="assets/14/clip_pretraining.svg" alt="CLIP trains image and text encoders contrastively with a diagonal-positive similarity matrix, then classifies zero-shot by comparing an image with class prompts" style="width:86%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/2103.00020">[21]</a> Radford et al. (2021). Learning Transferable Visual Models from Natural Language Supervision.</div>
+
+---
+
+<!-- _class: compact -->
+
+## Vision-language models and the modality gap
+
+<div class="cols">
+<div>
+
+**What is observed**
+
+- Image and text embeddings occupy separate regions of the joint space.
+- The **modality gap** exists with random initialisation and after contrastive pretraining.<sup class="cite"><a href="https://arxiv.org/abs/2203.02053">27</a></sup>
+- Deep embeddings concentrate in a narrow **cone**, and contrastive learning preserves the gap.
+
+</div>
+<div>
+
+**Why it matters**
+
+- Captions are sparse and focus on salient objects, producing an **object bias**.
+- Alignment is difficult, so the loss concentrates on uniformity, which can enforce separation.<sup class="cite"><a href="https://arxiv.org/abs/2005.10242">22</a></sup>
+- Information imbalance is proposed as a common cause; the effect of the gap on accuracy is still unclear.
+
+</div>
+</div>
+
+<div class="refs"><a href="https://arxiv.org/abs/2203.02053">[27]</a> Liang et al. (2022). Mind the Gap: Understanding the Modality Gap in Multi-modal Contrastive Representation Learning. &middot; <a href="https://arxiv.org/abs/2005.10242">[22]</a> Wang &amp; Isola (2020). Understanding Contrastive Representation Learning through Alignment and Uniformity on the Hypersphere.</div>
+
+---
+
+## Loss surfaces: why do deep networks still work?
+
+- Deep networks are highly non-convex; the number of local minima grows with the number of parameters.
+- In very high dimensions, most critical points are saddle points or flat valleys.
+- Many local minima lie close in loss to the global minimum, so finding a good one is sufficient.<sup class="cite"><a href="https://proceedings.mlr.press/v38/choromanska15.html">18</a></sup>
+- Empirical probes find smooth, nearly convex paths between solutions.<sup class="cite"><a href="https://arxiv.org/abs/1412.6544">19</a></sup>
+
+<figure>
+<img src="assets/14/loss_landscape_intuition.svg" alt="Left shows a wavy one-dimensional loss landscape with many minima; right sketches high-dimensional critical points as predominantly saddle points or local minima near the global minimum" style="width:82%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://proceedings.mlr.press/v38/choromanska15.html">[18]</a> Choromanska et al. (2015). The Loss Surfaces of Multilayer Networks. &middot; <a href="https://arxiv.org/abs/1412.6544">[19]</a> Goodfellow, Vinyals &amp; Saxe (2015). Qualitatively Characterizing Neural Network Optimization Problems.</div>
+
+---
+
+## Skip connections smooth the landscape
+
+- Plain deep networks can produce sharp, chaotic landscapes that are hard to optimise.
+- **Residual connections** make the landscape smoother and easier to traverse.<sup class="cite"><a href="https://arxiv.org/abs/1512.03385">4</a></sup>
+- Controlled visualisations with filter normalisation show this effect clearly.<sup class="cite"><a href="https://arxiv.org/abs/1712.09913">11</a></sup>
+
+<figure>
+<img src="assets/14/skip_connections_loss.svg" alt="A plain deep network has a sharp chaotic loss landscape while a network with skip connections has a smooth bowl-like landscape" style="width:86%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/1512.03385">[4]</a> He et al. (2016). Deep Residual Learning for Image Recognition. &middot; <a href="https://arxiv.org/abs/1712.09913">[11]</a> Li et al. (2018). Visualizing the Loss Landscape of Neural Nets.</div>
+
+---
+
+## Width, batch size and the landscape
+
+- Wider layers give smoother loss landscapes and often better test error.<sup class="cite"><a href="https://arxiv.org/abs/1712.09913">11</a></sup>
+- Larger batch sizes change the shape and sharpness of the landscape.
+- Filter-normalised visualisations compare networks under the same parameter scaling.
+- Architecture choices shape both optimisation and generalisation.
+
+<figure>
+<img src="assets/14/width_batch_loss.svg" alt="Narrow layers have rougher landscapes than wider layers, and the same network has a different landscape shape at batch size 128 and 8192" style="width:88%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/1712.09913">[11]</a> Li et al. (2018). Visualizing the Loss Landscape of Neural Nets.</div>
+
+---
+
+## Generalisation and overfitting
+
+- The goal is to minimise **expected risk** on unseen data, not training error.<sup class="cite"><a href="https://arxiv.org/abs/1710.05468">13</a></sup>
 - **Overfitting:** training error keeps falling while validation error rises.
-- **Underfitting:** both training and validation error are high.
-- The train–validation gap measures overfitting, but the test set must remain untouched until final evaluation.
+- **Underfitting:** both training and validation error stay high.
+- Early stopping and regularisation trade capacity for generalisation; keep the test set untouched until final evaluation.
 
-Classical generalization theory:
+<figure>
+<img src="assets/14/overfitting_curve.svg" alt="Training error keeps falling while validation error starts rising after the early stopping point" style="width:62%;height:auto;">
+</figure>
 
-- **VC dimension** measures the capacity of a hypothesis class by the largest set of points it can shatter.
-- Classical bounds combine training error, hypothesis complexity and the size of the training set.
-- Shattering: a hypothesis class shatters a set of points if it can realize every possible labelling of those points. Linear classifiers in two dimensions have VC dimension 3.
-- These bounds are loose for deep networks: networks can fit random labels<sup class="cite"><a href="https://arxiv.org/abs/1611.03530">12</a></sup>, yet generalize well on real data.
+<div class="refs"><a href="https://arxiv.org/abs/1710.05468">[13]</a> Kawaguchi, Kaelbling &amp; Bengio (2022). Generalization in Deep Learning.</div>
 
-Tighter validation-based bounds and implicit-bias analyses<sup class="cite"><a href="https://arxiv.org/abs/1710.05468">13</a></sup> try to explain this gap; understanding deep generalization remains open.
+---
 
-<div class="refs"><a href="https://arxiv.org/abs/1611.03530">[12]</a> Zhang et al. (2017). Understanding Deep Learning Requires Rethinking Generalization.<br><a href="https://arxiv.org/abs/1710.05468">[13]</a> Kawaguchi, Kaelbling &amp; Bengio (2022). Generalization in Deep Learning.</div>
+## VC dimension and shattering
+
+- A hypothesis class **shatters** $n$ points if it can realise all $2^n$ possible labellings.
+- The **VC dimension** is the largest $n$ that can be shattered.
+- Linear classifiers in two dimensions can shatter three points but not four: VC dimension $d+1 = 3$.
+- VC dimension measures the expressive power, or capacity, of a hypothesis class.<sup class="cite"><a href="https://arxiv.org/abs/1710.05468">13</a></sup>
+
+<figure>
+<img src="assets/14/shattering.svg" alt="Eight panels show all possible two-class labellings of three points separated by linear boundaries" style="width:82%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/1710.05468">[13]</a> Kawaguchi, Kaelbling &amp; Bengio (2022). Generalization in Deep Learning.</div>
+
+---
+
+## Traditional generalisation bounds
+
+- Test error $\le$ training error $+$ model complexity $+$ finite-sample confidence.
+- Higher capacity lowers training error but increases the complexity term.
+- More data shrinks the confidence term.
+- For deep networks these bounds are loose: capacity is enormous and training error is zero.<sup class="cite"><a href="https://arxiv.org/abs/1611.03530">12</a></sup>
+
+<figure>
+<img src="assets/14/generalization_bound.svg" alt="A generalisation bound splits test error into training error, model complexity and a finite-sample confidence term" style="width:86%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/1611.03530">[12]</a> Zhang et al. (2017). Understanding Deep Learning Requires Rethinking Generalization.</div>
+
+---
+
+## Random labels break classical explanations
+
+- Zhang et al. trained CIFAR-10 networks on **random labels**.<sup class="cite"><a href="https://arxiv.org/abs/1611.03530">12</a></sup>
+- The network reaches near-zero training error on random labels, yet still generalises on true labels.
+- Explicit regularisation cannot explain this behaviour.
+- Memorisation capacity is not the whole story: generalisation needs rethinking.
+
+<figure>
+<img src="assets/14/random_labels.svg" alt="With true labels training error is near zero and test error around ten percent; with random labels training error is still near zero while test error rises to around ninety percent" style="width:86%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/1611.03530">[12]</a> Zhang et al. (2017). Understanding Deep Learning Requires Rethinking Generalization.</div>
+
+---
+
+<!-- _class: compact -->
+
+## Tighter bounds via a validation set
+
+- With validation error $R_{\mathrm{val}}[f]$ and validation size $m_{\mathrm{val}}$, Kawaguchi et al. bound the test error:<sup class="cite"><a href="https://arxiv.org/abs/1710.05468">13</a></sup>
+
+$$R[f] \le R_{\mathrm{val}}[f] + \frac{2C\ln(|\mathcal{F}_{\mathrm{val}}|/\delta)}{3m_{\mathrm{val}}} + \sqrt{\frac{2\gamma^2\ln(|\mathcal{F}_{\mathrm{val}}|/\delta)}{m_{\mathrm{val}}}}$$
+
+- $C$ and $\gamma$ measure model quality (worst case $1$); smaller values give a tighter bound.
+- Example: $m_{\mathrm{val}}=10{,}000$, $\delta=0.1$, $|\mathcal{F}_{\mathrm{val}}|=10^9$, $C=\gamma=1$; setting $\gamma=0.05$ tightens it.
+
+<figure>
+<img src="assets/14/validation_bound.svg" alt="A validation-based bound adds a model-quality term and a confidence term to validation error, with the MNIST and CIFAR-10 example values" style="width:78%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://arxiv.org/abs/1710.05468">[13]</a> Kawaguchi, Kaelbling &amp; Bengio (2022). Generalization in Deep Learning.</div>
+
+---
+
+<!-- _class: compact -->
+
+## What about the optimizer?
+
+- Gradient descent itself has an **implicit bias**: on separable data it converges to the max-margin SVM solution.<sup class="cite"><a href="https://jmlr.org/papers/v19/18-188.html">24</a></sup>
+- But real settings are more complicated; gradient-free search can also generalise in over-parameterised settings.<sup class="cite"><a href="https://arxiv.org/abs/2202.01368">25</a></sup>
+- Architecture and activation functions shape function complexity: random networks are not random functions.<sup class="cite"><a href="https://arxiv.org/abs/2403.02241">26</a></sup>
+- Understanding generalisation in deep learning remains an active research area.
+
+<figure>
+<img src="assets/14/generalization_debate.svg" alt="Three cards summarising optimizer bias, loss landscape and architecture or activation bias as explanations for generalisation" style="width:86%;height:auto;">
+</figure>
+
+<div class="refs"><a href="https://jmlr.org/papers/v19/18-188.html">[24]</a> Soudry et al. (2018). The Implicit Bias of Gradient Descent on Separable Data. &middot; <a href="https://arxiv.org/abs/2202.01368">[25]</a> Chiang et al. (2023). Loss Landscapes Are All You Need. &middot; <a href="https://arxiv.org/abs/2403.02241">[26]</a> Teney et al. (2024). Neural Redshift: Random Networks Are Not Random Functions.</div>
 
 ---
 
@@ -320,10 +602,11 @@ Tighter validation-based bounds and implicit-bias analyses<sup class="cite"><a h
 
 **Key takeaways**
 
-- Learning rate schedules, input preprocessing, momentum and adaptive optimizers determine how effectively gradient descent trains deep networks.
+- Learning-rate schedules, input preprocessing, momentum and adaptive optimizers determine how effectively gradient descent trains deep networks.
 - Transfer learning reuses pretrained representations through fine-tuning or feature extraction; domain adaptation addresses distribution shift.
-- Deep loss surfaces are non-convex but high-dimensional and often dominated by saddle points and flat regions; skip connections and width smooth optimization.
-- Generalization is about expected risk, not training error; VC-style bounds are loose for deep networks and validation-based or implicit-bias views remain active research.
+- Self-supervised and vision-language pretraining learn transferable representations without manual labels; contrastive objectives align views and can leave a modality gap.
+- Deep loss surfaces are non-convex but high-dimensional and dominated by saddle points and flat regions; skip connections and width smooth optimization.
+- Generalisation is about expected risk, not training error; VC-style bounds are loose, validation-based bounds are tighter, and implicit-bias explanations remain an active research area.
 
 **Next:** Lecture 15 — Repetition and exam preparation.
 
