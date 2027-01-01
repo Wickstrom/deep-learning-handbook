@@ -92,6 +92,25 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ---
 
-## To be filled in
+## Practical 1 — Transformer news classifier from scratch
 
-No practical exercises yet.
+Train a Transformer model on the news classification dataset.
+
+**Dataset:** 120,000 short news texts with labels (world, sports, business, technology) and 7,600 unlabeled short news texts.
+
+**Tasks:**
+
+1. Create your own validation split from the labeled training data: 80% training and 20% validation.
+2. Train a Transformer/BERT-style model from scratch on the labeled training data.
+3. Do not use pretrained weights or fine-tuning; prebuilt model components from HuggingFace or similar libraries are allowed.
+4. Plot the training loss and validation accuracy curves and discuss your results.
+
+---
+
+## Note — Scope of the exercise
+
+<div class="callout">
+
+The exercise bank has no separate practical for implementing attention weights, sequence-to-sequence translation or attention for image captioning. The Transformer news-classification practical is continued in Lecture 8.
+
+</div>

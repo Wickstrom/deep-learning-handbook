@@ -92,7 +92,55 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ---
 
+## Practical 1 — Fine-tune a pretrained BERT classifier
 
-## To be filled in
+**Tasks:**
 
-No practical exercises yet.
+1. Redo the news classification training from Lecture 7 using pretrained BERT weights available through HuggingFace.
+2. Use the same 80/20 training/validation split.
+3. Compare the training loss and validation accuracy with the model trained from scratch.
+4. What do you observe?
+
+---
+
+## Practical 1 — Layer representations and fewer layers
+
+**Tasks:**
+
+5. Extract representations from the last, second-to-last, third-to-last and fourth-to-last layer of the fine-tuned Transformer. Apply dimensionality reduction and plot a 2D visualization for each layer. What do you observe?
+6. Train a smaller version of the model with fewer layers.
+7. Compare training and validation accuracy, and computational efficiency (e.g. training time or inference speed) with the original model.
+8. Discuss the trade-offs between model size and performance.
+
+---
+
+## Practical 2 — ResNet50 on CT images from scratch
+
+**Dataset:** 1,000 labeled CT images ($1\times512\times512$) with three classes: background, liver and tumor. 156 validation images with pixelwise labels and 154 unlabeled test images. Clip pixel values to $[-300, 200]$.
+
+**Tasks:**
+
+1. Train a ResNet50 for 3-class classification using the training data and no pretrained weights.
+2. Plot the training loss together with overall and classwise accuracy on the validation images.
+3. Convert pixelwise labels to imagewise labels: assign a class if any pixel in the image belongs to that class; if an image contains both liver and tumor pixels, label it as tumor.
+
+---
+
+## Practical 2 — Transfer from DINO-pretrained ResNet50
+
+**Tasks:**
+
+4. Repeat the training using DINO-pretrained ResNet50 weights from `https://github.com/facebookresearch/dino`.
+5. The pretrained weights expect 3-channel images. Stack the grayscale CT images channelwise to create pseudo-RGB inputs.
+6. Compare the training loss and validation accuracy with the model trained from scratch.
+7. What do you observe?
+
+---
+
+## Note — Scope of the exercise
+
+<div class="callout">
+
+The news and CT exercises in the bank also contain uncertainty and explainability parts. Those topics belong to Lectures 5 and 13 and are not repeated here. The bank has no separate practical on instruction tuning, in-context learning or vision-language models.
+
+</div>

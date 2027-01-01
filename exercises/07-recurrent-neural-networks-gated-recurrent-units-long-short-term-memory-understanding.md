@@ -92,6 +92,39 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ---
 
-## To be filled in
+## Problem 1 — The sequence-to-sequence bottleneck
 
-No understanding exercises yet.
+**Given:** an encoder–decoder recurrent network for neural machine translation. The encoder reads the source sequence and compresses it into a final fixed-size hidden state; the decoder generates the target sequence from that state.
+
+**Task:**
+
+1. Describe the encoder–decoder setup and the role of the final encoder state.
+2. Explain why this fixed-size bottleneck is a problem, especially for long sentences.
+3. Explain how attention changes the decoder's access to the source sequence.
+
+---
+
+## Problem 2 — Attention for neural machine translation
+
+Encoder annotations are $\mathbf{h}_j$ for source positions $j=1,\dots,T_x$. With previous decoder state $\mathbf{s}_{i-1}$:
+
+$$e_{ij}=a(\mathbf{s}_{i-1},\mathbf{h}_j),\qquad
+\alpha_{ij}=\frac{\exp(e_{ij})}{\sum_k \exp(e_{ik})},\qquad
+\mathbf{c}_i=\sum_j \alpha_{ij}\mathbf{h}_j.$$
+
+**Task:**
+
+1. Explain how the decoder looks back at all encoder states.
+2. Explain how the attention weights are computed and used to form the weighted context vector.
+3. Explain how the attention weights give soft alignments between source and target positions, learned without word-alignment supervision.
+
+---
+
+## Problem 3 — Why a Transformer for news classification?
+
+**Given:** a dataset of 120,000 labeled short news texts in four classes (world, sports, business, technology) and 7,600 unlabeled short news texts.
+
+**Task:** You decide that a Transformer model like BERT could be a good starting point. Briefly explain why.
+
+- Do not use pretrained weights or fine-tuning in this problem.
+- Prebuilt models from libraries such as HuggingFace are allowed.

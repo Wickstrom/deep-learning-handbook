@@ -92,6 +92,53 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ---
 
-## To be filled in
+## Practical 1 — LSTM layer: forward pass
 
-No practical exercises yet.
+Implement the forward pass for **one time step** of an LSTM layer in NumPy. For input $\mathbf{x}_t$, previous hidden state $\mathbf{h}_{t-1}$ and previous cell state $\mathbf{c}_{t-1}$:
+
+$$\begin{aligned}
+\mathbf{f}_t &= \sigma(\mathbf{W}_f[\mathbf{h}_{t-1},\mathbf{x}_t] + \mathbf{b}_f) &
+\mathbf{i}_t &= \sigma(\mathbf{W}_i[\mathbf{h}_{t-1},\mathbf{x}_t] + \mathbf{b}_i) \\
+\mathbf{o}_t &= \sigma(\mathbf{W}_o[\mathbf{h}_{t-1},\mathbf{x}_t] + \mathbf{b}_o) &
+\tilde{\mathbf{c}}_t &= \tanh(\mathbf{W}_c[\mathbf{h}_{t-1},\mathbf{x}_t] + \mathbf{b}_c) \\
+\mathbf{c}_t &= \mathbf{f}_t\odot\mathbf{c}_{t-1} + \mathbf{i}_t\odot\tilde{\mathbf{c}}_t, &
+\mathbf{h}_t &= \mathbf{o}_t\odot\tanh(\mathbf{c}_t).
+\end{aligned}$$
+
+- In the starter code, `wx`, `wh` and `b` concatenate the four gate projections; split them into the four gates.
+- A numerically stable sigmoid is provided. NumPy's `tanh` is allowed.
+- Store the activations needed for the backward pass in `cache`.
+
+---
+
+## Practical 1 — LSTM layer: backward pass
+
+**Tasks:**
+
+1. Implement the forward pass in `forward_step(x, h, c)`.
+2. Implement the backward pass for the same time step.
+3. Verify the backward pass with gradient checks. A relative error below `1e-6` indicates a correct gradient.
+4. Fix any mismatch before training the full model.
+
+<div class="callout">
+
+The exercise bank does not include a separate practical for vanilla RNNs or GRUs. This LSTM exercise and the next are the recurrent-network practicals from the bank.
+
+</div>
+
+---
+
+## Practical 2 — Character-level text generation
+
+Train the LSTM model on character-level text and generate new text.
+
+- Dataset: choose **Shakespeare quotes** (`shake`) or **tweets** (`trump`) by setting the `dataset` variable.
+- Train the LSTM on the selected text data.
+- Generate text with the trained model and include a sample of the generated text in your report.
+- Discuss the quality of the generated text and how it depends on the training data and sampling settings.
+
+<div class="callout">
+
+The LSTM starter code and text data from the old exercise are distributed with the course exercise material; they are not part of this handbook repository.
+
+</div>

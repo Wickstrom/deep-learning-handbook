@@ -127,3 +127,16 @@ $$\hat{y} = w_y h_5, \qquad \mathcal{L} = \frac{1}{2}\left(\hat{y} - y\right)^2.
    $$\frac{\partial \mathcal{L}}{\partial w_h}, \qquad \frac{\partial \mathcal{L}}{\partial w_x}, \qquad \frac{\partial \mathcal{L}}{\partial b}.$$
 
 3. Explain what problem may occur when the length of the sequence increases.
+
+---
+
+## Problem 2 — Vanishing gradients and gating
+
+**Given:** a recurrent neural network unrolled over a long sequence.
+
+**Task:**
+
+1. Describe the vanishing gradient problem for recurrent neural networks.
+2. Explain why repeated multiplication through time can make gradients vanish — and why it can also make them explode.
+3. Explain how gated recurrent networks such as LSTMs and GRUs address the vanishing gradient problem.
+4. Discuss what the gates do and why an additive path through time helps preserve information over long dependencies.

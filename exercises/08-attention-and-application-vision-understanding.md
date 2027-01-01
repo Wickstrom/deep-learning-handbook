@@ -92,6 +92,34 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ---
 
-## To be filled in
+## Problem 1 — Why a ResNet50 for CT classification?
 
-No understanding exercises yet.
+**Given:** a dataset of 1,000 labeled CT images of size $1\times512\times512$ with three classes: background (no liver pixels), liver (liver pixels present) and tumor (tumor pixels present). There are 156 validation images with pixelwise labels and 154 unlabeled test images. Pixel values are clipped between $-300$ and $200$ to increase contrast.
+
+**Task:** You decide that a ResNet50 should be a good starting point. Briefly explain why.
+
+- Do not use pretrained weights or fine-tuning in this exercise.
+- Prebuilt models from libraries such as Torchvision or HuggingFace are allowed.
+
+---
+
+## Problem 2 — Pretraining and fine-tuning BERT
+
+**Given:** you have trained a Transformer classifier on the news dataset from scratch. Pretrained BERT weights, trained on a massive text corpus, are available through HuggingFace.
+
+**Task:**
+
+1. Explain why the pretrained weights could significantly improve the classifier.
+2. Explain what fine-tuning the pretrained model on the news dataset means.
+3. What would you expect to observe compared with training from scratch?
+
+---
+
+## Problem 3 — Layer representations and model size
+
+**Given:** a trained Transformer classifier with several layers.
+
+**Task:**
+
+1. You extract representations from the last, second-to-last, third-to-last and fourth-to-last layers, apply dimensionality reduction and plot a 2D visualization for each layer. What do you expect to observe, and what would the plots tell you about the layers?
+2. Based on these findings, you consider removing several layers and training a smaller model. Discuss the trade-offs between model size, accuracy and computational efficiency.
