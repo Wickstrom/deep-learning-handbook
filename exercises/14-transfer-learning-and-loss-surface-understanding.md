@@ -111,7 +111,7 @@ where $\mathbb{1}_{[k\neq i]}$ is the indicator function, $\tau$ is a temperatur
 
 ---
 
-## Problem 2 — Decomposing NT-Xent
+## Problem 2 (cont.) — Decomposing NT-Xent
 
 **Task:** For input vectors $\mathbf{u}$, $\mathbf{v}^+$ and $\mathbf{v}^-$, where $\mathbf{v}^+$ and $\mathbf{v}^-$ are positive and negative samples with respect to $\mathbf{u}$, show that the NT-Xent loss can be written as (assuming a negative loss function)
 
@@ -151,7 +151,7 @@ $$\frac{\partial\,\text{NT-Logistic}}{\partial\mathbf{u}}
 
 ---
 
-## Problem 4 — NT-Xent versus NT-Logistic
+## Problem 4 (cont.) — NT-Xent versus NT-Logistic
 
 **Task:** Discuss the differences between using the NT-Xent loss and the NT-Logistic loss, with a particular focus on how negative samples are weighted.
 

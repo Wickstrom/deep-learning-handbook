@@ -112,7 +112,7 @@ $$\hat{y} = w_y h_5, \qquad \mathcal{L} = \frac{1}{2}\left(\hat{y} - y\right)^2.
 
 ---
 
-## Problem 1 — Gradients at time step 2
+## Problem 1 (cont.) — Gradients at time step 2
 
 **Given:** the one-neuron RNN above with a sequence of length 5.
 

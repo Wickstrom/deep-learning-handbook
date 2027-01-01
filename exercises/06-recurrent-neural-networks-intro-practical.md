@@ -105,20 +105,18 @@ $$\begin{aligned}
 \mathbf{h}_t &= \mathbf{o}_t\odot\tanh(\mathbf{c}_t).
 \end{aligned}$$
 
-- In the starter code, `wx`, `wh` and `b` concatenate the four gate projections; split them into the four gates.
+- In the starter code, the four gate projections are concatenated; split them into the four gates.
 - A numerically stable sigmoid is provided. NumPy's `tanh` is allowed.
-- Store the activations needed for the backward pass in `cache`.
+- Store the activations needed for the backward pass.
 
 ---
 
-## Practical 1 — LSTM layer: backward pass
+## Practical 1 (cont.) — LSTM layer: backward pass
 
 **Tasks:**
 
-1. Implement the forward pass in `forward_step(x, h, c)`.
+1. Implement the forward pass for a single time step of the LSTM layer.
 2. Implement the backward pass for the same time step.
-3. Verify the backward pass with gradient checks. A relative error below `1e-6` indicates a correct gradient.
-4. Fix any mismatch before training the full model.
 
 <div class="callout">
 
@@ -132,7 +130,7 @@ The exercise bank does not include a separate practical for vanilla RNNs or GRUs
 
 Train the LSTM model on character-level text and generate new text.
 
-- Dataset: choose **Shakespeare quotes** (`shake`) or **tweets** (`trump`) by setting the `dataset` variable.
+- Dataset: choose **Shakespeare quotes** or **tweets** in the starter code.
 - Train the LSTM on the selected text data.
 - Generate text with the trained model and include a sample of the generated text in your report.
 - Discuss the quality of the generated text and how it depends on the training data and sampling settings.

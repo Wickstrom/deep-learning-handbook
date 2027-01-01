@@ -103,9 +103,15 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 3. Aim for at least 60% of images correctly de-shuffled.
 4. Report image-level accuracy (fraction of images correctly de-shuffled) and quarter-level accuracy (fraction of quarters assigned to the correct position).
 
+<div class="callout">
+
+The data files `DataShuffled.npz` and `DataNormal.npz` are distributed with the course exercise material; they are not part of this handbook repository.
+
+</div>
+
 ---
 
-## Practical 1 — Feature transfer with kNN
+## Practical 1 (cont.) — Feature transfer with kNN
 
 **Tasks:**
 
@@ -143,7 +149,7 @@ You may use `sklearn.neighbors.KNeighborsClassifier`.
 
 ---
 
-## Practical 3 — Training the ADDA target encoder
+## Practical 3 (cont.) — Training the ADDA target encoder
 
 **Tasks:**
 

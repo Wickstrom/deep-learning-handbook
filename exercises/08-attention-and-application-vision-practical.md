@@ -103,11 +103,11 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ---
 
-## Practical 1 — Layer representations and fewer layers
+## Practical 1 (cont.) — Layer representations and fewer layers
 
 **Tasks:**
 
-5. Extract representations from the last, second-to-last, third-to-last and fourth-to-last layer of the fine-tuned Transformer. Apply dimensionality reduction and plot a 2D visualization for each layer. What do you observe?
+5. Extract representations from the last, second-to-last, third-to-last and fourth-to-last layer of your Transformer model. Apply dimensionality reduction and plot a 2D visualization for each layer. What do you observe?
 6. Train a smaller version of the model with fewer layers.
 7. Compare training and validation accuracy, and computational efficiency (e.g. training time or inference speed) with the original model.
 8. Discuss the trade-offs between model size and performance.
@@ -126,7 +126,7 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 ---
 
-## Practical 2 — Transfer from DINO-pretrained ResNet50
+## Practical 2 (cont.) — Transfer from DINO-pretrained ResNet50
 
 **Tasks:**
 
@@ -141,6 +141,6 @@ FYS-3033 — Deep Learning · UiT The Arctic University of Norway
 
 <div class="callout">
 
-The news and CT exercises in the bank also contain uncertainty and explainability parts. Those topics belong to Lectures 5 and 13 and are not repeated here. The bank has no separate practical on instruction tuning, in-context learning or vision-language models.
+The news and CT exercises in the bank also contain uncertainty and explainability parts (Lecture 5 — Visualization and Uncertainty) and a CT segmentation part (Lecture 4 — Architectures, Segmentation and Detection). Those parts are not repeated here. The bank has no separate practical on instruction tuning, in-context learning or vision-language models.
 
 </div>
